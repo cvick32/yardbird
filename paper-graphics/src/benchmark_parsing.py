@@ -78,6 +78,8 @@ class BenchmarkResult:
     guided_settings: dict = field(default_factory=dict)
     report_label: Optional[str] = None
     theory: str = "auto"
+    # Older VMT runs recorded per-depth counts only in the final UNSAT events.
+    unsat_instantiation_totals: dict[int, int] = field(default_factory=dict)
 
     def plot_runtime_ms(self) -> float:
         """Use the recorded limit for timeouts, elapsed time for other outcomes."""
@@ -669,6 +671,12 @@ class BenchmarkParser:
             prefer_axioms=result_entry.get("prefer_axioms"),
 
             run_progress=run_progress,
+            unsat_instantiation_totals={
+                event["bmc_depth"]: event["total_instantiations_added"]
+                for event in (payload.get("unsat_events") or [])
+                if event.get("bmc_depth") is not None
+                and event.get("total_instantiations_added") is not None
+            } if isinstance(payload, dict) else {},
             example_name=example_name,
             strategy=strategy,
             cost_function=cost_function,

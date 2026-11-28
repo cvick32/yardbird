@@ -46,6 +46,9 @@ pub struct CoreInstantiation {
 pub struct DepthCompletion {
     pub depth: u16,
     pub elapsed_wall_secs: f64,
+    /// Cumulative Yardbird installations at the first completion of this depth.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub total_instantiations_added: Option<u64>,
 }
 
 /// Progress uses zero-based BMC depths; `None` means no depth completed/started.
@@ -61,6 +64,9 @@ pub struct RunProgress {
     /// Older JSON has no history; its timestamps cannot be reconstructed.
     #[serde(default)]
     pub depth_completions: Vec<DepthCompletion>,
+    /// Cumulative installations observed at the latest checkpoint, including unfinished work.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub total_instantiations_added: Option<u64>,
     pub current_depth: Option<u16>,
     pub current_refinement_step: Option<u32>,
     /// Last completed high-level action before termination.
@@ -68,7 +74,8 @@ pub struct RunProgress {
 }
 
 impl RunProgress {
-    pub(crate) fn record_depth_completion(&mut self, depth: u16, elapsed: Duration) {
+    pub(crate) fn record_depth_completion(&mut self, depth: u16, elapsed: Duration, total: u64) {
+        self.total_instantiations_added = Some(total);
         // UNSAT and NextDepth can both report the same completion. Keep the
         // earliest timestamp, including when a deadline is crossed in check().
         if self
@@ -79,13 +86,14 @@ impl RunProgress {
             self.depth_completions.push(DepthCompletion {
                 depth,
                 elapsed_wall_secs: elapsed.as_secs_f64(),
+                total_instantiations_added: Some(total),
             });
         }
     }
 }
 
 /// Small, atomic checkpoint independent of the final proof result and logging.
-/// Depth boundaries are always saved; other updates are limited to four per second.
+/// Depth boundaries and changes in installation count are saved before the next action.
 struct ProgressCheckpoint {
     path: Option<PathBuf>,
     last_write: Option<Instant>,
@@ -731,6 +739,7 @@ impl<'ctx, S> Driver<'ctx, S> {
             target_depth,
             deepest_completed_depth: None,
             depth_completions: Vec::new(),
+            total_instantiations_added: None,
             current_depth: None,
             current_refinement_step: None,
             last_completed_action: None,
@@ -791,8 +800,16 @@ impl<'ctx, S> Driver<'ctx, S> {
         // finalization path. Individual actions are deliberately not interrupted.
         macro_rules! checkpoint {
             ($label:lifetime, $action:expr, $record:expr, $step_start:expr) => {
+                let total = smt_problem.get_number_instantiations_added();
+                let count_changed = progress.total_instantiations_added != Some(total);
+                progress.total_instantiations_added = Some(total);
                 progress.last_completed_action = Some($action.into());
-                progress_checkpoint.write(&progress, driver_start.elapsed(), true, false)?;
+                progress_checkpoint.write(
+                    &progress,
+                    driver_start.elapsed(),
+                    true,
+                    count_changed,
+                )?;
                 if self
                     .wall_timeout
                     .is_some_and(|limit| driver_start.elapsed() >= limit)
@@ -899,7 +916,11 @@ impl<'ctx, S> Driver<'ctx, S> {
                     if check_result == SolverCheckResult::Unsat && !partial_unsat {
                         // A completed check must be recorded even if it crossed
                         // the cooperative deadline before returning.
-                        progress.record_depth_completion(depth, driver_start.elapsed());
+                        progress.record_depth_completion(
+                            depth,
+                            driver_start.elapsed(),
+                            smt_problem.get_number_instantiations_added(),
+                        );
                         progress.last_completed_action = Some("check".into());
                         progress_checkpoint.write(&progress, driver_start.elapsed(), true, true)?;
                         unsat_event_tracker.record_vmt_event(
@@ -1104,7 +1125,11 @@ impl<'ctx, S> Driver<'ctx, S> {
                             }
                         }
                         ProofAction::NextDepth => {
-                            progress.record_depth_completion(depth, driver_start.elapsed());
+                            progress.record_depth_completion(
+                                depth,
+                                driver_start.elapsed(),
+                                smt_problem.get_number_instantiations_added(),
+                            );
                             progress.last_completed_action = Some("depth_completed".into());
                             progress_checkpoint.write(
                                 &progress,
@@ -1225,6 +1250,7 @@ impl<'ctx, S> Driver<'ctx, S> {
         info!("Collecting indexed instantiation records");
         result.indexed_instantiations = self.build_indexed_instantiation_records(&smt_problem);
         self.annotate_instantiation_core_membership(&mut result);
+        progress.total_instantiations_added = Some(smt_problem.get_number_instantiations_added());
         progress.elapsed_wall_secs = driver_start.elapsed().as_secs_f64();
         progress_checkpoint.write(&progress, driver_start.elapsed(), false, true)?;
         result.run_progress = Some(progress);

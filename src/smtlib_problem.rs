@@ -558,6 +558,7 @@ impl SmtlibRefinementRunner {
             target_depth: 1,
             deepest_completed_depth: None,
             depth_completions: Vec::new(),
+            total_instantiations_added: None,
             current_depth: Some(0),
             current_refinement_step: None,
             last_completed_action: None,
@@ -775,13 +776,21 @@ impl SmtlibRefinementRunner {
                         info!("  Action: Found proof!");
                         found_proof = true;
                         progress.termination_reason = "proof".into();
-                        progress.record_depth_completion(0, run_start.elapsed());
+                        progress.record_depth_completion(
+                            0,
+                            run_start.elapsed(),
+                            smt_problem.get_number_instantiations_added(),
+                        );
                         strategy.finish(state, &mut smt_problem)?;
                         break;
                     }
                     ProofAction::NextDepth => {
                         progress.termination_reason = "unsat".into();
-                        progress.record_depth_completion(0, run_start.elapsed());
+                        progress.record_depth_completion(
+                            0,
+                            run_start.elapsed(),
+                            smt_problem.get_number_instantiations_added(),
+                        );
                         // For SMTLIB (no depths), treat this as completion
                         info!("  Action: Refinement complete");
                         strategy.finish(state, &mut smt_problem)?;
@@ -811,6 +820,8 @@ impl SmtlibRefinementRunner {
             .into();
             progress.error = Some(error.to_string());
         }
+
+        progress.total_instantiations_added = Some(smt_problem.get_number_instantiations_added());
 
         // 4. Build result
         info!(
