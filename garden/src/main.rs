@@ -1208,11 +1208,11 @@ individual_configs:
             "termination_reason": "running", "elapsed_wall_secs": 0.01,
             "target_depth": 20, "deepest_completed_depth": 2,
             "depth_completions": [
-                {"depth": 0, "elapsed_wall_secs": 0.001},
-                {"depth": 1, "elapsed_wall_secs": 0.004},
-                {"depth": 2, "elapsed_wall_secs": 0.009}
+                {"depth": 0, "elapsed_wall_secs": 0.001, "total_instantiations_added": 0},
+                {"depth": 1, "elapsed_wall_secs": 0.004, "total_instantiations_added": 3},
+                {"depth": 2, "elapsed_wall_secs": 0.009, "total_instantiations_added": 7}
             ],
-            "current_depth": 3, "current_refinement_step": 7,
+            "current_depth": 3, "current_refinement_step": 7, "total_instantiations_added": 11,
             "last_completed_action": "check"
         });
         // The child has no final stdout JSON and remains blocked until Garden kills it.
@@ -1234,6 +1234,7 @@ individual_configs:
         assert_eq!(value["result"]["Timeout"], 300);
         assert_eq!(value["run_progress"]["deepest_completed_depth"], 2);
         assert_eq!(value["run_progress"]["current_depth"], 3);
+        assert_eq!(value["run_progress"]["total_instantiations_added"], 11);
         assert_eq!(value["run_progress"]["termination_reason"], "timeout");
         assert_eq!(
             value["run_progress"]["depth_completions"],

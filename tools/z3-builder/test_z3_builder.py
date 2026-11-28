@@ -19,7 +19,7 @@ SPEC.loader.exec_module(z3_builder)
 class Z3BuilderTests(unittest.TestCase):
     def test_config_pins_release_build_and_smoke_results(self) -> None:
         config = json.loads((HERE / "config.json").read_text())
-        self.assertEqual(config["pinned"]["version"], "4.16.0.0")
+        self.assertEqual(config["pinned"]["version"], "5.4.1.0")
         self.assertEqual(config["cmake"]["CMAKE_BUILD_TYPE"], "Release")
         self.assertEqual(
             [query["results"] for query in config["queries"]],

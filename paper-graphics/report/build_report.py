@@ -25,6 +25,7 @@ from src.benchmark_parsing import (  # noqa: E402
 from report.instrumentation import build_instrumentation_report  # noqa: E402
 from report.typst import typst_table  # noqa: E402
 from report.completed_depths import generate_depth_report  # noqa: E402
+from report.instantiation_depths import generate_instantiation_report  # noqa: E402
 from report.protocol_depths import protocol_depth_sections  # noqa: E402
 from guided_tables import generate as generate_guided_tables, supports as supports_guided_tables  # noqa: E402
 
@@ -759,6 +760,7 @@ def build_report_from_manifest(
     data_exports = write_analysis_exports(report_dir, analysis)
     instrumentation_report = build_instrumentation_report(manifest, report_dir) if full else None
     depth_sections, depth_exports = generate_depth_report(grouped, labels, report_dir)
+    instance_sections, instance_exports = generate_instantiation_report(grouped, labels, report_dir)
     guided_tables = (
         generate_guided_tables(json_files, report_dir / "guided_tables")
         if full and supports_guided_tables(json_files) else None
@@ -792,7 +794,10 @@ def build_report_from_manifest(
             compiled_assets,
             table_sources,
             instrumentation_report.sections if instrumentation_report else [],
-            depth_sections + (protocol_depth_sections(grouped) + guided_table_sections(guided_tables) if full else []),
+            depth_sections + instance_sections + (
+                protocol_depth_sections(grouped) + guided_table_sections(guided_tables)
+                if full else []
+            ),
             full=full,
         )
     )
@@ -813,6 +818,7 @@ def build_report_from_manifest(
         "guided_table_data": str(report_dir / "guided_tables" / "table_data.json") if guided_tables else None,
         "full": full,
         **depth_exports,
+        **instance_exports,
         **(instrumentation_report.exports if instrumentation_report else {}),
         **data_exports,
     }
