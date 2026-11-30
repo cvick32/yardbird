@@ -608,7 +608,7 @@ mod tests {
             "policy: countermodel-guided\n    guidance_transition_order: misspelled",
             "policy: countermodel-guided\n    guidance_action_requirements: misspelled",
             "policy: german-fast\n    guidance_schedule: immediate",
-            "policy: countermodel-guided\n    solvers: [cvc5]",
+            "policy: german-fast\n    solvers: [cvc5]",
             "policy: misspelled-policy",
             "policy: countermodel-guided\n    guidance_schedule: misspelled-schedule",
         ] {

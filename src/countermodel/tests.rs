@@ -569,11 +569,8 @@ fn trace_options_enable_serialization_and_reject_unsupported_modes() {
     options.strategy = crate::Strategy::Concrete;
     assert!(options.validate_countermodel_trace_options().is_err());
     options.strategy = crate::Strategy::Abstract;
-    // cvc5's `eval_partial` only answers from an already-captured value and
-    // never issues a fresh query, so guidance would silently find almost
-    // nothing rather than fail; reject the combination instead.
     options.solver = crate::SolverBackend::Cvc5;
-    assert!(options.validate_countermodel_trace_options().is_err());
+    assert!(options.validate_countermodel_trace_options().is_ok());
 }
 
 #[derive(Clone, Debug)]

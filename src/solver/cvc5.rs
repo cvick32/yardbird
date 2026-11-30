@@ -1,5 +1,5 @@
 use std::{
-    cell::RefCell,
+    cell::{OnceCell, RefCell},
     collections::{BTreeMap, HashMap},
     time::Duration,
 };
@@ -17,13 +17,23 @@ use crate::{
     SolverBackend,
 };
 
+type ObservedApplications = HashMap<QualIdentifier, HashMap<Vec<Term>, Term>>;
+
+struct CapturedValue {
+    native: Term,
+    text: String,
+}
+
 pub struct Cvc5SolverBackend {
     tm: RefCell<TermManager>,
     solver: Solver,
     sorts: HashMap<String, Sort>,
     terms: HashMap<String, Term>,
     tracked_labels: Vec<(String, Term)>,
-    model_value_cache: HashMap<SmtTerm, String>,
+    model_value_cache: HashMap<SmtTerm, CapturedValue>,
+    // Only materialized if a trace needs to evaluate a new term.
+    observed_applications: OnceCell<ObservedApplications>,
+    trace_rewriter: OnceCell<RefCell<Solver>>,
     unsat_core_cache: Vec<String>,
     solver_statistics: SolverStatistics,
     last_result: Option<SolverCheckResult>,
@@ -49,6 +59,8 @@ impl Cvc5SolverBackend {
             terms: HashMap::new(),
             tracked_labels: vec![],
             model_value_cache: HashMap::new(),
+            observed_applications: OnceCell::new(),
+            trace_rewriter: OnceCell::new(),
             unsat_core_cache: vec![],
             solver_statistics: SolverStatistics::new(),
             last_result: None,
@@ -492,12 +504,83 @@ impl Cvc5SolverBackend {
             .map(SolverCheckResult::from_cvc5)
             .unwrap_or(SolverCheckResult::Unknown);
         self.unsat_core_cache.clear();
+        self.observed_applications.take();
         self.last_result = Some(check_result);
         self.model_captured = false;
         if check_result != SolverCheckResult::Sat {
             self.model_value_cache.clear();
         }
         check_result
+    }
+
+    /// Index observed UF results by their model arguments. This lets a trace
+    /// reuse f(x) at f(y) when the captured model gives x and y the same value.
+    fn observed_applications(&self) -> &ObservedApplications {
+        self.observed_applications.get_or_init(|| {
+            let mut applications = ObservedApplications::new();
+            for (term, value) in &self.model_value_cache {
+                let SmtTerm::Application {
+                    qual_identifier,
+                    arguments,
+                } = term
+                else {
+                    continue;
+                };
+                if !self.terms.contains_key(&qual_identifier.get_name()) {
+                    continue;
+                }
+                let values: Option<Vec<_>> = arguments
+                    .iter()
+                    .map(|arg| self.model_value_cache.get(arg).map(|v| v.native.clone()))
+                    .collect();
+                if let Some(values) = values {
+                    applications
+                        .entry(qual_identifier.clone())
+                        .or_default()
+                        .insert(values, value.native.clone());
+                }
+            }
+            applications
+        })
+    }
+
+    /// Rebuild a ground trace term from observations of the latest SAT check.
+    /// Unobserved symbols stay symbolic. The separate rewriter has no assertions
+    /// or model, so simplification cannot consult a later incremental solver state.
+    fn rewrite_observed(&self, term: &SmtTerm) -> anyhow::Result<Option<Term>> {
+        if let Some(value) = self.model_value_cache.get(term) {
+            return Ok(Some(value.native.clone()));
+        }
+        let SmtTerm::Application {
+            qual_identifier,
+            arguments,
+        } = term
+        else {
+            return Ok(self.convert_term(term).ok());
+        };
+        let mut args = Vec::with_capacity(arguments.len());
+        for argument in arguments {
+            let Some(value) = self.rewrite_observed(argument)? else {
+                return Ok(None);
+            };
+            args.push(value);
+        }
+        if self.terms.contains_key(&qual_identifier.get_name()) {
+            if let Some(value) = self
+                .observed_applications()
+                .get(qual_identifier)
+                .and_then(|entries| entries.get(&args))
+            {
+                return Ok(Some(value.clone()));
+            }
+        }
+        let Ok(application) = self.make_application(qual_identifier, args) else {
+            return Ok(None);
+        };
+        let rewriter = self
+            .trace_rewriter
+            .get_or_init(|| RefCell::new(Solver::new(&self.tm.borrow())));
+        Ok(Some(rewriter.borrow_mut().simplify(application, false)?))
     }
 
     fn current_unsat_core_labels(&self) -> anyhow::Result<Vec<String>> {
@@ -786,15 +869,15 @@ impl YardbirdSolver for Cvc5SolverBackend {
         }
 
         self.model_captured = false;
+        self.observed_applications.take();
         self.model_value_cache.clear();
         let values = terms
             .iter()
             .map(|term| {
                 let cvc5_term = self.convert_term(term)?;
-                Ok((
-                    term.clone(),
-                    normalize_model_value(self.solver.get_value(cvc5_term)?.to_string()),
-                ))
+                let native = self.solver.get_value(cvc5_term)?;
+                let text = normalize_model_value(native.to_string());
+                Ok((term.clone(), CapturedValue { native, text }))
             })
             .collect::<anyhow::Result<HashMap<_, _>>>()?;
         self.model_value_cache = values;
@@ -829,7 +912,7 @@ impl YardbirdSolver for Cvc5SolverBackend {
             anyhow::bail!("CVC5 model values are only available after model capture");
         }
         if let Some(value) = self.model_value_cache.get(term) {
-            return Ok(value.clone());
+            return Ok(value.text.clone());
         }
         let cvc5_term = self.convert_term(term)?;
         Ok(normalize_model_value(
@@ -839,12 +922,23 @@ impl YardbirdSolver for Cvc5SolverBackend {
 
     fn eval_partial(&self, term: &SmtTerm) -> anyhow::Result<super::api::ModelEvaluation> {
         anyhow::ensure!(self.model_captured, "no captured model");
-        // Only values materialized during capture are observable here. Do not
-        // issue get-value queries for additional terms from diagnostic analyses.
-        Ok(self.model_value_cache.get(term).cloned().map_or(
-            super::api::ModelEvaluation::Undetermined,
-            super::api::ModelEvaluation::Known,
-        ))
+        use super::api::ModelEvaluation::{Known, Undetermined};
+        if let Some(value) = self.model_value_cache.get(term) {
+            return Ok(Known(value.text.clone()));
+        }
+        let Some(value) = self.rewrite_observed(term)? else {
+            return Ok(Undetermined);
+        };
+        if value.is_boolean_value()
+            || value.is_integer_value()
+            || value.is_real_value()
+            || value.is_bv_value()
+            || value.is_uninterpreted_sort_value()
+        {
+            Ok(Known(normalize_model_value(value.to_string())))
+        } else {
+            Ok(Undetermined)
+        }
     }
 
     fn model_to_string(&self) -> anyhow::Result<String> {
@@ -1129,6 +1223,47 @@ mod tests {
         let x = symbol_term("x");
         solver.capture_model(std::slice::from_ref(&x)).unwrap();
         assert!(!solver.eval_to_string(&x).unwrap().is_empty());
+    }
+
+    #[test]
+    fn partial_evaluation_reuses_only_current_model_observations_after_pop() {
+        use crate::solver::api::ModelEvaluation::{Known, Undetermined};
+
+        let mut solver = Cvc5SolverBackend::new("ALL").unwrap();
+        for variable in ["x", "y", "unseen"] {
+            solver
+                .accept_command(&Command::DeclareConst {
+                    symbol: Symbol(variable.into()),
+                    sort: int_sort(),
+                })
+                .unwrap();
+        }
+        solver
+            .accept_command(&Command::DeclareFun {
+                symbol: Symbol("f".into()),
+                parameters: vec![int_sort()],
+                sort: int_sort(),
+            })
+            .unwrap();
+        let captured = ["x", "y", "(f x)"].map(parsed_term);
+        for (argument, result) in [(1, 7), (2, 9)] {
+            solver.push();
+            let constraint = format!("(and (= x {argument}) (= y x) (= (f x) {result}))");
+            solver.assert_term(&parsed_term(&constraint)).unwrap();
+            assert_eq!(solver.check_sat(), SolverCheckResult::Sat);
+            assert!(solver.eval_partial(&parsed_term("(f y)")).is_err());
+            solver.capture_model(&captured).unwrap();
+            solver.pop(1);
+            let eval = |term| solver.eval_partial(&parsed_term(term)).unwrap();
+            assert_eq!(eval("(f (+ y 0))"), Known(result.to_string()));
+            assert_eq!(eval("(f (+ y 1))"), Undetermined);
+            assert_eq!(eval("unseen"), Undetermined);
+            assert_eq!(eval("(or (= x y) (= unseen 0))"), Known("true".into()));
+            assert_eq!(
+                eval("(select (store ((as const (Array Int Int)) 0) x 4) y)"),
+                Known("4".into())
+            );
+        }
     }
 
     #[test]

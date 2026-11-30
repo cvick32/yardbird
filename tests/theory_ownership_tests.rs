@@ -10,6 +10,14 @@ const MIXED: &str = "
 ";
 
 fn run(source: &str, selection: Option<&str>) -> (std::process::Output, String) {
+    run_with_args(source, selection, &[])
+}
+
+fn run_with_args(
+    source: &str,
+    selection: Option<&str>,
+    args: &[&str],
+) -> (std::process::Output, String) {
     let dir = tempfile::tempdir().unwrap();
     let file = dir.path().join("input.vmt");
     let capture = dir.path().join("capture");
@@ -21,6 +29,7 @@ fn run(source: &str, selection: Option<&str>) -> (std::process::Output, String) 
         .args(["--depth", "2", "--wall-timeout-secs", "10", "--json-output"])
         .arg("--solver-capture-dir")
         .arg(&capture)
+        .args(args)
         .env("RUST_LOG", "info");
     if let Some(selection) = selection {
         command.args(["--theory", selection]);
@@ -70,6 +79,71 @@ fn ownership_matrix_preserves_the_result_and_solver_vocabulary() {
                 assert!(!transcript.contains(name), "{selection:?} leaked {name}");
             }
         }
+    }
+}
+
+#[cfg(feature = "cvc5-backend")]
+#[test]
+fn cvc5_guidance_selects_instances_in_both_ownership_splits() {
+    let read_after_write = "
+        (declare-fun a () (Array Int Int))
+        (declare-fun p (Bool) Bool)
+        (define-fun init () Bool (! (forall ((b Bool)) (p b)) :init true))
+        (define-fun trans () Bool (! true :trans true))
+        (define-fun prop () Bool (! (and (= (select (store a 1 7) 1) 7) (p true)) :invar-property 0))";
+    for (source, theory, expected_violation) in [
+        (read_after_write, "array", "violated_array_axiom"),
+        (MIXED, "quantifiers", "violated_quantifier_instance"),
+    ] {
+        let (output, _) = run_with_args(
+            source,
+            Some(theory),
+            &[
+                "--solver",
+                "cvc5",
+                "--policy",
+                "countermodel-guided",
+                "--profile",
+                "--guidance-work",
+                "16384",
+                "--guidance-action-requirements",
+                "always",
+            ],
+        );
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let result: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+        assert_eq!(result["run_progress"]["deepest_completed_depth"], 1);
+        let profile = &result["profiling"];
+        for check in profile["solver_checks"].as_array().unwrap() {
+            assert_eq!(check["backend"], "cvc5");
+        }
+        let selected = profile["cost_records"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|record| {
+                record["effort"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .filter(|effort| effort["operation"] == "CountermodelCandidates")
+                    .flat_map(|effort| effort["candidates"].as_array().unwrap())
+                    .filter(|candidate| candidate["selected"] == true)
+                    .any(|candidate| {
+                        let node =
+                            candidate["countermodel_origin"]["node"].as_u64().unwrap() as usize;
+                        record["countermodel_trace"]["nodes"][node]["status"]["kind"]
+                            == expected_violation
+                    })
+            });
+        assert!(
+            selected,
+            "missing guided {expected_violation} for --theory {theory}"
+        );
     }
 }
 

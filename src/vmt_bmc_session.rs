@@ -669,6 +669,10 @@ impl VmtBmcSession {
         self.last_solver_check_profile.take()
     }
 
+    pub(crate) fn solver_instance_counts(&self) -> crate::utils::SolverInstanceCounts {
+        self.solver.statistics_ref().instance_counts()
+    }
+
     pub(crate) fn solver_profile_metadata(&self) -> SolverProfileMetadata {
         SolverProfileMetadata {
             backend: self.solver.backend(),

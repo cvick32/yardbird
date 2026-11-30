@@ -201,7 +201,7 @@ fn run_countermodel_guided(run: &crate::YardbirdOptions) -> crate::ArrayProofPla
             as Box<dyn ProofStrategyExt<RefinementState>>
     });
     ArrayProofPlan {
-        solver: SolverBackend::Z3,
+        solver: run.solver,
         instantiation_strategy: Box::new(FullUnrollStrategy::new()),
         strategy: Box::new(strategy),
         conditional_history,

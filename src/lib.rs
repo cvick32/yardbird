@@ -104,7 +104,7 @@ pub struct YardbirdOptions {
     #[arg(long, value_enum, conflicts_with_all = [
         "strategy", "cost_function", "egraph_builder", "candidate_winners_per_group",
         "instantiation_ranker", "property_check_mode", "instantiation_strategy",
-        "solver", "ranker_model", "preprocess_exact_read_after_write",
+        "ranker_model", "preprocess_exact_read_after_write",
         "abstract_recurrent_products", "guarded_read_updates",
     ])]
     pub policy: Option<policy::NamedPolicy>,
@@ -624,6 +624,10 @@ impl YardbirdOptions {
     pub fn validate_countermodel_trace_options(&self) -> anyhow::Result<()> {
         let guided = self.resolve_guidance()?.is_some();
         anyhow::ensure!(
+            self.solver != SolverBackend::Cvc5 || self.policy.is_none() || guided,
+            "cvc5 supports the countermodel-guided named policy"
+        );
+        anyhow::ensure!(
             !self.split_property_checks || guided,
             "--split-property-checks requires --policy countermodel-guided"
         );
@@ -657,13 +661,6 @@ impl YardbirdOptions {
             anyhow::ensure!(
                 self.theory.includes(Theory::Array) || self.theory.includes(Theory::Quantifiers),
                 "counter-model tracing requires array or quantifier ownership"
-            );
-            // cvc5's `eval_partial` only answers from values already captured
-            // for other purposes; it never issues fresh queries. Guidance
-            // would silently find almost nothing rather than fail loudly.
-            anyhow::ensure!(
-                matches!(self.solver, SolverBackend::Z3),
-                "counter-model tracing currently requires the Z3 solver backend"
             );
         }
         Ok(())
@@ -1531,7 +1528,12 @@ mod option_tests {
             policy::NamedPolicy::CountermodelGuided,
         ] {
             let plan = policy.build_plan(&run);
-            assert_eq!(plan.solver, SolverBackend::Z3);
+            let expected_solver = if policy == policy::NamedPolicy::CountermodelGuided {
+                run.solver
+            } else {
+                SolverBackend::Z3
+            };
+            assert_eq!(plan.solver, expected_solver);
             assert_eq!(
                 plan.strategy.property_check_mode(),
                 crate::solver::PropertyCheckMode::Assumptions

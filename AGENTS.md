@@ -175,7 +175,7 @@ Key options:
                              --strategy/--cost-function/--egraph-builder/etc.;
                              see `policy::NamedPolicy`)
   --countermodel-trace-work <N>  Bound read-only counter-model tracing (0 disables);
-                             requires Z3 + the abstract strategy + a VMT input
+                             requires the abstract strategy + a VMT input
   --guidance-schedule <S>    immediate | supplement; only meaningful with
                              --policy countermodel-guided (requires --policy)
   --instantiation-strategy   full-unroll | no-unroll-on-loop
@@ -452,9 +452,10 @@ Evaluation is non-completing (`ProblemContext::eval_partial` ->
 tracing never forces the solver to pick an interpretation for a symbol it
 hasn't already modeled, so an inconclusive branch becomes an explicit
 `Undetermined` frontier rather than a wrong answer or a fresh solver query.
-Only the Z3 backend implements this (cvc5's `eval_partial` only replays
-already-captured values); `validate_countermodel_trace_options` rejects the
-combination with cvc5 instead of degrading silently.
+Z3 evaluates trace terms with model completion disabled. cvc5 reuses captured
+ground values and observed function applications with equal arguments. It
+simplifies derived terms in an assertion-free solver. An unresolved value
+remains `Undetermined`.
 
 ### Countermodel-guided search
 
@@ -726,10 +727,6 @@ cargo test -p smt2parser
 - `AbstractWithQuantifiers` for List: `todo!()` at `src/lib.rs`
 - Concrete strategy for List: `todo!()` at `src/lib.rs`
 - Decimal, binary, string constants in Z3VarContext: `todo!()` in `z3_var_context.rs`
-- Countermodel-guided tracing (`--countermodel-trace-work`, `--policy
-  countermodel-guided`) requires the Z3 backend; cvc5's `eval_partial` only
-  answers from values already captured for other purposes, so it's rejected
-  by `validate_countermodel_trace_options` rather than silently degrading.
 - `bvlist` support (the `Theory::BvList` VMT branch and its cost/term-selection
   modules) was removed in #84; earlier revisions of this file described it.
 
