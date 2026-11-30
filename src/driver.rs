@@ -483,6 +483,7 @@ pub struct Driver<'ctx, S> {
     solver_backend: SolverBackend,
     failed_result: Option<ProofLoopResult>,
     wall_timeout: Option<Duration>,
+    solver_check_deadline: Option<Instant>,
     progress_file: Option<PathBuf>,
     profiler: Option<Profiler>,
     solver_capture: Option<SolverCapture>,
@@ -652,6 +653,7 @@ impl<'ctx, S> Driver<'ctx, S> {
             solver_backend,
             failed_result: None,
             wall_timeout: None,
+            solver_check_deadline: None,
             progress_file: None,
             profiler: None,
             solver_capture: None,
@@ -682,6 +684,12 @@ impl<'ctx, S> Driver<'ctx, S> {
 
     pub fn with_wall_timeout(mut self, timeout: Option<Duration>) -> Self {
         self.wall_timeout = timeout;
+        self
+    }
+
+    /// Interrupt the current solver check in time to checkpoint its native counters.
+    pub fn with_solver_check_deadline(mut self, deadline: Option<Instant>) -> Self {
+        self.solver_check_deadline = deadline;
         self
     }
 
@@ -823,6 +831,9 @@ impl<'ctx, S> Driver<'ctx, S> {
                 if self
                     .wall_timeout
                     .is_some_and(|limit| driver_start.elapsed() >= limit)
+                    || self
+                        .solver_check_deadline
+                        .is_some_and(|end| Instant::now() >= end)
                 {
                     progress.termination_reason = "timeout".into();
                     if let Some(mut record) = $record {
@@ -898,6 +909,13 @@ impl<'ctx, S> Driver<'ctx, S> {
                     }
                     checkpoint!('bmc, "strategy_setup", driver_record.take(), step_start);
                     let check_start = Instant::now();
+                    if let Some(deadline) = self.solver_check_deadline {
+                        let remaining = deadline.saturating_duration_since(check_start);
+                        // Round up. Both backends interpret zero as unlimited.
+                        if let Ok(ms) = u32::try_from(remaining.as_nanos().div_ceil(1_000_000)) {
+                            smt_problem.set_timeout_millis(ms.max(1))?;
+                        }
+                    }
                     let check_result = smt_problem.check_property();
                     if let Some(record) = &mut driver_record {
                         record.record_timing("check", check_start.elapsed());
@@ -923,6 +941,23 @@ impl<'ctx, S> Driver<'ctx, S> {
                         );
                     }
                     progress.solver_instance_counts = Some(smt_problem.solver_instance_counts());
+                    if self.solver_check_deadline.is_some_and(|deadline| {
+                        Instant::now() >= deadline
+                            || (check_result == SolverCheckResult::Unknown
+                                && smt_problem
+                                    .get_reason_unknown()
+                                    .is_some_and(|reason| reason.eq_ignore_ascii_case("timeout")))
+                    }) {
+                        progress.termination_reason = "timeout".into();
+                        progress.last_completed_action = Some("check".into());
+                        progress_checkpoint.write(
+                            &progress,
+                            driver_start.elapsed(),
+                            false,
+                            true,
+                        )?;
+                        break 'bmc;
+                    }
                     let partial_unsat = check_result == SolverCheckResult::Unsat
                         && smt_problem.has_remaining_property_parts();
                     if check_result == SolverCheckResult::Unsat && !partial_unsat {
@@ -1370,6 +1405,12 @@ fn run_concrete_counterexample_check(
     let mut concrete_strategy: Box<dyn ProofStrategy<'_, crate::strategies::RefinementState>> =
         Box::new(crate::strategies::ConcreteArrayZ3::new(false));
     let concrete_vmt_model = concrete_strategy.configure_model(concrete_vmt_model.clone());
+    #[cfg(feature = "cvc5-backend")]
+    let concrete_vmt_model = if solver_backend == SolverBackend::Cvc5 {
+        crate::solver::prepare_cvc5_model(concrete_vmt_model)?
+    } else {
+        concrete_vmt_model
+    };
     let mut concrete_problem = crate::vmt_bmc_session::VmtBmcSession::new(
         &concrete_vmt_model,
         &concrete_strategy,

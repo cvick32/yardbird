@@ -167,3 +167,100 @@ fn quantified_bitvector_counterexample_with_yardbird_quantifiers() {
         );
     }
 }
+
+#[cfg(feature = "cvc5-backend")]
+fn cvc5_vmt(input: &std::path::Path, options: &[&str]) -> serde_json::Value {
+    let output = Command::new(env!("CARGO_BIN_EXE_yardbird"))
+        .args(["--solver", "cvc5", "--json-output"])
+        .args(options)
+        .arg("-f")
+        .arg(input)
+        .output()
+        .unwrap();
+    serde_json::from_slice(&output.stdout)
+        .unwrap_or_else(|_| panic!("{}", String::from_utf8_lossy(&output.stderr)))
+}
+
+#[cfg(feature = "cvc5-backend")]
+#[test]
+fn cvc5_mbqi_handles_nested_paxos_arrays() {
+    let fast_paxos = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("examples/distributed_protocols/fast_paxos/fast_paxos.encoding.vmt");
+    let result = cvc5_vmt(
+        &fast_paxos,
+        &[
+            "-s",
+            "concrete",
+            "--property-check-mode",
+            "assumptions",
+            "-d",
+            "2",
+        ],
+    );
+    assert_eq!(
+        result["run_progress"]["deepest_completed_depth"], 1,
+        "{}",
+        result["run_progress"]
+    );
+}
+
+#[cfg(feature = "cvc5-backend")]
+#[test]
+fn cvc5_native_arrays_prepare_ticket_initializers_before_quantifier_lowering() {
+    let ticket_lock = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("examples/distributed_protocols/ticket_lock/ticket_lock.encoding.vmt");
+    let result = cvc5_vmt(
+        &ticket_lock,
+        &[
+            "--policy",
+            "countermodel-guided",
+            "--theory",
+            "quantifiers",
+            "-d",
+            "1",
+        ],
+    );
+    assert_eq!(
+        result["run_progress"]["termination_reason"], "depth_limit",
+        "{}",
+        result["run_progress"]
+    );
+}
+
+#[cfg(feature = "cvc5-backend")]
+#[test]
+fn cvc5_constant_array_writes_preserve_finite_index_domains() {
+    let dir = tempfile::tempdir().unwrap();
+    // The store can connect all-false to all-true exactly when the index
+    // domain is a singleton. In particular, an infinite-domain assumption
+    // would incorrectly prove the property in the first case.
+    let fixture = "(declare-sort I 0)
+        (declare-fun i () I) (declare-fun k () I)
+        (declare-fun a () (Array I Bool)) (declare-fun b () (Array I Bool))
+        (declare-fun x () Bool) (declare-fun xn () Bool)
+        (define-fun .x () Bool (! x :next xn))
+        (define-fun init () Bool (! (and DOMAIN (= a ((as const (Array I Bool)) false))
+           (= b ((as const (Array I Bool)) true)) (= (store a i true) b)) :init true))
+        (define-fun trans () Bool (! (= xn x) :trans true))
+        (define-fun prop () Bool (! x :invar-property 0))";
+    let input = dir.path().join("defaults.vmt");
+    for (domain, expected) in [("true", "counterexample"), ("(not (= i k))", "depth_limit")] {
+        fs::write(&input, fixture.replace("DOMAIN", domain)).unwrap();
+        let result = cvc5_vmt(
+            &input,
+            &[
+                "-s",
+                "concrete",
+                "--property-check-mode",
+                "assumptions",
+                "-d",
+                "1",
+            ],
+        );
+        assert_eq!(
+            result["run_progress"]["termination_reason"], expected,
+            "{}",
+            result["run_progress"]
+        );
+    }
+}

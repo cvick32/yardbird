@@ -30,7 +30,8 @@ use crate::profiling::{SolverCheckMeasurement, SolverProfileMetadata};
 use crate::rule_matching::provenance::InstantiationProvenance;
 use crate::solver::check::{run_solver_check, SolverCheckRequest};
 use crate::solver::{
-    new_solver_backend, PropertyCheckMode, SolverCapture, SolverCheckResult, YardbirdSolver,
+    new_solver_backend_for_input, PropertyCheckMode, SolverCapture, SolverCheckResult,
+    YardbirdSolver,
 };
 use crate::strategies::ProofStrategy;
 use crate::subterm_handler::SubtermHandler;
@@ -217,8 +218,19 @@ impl VmtBmcSession {
         logic_terms.extend(model_axioms.iter());
         let refinement_terms = strategy.refinement_logic_terms();
         logic_terms.extend(&refinement_terms);
-        let logic = theory.get_logic_string_for_problem(&logic_terms, &vmt_model.as_commands())?;
-        let solver = new_solver_backend(solver_backend, &logic, solver_capture)?;
+        let commands = vmt_model.as_commands();
+        let logic = theory.get_logic_string_for_problem(&logic_terms, &commands)?;
+        let theory_axioms = theory.get_axiom_formulas();
+        let input = commands
+            .into_iter()
+            .chain(theory_axioms.iter().cloned())
+            .chain(
+                logic_terms
+                    .into_iter()
+                    .map(|term| Command::Assert { term: term.clone() }),
+            );
+        let solver =
+            new_solver_backend_for_input(solver_backend, &logic, solver_capture, Some(input))?;
 
         let mut smt = VmtBmcSession {
             sorts: vmt_model.get_sorts(),
@@ -319,7 +331,7 @@ impl VmtBmcSession {
         }
 
         // Add axioms declared by the theory
-        for axiom_command in theory.get_axiom_formulas() {
+        for axiom_command in theory_axioms {
             if let smt2parser::concrete::Command::Assert { term } = axiom_command {
                 // Register quantified variables if this is a forall term
                 if let smt2parser::concrete::Term::Forall { vars, term: _ } = &term {

@@ -13,7 +13,7 @@ use crate::profiling::{Profiler, ProfilingRunRecord, SolverCheckContext, SolverP
 use crate::smtlib_refinement_session::SmtlibRefinementSession;
 use crate::solver::{
     check::{run_solver_check, SolverCheckRequest},
-    new_solver_backend, SolverCapture, SolverCheckResult, YardbirdSolver,
+    new_solver_backend_for_input, SolverCapture, SolverCheckResult, YardbirdSolver,
 };
 use crate::strategies::{ProofAction, ProofStrategy};
 use crate::{training::UnsatEventRecord, utils::SolverStatistics};
@@ -276,9 +276,37 @@ impl SmtlibCommandExecutor {
         backend: SolverBackend,
         capture: Option<SolverCapture>,
     ) -> anyhow::Result<Self> {
+        Self::with_input(logic, backend, capture, None)
+    }
+
+    /// Select the backend's native array settings from the parsed SMT-LIB input.
+    pub fn for_problem(
+        problem: &SMTLIBProblem,
+        backend: SolverBackend,
+        capture: Option<SolverCapture>,
+    ) -> anyhow::Result<Self> {
+        Self::with_input(
+            problem.get_logic(),
+            backend,
+            capture,
+            Some(problem.get_commands()),
+        )
+    }
+
+    fn with_input(
+        logic: Option<String>,
+        backend: SolverBackend,
+        capture: Option<SolverCapture>,
+        commands: Option<&[Command]>,
+    ) -> anyhow::Result<Self> {
         let logic = logic.unwrap_or_else(|| "QF_UFLIA".to_string());
         Ok(SmtlibCommandExecutor {
-            solver: new_solver_backend(backend, logic.as_str(), capture)?,
+            solver: new_solver_backend_for_input(
+                backend,
+                &logic,
+                capture,
+                commands.map(|input| input.iter().cloned()),
+            )?,
             logic,
             check_sat_results: Vec::new(),
             profiler: None,

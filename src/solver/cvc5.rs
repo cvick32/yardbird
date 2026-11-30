@@ -39,17 +39,20 @@ pub struct Cvc5SolverBackend {
     last_result: Option<SolverCheckResult>,
     reason_unknown: Option<String>,
     model_captured: bool,
+    arrays_exp: bool,
 }
 
 impl Cvc5SolverBackend {
-    pub(crate) fn new(logic: &str) -> anyhow::Result<Self> {
+    pub(crate) fn new(logic: &str, arrays_exp: bool) -> anyhow::Result<Self> {
         let tm = TermManager::new();
         let mut solver = Solver::new(&tm);
         solver.set_option("produce-models", "true")?;
         solver.set_option("produce-unsat-cores", "true")?;
         solver.set_option("produce-unsat-assumptions", "true")?;
         solver.set_option("incremental", "true")?;
-        solver.set_option("arrays-exp", "true")?;
+        solver.set_option("arrays-exp", if arrays_exp { "true" } else { "false" })?;
+        solver.set_option("mbqi", "true")?;
+        solver.set_option("e-matching", "true")?;
         solver.set_logic(logic)?;
 
         Ok(Self {
@@ -66,6 +69,7 @@ impl Cvc5SolverBackend {
             last_result: None,
             reason_unknown: None,
             model_captured: false,
+            arrays_exp,
         })
     }
 
@@ -709,13 +713,19 @@ fn copy_sum_cvc5_stats(stats: &mut SolverStatistics, alias: &str, source_keys: &
 }
 
 impl YardbirdSolver for Cvc5SolverBackend {
+    fn set_timeout_millis(&mut self, timeout: u32) -> anyhow::Result<()> {
+        Ok(self.solver.set_option("tlimit-per", &timeout.to_string())?)
+    }
+
     fn backend(&self) -> SolverBackend {
         SolverBackend::Cvc5
     }
 
     fn solver_parameters(&self) -> BTreeMap<String, String> {
         BTreeMap::from([
-            ("arrays-exp".to_string(), "true".to_string()),
+            ("arrays-exp".to_string(), self.arrays_exp.to_string()),
+            ("e-matching".to_string(), "true".to_string()),
+            ("mbqi".to_string(), "true".to_string()),
             ("incremental".to_string(), "true".to_string()),
             ("produce-models".to_string(), "true".to_string()),
             ("produce-unsat-assumptions".to_string(), "true".to_string()),
@@ -760,6 +770,10 @@ impl YardbirdSolver for Cvc5SolverBackend {
             }
             Command::SetOption { keyword, value } => {
                 if let Some(value) = attribute_value_to_option_string(value) {
+                    anyhow::ensure!(
+                        keyword.0 != "mbqi" || value == "true",
+                        "Yardbird requires MBQI for cvc5"
+                    );
                     self.solver.set_option(&keyword.0, &value)?;
                 }
                 Ok(())
@@ -1204,8 +1218,20 @@ mod tests {
     }
 
     #[test]
+    fn mbqi_adds_to_e_matching_and_is_recorded_for_replay() {
+        for arrays_exp in [false, true] {
+            let backend = Cvc5SolverBackend::new("AUF", arrays_exp).unwrap();
+            let recorded = backend.solver_parameters();
+            for option in ["mbqi", "e-matching"] {
+                assert_eq!(backend.solver.get_option(option).unwrap(), "true");
+                assert_eq!(recorded[option], "true");
+            }
+        }
+    }
+
+    #[test]
     fn cvc5_solves_simple_lia_sat() {
-        let mut solver = Cvc5SolverBackend::new("QF_LIA").unwrap();
+        let mut solver = Cvc5SolverBackend::new("QF_LIA", true).unwrap();
         solver
             .accept_command(&Command::DeclareConst {
                 symbol: Symbol("x".to_string()),
@@ -1229,7 +1255,7 @@ mod tests {
     fn partial_evaluation_reuses_only_current_model_observations_after_pop() {
         use crate::solver::api::ModelEvaluation::{Known, Undetermined};
 
-        let mut solver = Cvc5SolverBackend::new("ALL").unwrap();
+        let mut solver = Cvc5SolverBackend::new("ALL", true).unwrap();
         for variable in ["x", "y", "unseen"] {
             solver
                 .accept_command(&Command::DeclareConst {
@@ -1268,7 +1294,7 @@ mod tests {
 
     #[test]
     fn cvc5_solves_simple_lia_unsat() {
-        let mut solver = Cvc5SolverBackend::new("QF_LIA").unwrap();
+        let mut solver = Cvc5SolverBackend::new("QF_LIA", true).unwrap();
         solver
             .accept_command(&Command::DeclareConst {
                 symbol: Symbol("x".to_string()),
@@ -1292,7 +1318,7 @@ mod tests {
 
     #[test]
     fn cvc5_records_native_sat_statistics() {
-        let mut solver = Cvc5SolverBackend::new("QF_UF").unwrap();
+        let mut solver = Cvc5SolverBackend::new("QF_UF", true).unwrap();
         for name in [
             "p11", "p12", "p13", "p21", "p22", "p23", "p31", "p32", "p33", "p41", "p42", "p43",
         ] {
@@ -1339,7 +1365,7 @@ mod tests {
 
     #[test]
     fn cvc5_solves_native_array_select_store() {
-        let mut solver = Cvc5SolverBackend::new("ALL").unwrap();
+        let mut solver = Cvc5SolverBackend::new("ALL", true).unwrap();
         for (name, sort) in [
             ("arr", array_sort(int_sort(), int_sort())),
             ("idx", int_sort()),
@@ -1363,7 +1389,7 @@ mod tests {
 
     #[test]
     fn cvc5_records_array_axiom_statistics() {
-        let mut solver = Cvc5SolverBackend::new("QF_AUFLIA").unwrap();
+        let mut solver = Cvc5SolverBackend::new("QF_AUFLIA", true).unwrap();
         for (name, sort) in [
             ("arr", array_sort(int_sort(), int_sort())),
             ("i", int_sort()),
@@ -1402,7 +1428,7 @@ mod tests {
 
     #[test]
     fn cvc5_solves_array_bitvector_select_store() {
-        let mut solver = Cvc5SolverBackend::new("ALL").unwrap();
+        let mut solver = Cvc5SolverBackend::new("ALL", true).unwrap();
         for (name, sort) in [
             ("arr", array_sort(bitvec_sort(5), bitvec_sort(32))),
             ("idx", bitvec_sort(5)),
@@ -1426,7 +1452,7 @@ mod tests {
 
     #[test]
     fn cvc5_solves_bitvector_literals_and_indexed_ops() {
-        let mut solver = Cvc5SolverBackend::new("ALL").unwrap();
+        let mut solver = Cvc5SolverBackend::new("ALL", true).unwrap();
         for term in [
             "(= ((_ extract 3 0) #x2a) (_ bv10 4))",
             "(= ((_ zero_extend 4) (_ bv15 4)) (_ bv15 8))",
@@ -1444,7 +1470,7 @@ mod tests {
 
     #[test]
     fn cvc5_solves_constant_array() {
-        let mut solver = Cvc5SolverBackend::new("ALL").unwrap();
+        let mut solver = Cvc5SolverBackend::new("ALL", true).unwrap();
         solver
             .assert_term(&parsed_term(
                 "(not (= (select ((as const (Array Int Int)) 7) 0) 7))",
@@ -1455,7 +1481,7 @@ mod tests {
 
     #[test]
     fn cvc5_solves_forall_assertion() {
-        let mut solver = Cvc5SolverBackend::new("ALL").unwrap();
+        let mut solver = Cvc5SolverBackend::new("ALL", true).unwrap();
         solver
             .assert_term(&parsed_term("(forall ((x Int)) (= x x))"))
             .unwrap();
@@ -1464,7 +1490,7 @@ mod tests {
 
     #[test]
     fn cvc5_solves_nested_existential_assertion() {
-        let mut solver = Cvc5SolverBackend::new("ALL").unwrap();
+        let mut solver = Cvc5SolverBackend::new("ALL", true).unwrap();
         solver
             .assert_term(&parsed_term(
                 "(not (forall ((x Int)) (exists ((y Int)) (= x y))))",
@@ -1476,7 +1502,7 @@ mod tests {
     #[test]
     fn cvc5_recovers_tracked_unsat_core_labels() {
         let mut solver: Box<dyn YardbirdSolver> =
-            Box::new(Cvc5SolverBackend::new("QF_LIA").unwrap());
+            Box::new(Cvc5SolverBackend::new("QF_LIA", true).unwrap());
         solver
             .accept_command(&Command::DeclareConst {
                 symbol: Symbol("x".to_string()),
@@ -1510,7 +1536,7 @@ mod tests {
     #[test]
     fn cvc5_unsat_core_is_empty_outside_unsat_mode() {
         let mut solver: Box<dyn YardbirdSolver> =
-            Box::new(Cvc5SolverBackend::new("QF_LIA").unwrap());
+            Box::new(Cvc5SolverBackend::new("QF_LIA", true).unwrap());
         solver
             .accept_command(&Command::DeclareConst {
                 symbol: Symbol("x".to_string()),
@@ -1531,7 +1557,7 @@ mod tests {
 
     #[test]
     fn cvc5_preserves_model_values_across_pop() {
-        let mut solver = Cvc5SolverBackend::new("QF_LIA").unwrap();
+        let mut solver = Cvc5SolverBackend::new("QF_LIA", true).unwrap();
         let x = symbol_term("x");
         solver
             .accept_command(&Command::DeclareConst {

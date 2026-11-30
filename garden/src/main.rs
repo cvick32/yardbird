@@ -398,7 +398,14 @@ fn run_yardbird_subprocess(options: &YardbirdOptions, timeout: Duration) -> Subp
         };
     let mut command = Command::new(&yardbird_bin);
     command.arg("--options-json").arg(&options_path);
-    let mut outcome = run_command_with_timeout(&mut command, timeout, Some(&progress_path));
+    let timed_concrete = matches!(options.strategy, yardbird::Strategy::Concrete)
+        && options.policy.is_none()
+        && options
+            .filename
+            .as_deref()
+            .is_some_and(|name| name.ends_with(".vmt"));
+    let mut outcome =
+        run_command_with_timeout(&mut command, timeout, Some(&progress_path), timed_concrete);
     outcome.options_json = Some(options_json);
     outcome
 }
@@ -407,7 +414,23 @@ fn run_command_with_timeout(
     command: &mut Command,
     timeout: Duration,
     progress_path: Option<&Path>,
+    timed_concrete: bool,
 ) -> SubprocessOutcome {
+    // Grace is for the solver to unwind and Yardbird to persist statistics. The solver
+    // and the reported Timeout both use the original benchmark deadline.
+    let start = Instant::now();
+    let grace = if timed_concrete {
+        let deadline_ms =
+            u128::try_from(Utc::now().timestamp_millis()).unwrap() + timeout.as_millis();
+        command.env(
+            yardbird::GARDEN_SOLVER_DEADLINE_ENV,
+            deadline_ms.to_string(),
+        );
+        Duration::from_secs(3)
+    } else {
+        Duration::ZERO
+    };
+    let mut draining = false;
     let mut child = command
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -418,7 +441,6 @@ fn run_command_with_timeout(
     let mut stdout_reader = child.stdout.take().map(read_pipe_in_background);
     let mut stderr_reader = child.stderr.take().map(read_pipe_in_background);
     let pid = child.id();
-    let start = Instant::now();
 
     // Poll the subprocess until it completes or times out
     loop {
@@ -439,11 +461,24 @@ fn run_command_with_timeout(
                             progress
                         });
                 }
+                if draining
+                    || (timed_concrete
+                        && outcome
+                            .run_progress
+                            .as_ref()
+                            .is_some_and(|progress| progress.termination_reason == "timeout"))
+                {
+                    outcome.result = BenchmarkResult::Timeout(timeout.as_millis());
+                    if let Some(progress) = &mut outcome.run_progress {
+                        progress.termination_reason = "timeout".into();
+                    }
+                }
                 return outcome;
             }
             Ok(None) => {
                 // Process still running, check timeout
-                if start.elapsed() > timeout {
+                draining = start.elapsed() >= timeout;
+                if start.elapsed() >= timeout.saturating_add(grace) {
                     eprintln!("Timeout reached for PID {pid}, killing process");
                     let _ = child.kill();
                     let _ = child.wait();
@@ -1238,6 +1273,7 @@ individual_configs:
             &mut command,
             std::time::Duration::from_millis(300),
             Some(&path),
+            false,
         );
         let value = serde_json::to_value(outcome).unwrap();
         assert_eq!(value["result"]["Timeout"], 300);
@@ -1249,6 +1285,44 @@ individual_configs:
             value["run_progress"]["depth_completions"],
             checkpoint["depth_completions"]
         );
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn timed_concrete_can_flush_check_statistics_after_timeout() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("progress.json");
+        let checkpoint = serde_json::json!({
+            "termination_reason": "timeout", "elapsed_wall_secs": 0.3, "target_depth": 2,
+            "current_depth": 1, "deepest_completed_depth": 0, "current_refinement_step": 0,
+            "last_completed_action": "check",
+            "solver_instance_counts": {"quant instantiations": 73},
+            "depth_completions": [{"depth": 0, "elapsed_wall_secs": 0.01,
+                                  "solver_instance_counts": {"quant instantiations": 7}}]
+        });
+        let mut child = std::process::Command::new("sh");
+        child
+            .args([
+                "-c",
+                r#"sleep 0.3; printf '%s' "$1" > "$2""#,
+                "checkpoint-child",
+            ])
+            .arg(checkpoint.to_string())
+            .arg(&path);
+        let result = super::run_command_with_timeout(
+            &mut child,
+            std::time::Duration::from_millis(100),
+            Some(&path),
+            true,
+        );
+        let json = serde_json::to_value(result).unwrap();
+        assert_eq!(json["result"]["Timeout"], 100);
+        assert_eq!(json["run_progress"]["termination_reason"], "timeout");
+        assert_eq!(
+            json["run_progress"]["solver_instance_counts"]["quant instantiations"],
+            73
+        );
+        assert_eq!(json["run_progress"]["deepest_completed_depth"], 0);
     }
 
     #[test]
@@ -1275,6 +1349,7 @@ individual_configs:
                 &mut command,
                 std::time::Duration::from_millis(50),
                 Some(&path),
+                false,
             );
             let value = serde_json::to_value(outcome).unwrap();
             assert_eq!(value["result"]["Timeout"], 50);
@@ -1317,6 +1392,7 @@ individual_configs:
             &mut command,
             std::time::Duration::from_secs(2),
             Some(&path),
+            false,
         );
         let value = serde_json::to_value(outcome).unwrap();
         assert!(value["result"].get("Success").is_some());

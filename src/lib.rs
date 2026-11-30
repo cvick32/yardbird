@@ -69,6 +69,9 @@ pub mod transition_index;
 mod utils;
 pub mod vmt_bmc_session;
 
+/// Per-attempt Garden watchdog deadline, shared only with its concrete solver subprocess.
+pub const GARDEN_SOLVER_DEADLINE_ENV: &str = "YARDBIRD_GARDEN_SOLVER_DEADLINE_UNIX_MS";
+
 /// The array strategy and optional extensions constructed from one CLI
 /// configuration. Keeping them together ensures synthesis uses the same cost
 /// configuration as ordinary array refinement.
@@ -207,7 +210,7 @@ pub struct YardbirdOptions {
     #[arg(long, value_enum, default_value_t = InstantiationStrategyType::FullUnroll)]
     pub instantiation_strategy: InstantiationStrategyType,
 
-    /// Solver backend to use.
+    /// Solver backend to use. cvc5 enables MBQI alongside E-matching.
     #[arg(long, value_enum, default_value_t = SolverBackend::Z3)]
     pub solver: SolverBackend,
 
@@ -1002,6 +1005,16 @@ pub fn model_from_options(options: &YardbirdOptions) -> VMTModel {
     if options.print_file {
         let mut output = File::create("original.vmt").unwrap();
         let _ = output.write(vmt_model.as_vmt_string().as_bytes());
+    }
+    #[cfg(feature = "cvc5-backend")]
+    if options.solver == SolverBackend::Cvc5
+        && ((options.policy.is_none() && matches!(options.strategy, Strategy::Concrete))
+            || !options.theory.includes(Theory::Array))
+    {
+        // Prepare native arrays before quantifier ownership is applied. In the
+        // native-arrays split, Yardbird must also see the new pointwise binders.
+        return crate::solver::prepare_cvc5_model(vmt_model)
+            .expect("native cvc5 array preparation should preserve the VMT model");
     }
     vmt_model
 }

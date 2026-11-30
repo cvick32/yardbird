@@ -198,12 +198,9 @@ fn run_smtlib_with_strategy(
 /// Run SMTLIB in simple mode (no refinement)
 fn run_smtlib_simple(problem: &SMTLIBProblem, options: &YardbirdOptions) -> anyhow::Result<()> {
     let solver_capture = options.build_solver_capture();
-    let mut solver = SmtlibCommandExecutor::new_with_backend(
-        problem.get_logic(),
-        options.solver,
-        solver_capture.clone(),
-    )?
-    .with_profiler(options.build_profiler());
+    let mut solver =
+        SmtlibCommandExecutor::for_problem(problem, options.solver, solver_capture.clone())?
+            .with_profiler(options.build_profiler());
     solver.execute(problem)?;
     let profiling = solver.profiling();
     finish_solver_capture(solver_capture.as_ref(), &profiling)?;
@@ -271,6 +268,26 @@ fn print_strategy_results(
     Ok(())
 }
 
+/// Convert Garden's process-wide deadline to a monotonic instant once. Startup
+/// and VMT parsing consume the same budget as the solver.
+fn garden_solver_deadline() -> anyhow::Result<Option<std::time::Instant>> {
+    use std::time::{Instant, SystemTime, UNIX_EPOCH};
+
+    let Some(value) = std::env::var_os(yardbird::GARDEN_SOLVER_DEADLINE_ENV) else {
+        return Ok(None);
+    };
+    let millis: u64 = value
+        .to_str()
+        .ok_or_else(|| anyhow::anyhow!("invalid Garden deadline"))?
+        .parse()?;
+    let now = Instant::now();
+    let remaining =
+        Duration::from_millis(millis).saturating_sub(SystemTime::now().duration_since(UNIX_EPOCH)?);
+    Ok(Some(now.checked_add(remaining).ok_or_else(|| {
+        anyhow::anyhow!("Garden deadline out of range")
+    })?))
+}
+
 fn run_vmt_mode(options: &YardbirdOptions) -> anyhow::Result<()> {
     options.validate_solver_backend_for_vmt_mode()?;
     if options.one_shot.active() {
@@ -309,6 +326,9 @@ fn run_vmt_mode(options: &YardbirdOptions) -> anyhow::Result<()> {
             .with_proved_property_instance_limit(options.proved_property_instance_limit)
             .with_split_property_checks(options.split_property_checks)
             .with_solver_capture(solver_capture.clone());
+            if matches!(options.strategy, Strategy::Concrete) {
+                driver = driver.with_solver_check_deadline(garden_solver_deadline()?);
+            }
             if options.repl {
                 driver.add_extension(Repl);
             }
