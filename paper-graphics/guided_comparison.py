@@ -20,12 +20,21 @@ import matplotlib.pyplot as plt
 
 METHODS = ("jev", "jev-fallback", "openai", "yardbird", "z3")
 GUIDED = {"jev", "jev-fallback", "openai"}
-LABELS = {"jev": "JEV", "jev-fallback": "JEV + Yardbird", "openai": "OpenAI Astra",
-          "yardbird": "Yardbird abstract", "z3": "Z3 arrays"}
+LABELS = {
+    "jev": "JEV",
+    "jev-fallback": "JEV + Yardbird",
+    "openai": "OpenAI Astra",
+    "yardbird": "Yardbird abstract",
+    "z3": "Z3 arrays",
+}
 SOLVED = {"Success", "_FoundProof"}
 TOKEN_FIELDS = (
-    "input_tokens", "cached_input_tokens", "short_cache_write_tokens",
-    "long_cache_write_tokens", "uncached_input_tokens", "output_tokens",
+    "input_tokens",
+    "cached_input_tokens",
+    "short_cache_write_tokens",
+    "long_cache_write_tokens",
+    "uncached_input_tokens",
+    "output_tokens",
 )
 
 
@@ -50,7 +59,11 @@ def api_metrics(events: list[dict]) -> dict:
     # A killed/in-flight request has no response/cost record; do not report free.
     answered = {e.get("query_id") for e in calls}
     skipped = {e.get("query_id") for e in events if e["event"] == "request_skipped"}
-    unresolved = {e.get("query_id") for e in events if e["event"] == "request"} - answered - skipped
+    unresolved = (
+        {e.get("query_id") for e in events if e["event"] == "request"}
+        - answered
+        - skipped
+    )
     costs = [e["cost"].get("estimated_usd") for e in calls]
     unknown = sum(c is None for c in costs) + len(unresolved)
     episodes = [e for e in events if e["event"] == "episode_end"]
@@ -64,12 +77,23 @@ def api_metrics(events: list[dict]) -> dict:
         "accepted_episodes": accepted,
         "fallback_episodes": sum(bool(e.get("ordinary_fallback")) for e in episodes),
         "dry_run": any(e.get("outcome") == "dry_run" for e in events),
-        "resolved_models": ";".join(sorted({str(e.get("resolved_model") or e.get("response", {}).get("model"))
-                                           for e in calls if e.get("resolved_model") or e.get("response", {}).get("model")})),
+        "resolved_models": ";".join(
+            sorted(
+                {
+                    str(e.get("resolved_model") or e.get("response", {}).get("model"))
+                    for e in calls
+                    if e.get("resolved_model") or e.get("response", {}).get("model")
+                }
+            )
+        ),
     }
-    metrics["estimated_total_usd"] = None if unknown else metrics["estimated_subtotal_usd"]
+    metrics["estimated_total_usd"] = (
+        None if unknown else metrics["estimated_subtotal_usd"]
+    )
     for field in TOKEN_FIELDS:
-        metrics[field] = sum((e["cost"].get("tokens") or e["cost"]).get(field) or 0 for e in calls)
+        metrics[field] = sum(
+            (e["cost"].get("tokens") or e["cost"]).get(field) or 0 for e in calls
+        )
     return metrics
 
 
@@ -78,7 +102,11 @@ def suite_paths(inputs: list[Path]) -> list[Path]:
     for path in inputs:
         payload = json.loads(path.read_text())
         if "subruns" in payload:
-            paths.extend(Path(s["result_path"]) for s in payload["subruns"] if Path(s["result_path"]).exists())
+            paths.extend(
+                Path(s["result_path"])
+                for s in payload["subruns"]
+                if Path(s["result_path"]).exists()
+            )
         else:
             paths.append(path)
     return list(dict.fromkeys(paths))
@@ -90,7 +118,11 @@ def collect(inputs: list[Path]) -> tuple[list[dict], list[dict]]:
         suite = json.loads(path.read_text())
         metadata = suite["metadata"]
         runs, examples = metadata["planned_runs"], metadata["examples"]
-        observed = {(r["run_name"], b["example"]): r for b in suite["benchmarks"] for r in b["result"]}
+        observed = {
+            (r["run_name"], b["example"]): r
+            for b in suite["benchmarks"]
+            for r in b["result"]
+        }
         for run_index, run in enumerate(runs):
             method = run.split("_d", 1)[0]
             if method not in METHODS:
@@ -98,28 +130,41 @@ def collect(inputs: list[Path]) -> tuple[list[dict], list[dict]]:
             for example_index, example in enumerate(examples):
                 key = (method, example)
                 if key in rows:
-                    raise ValueError(f"Duplicate method/benchmark; pass one trial at a time: {key}")
+                    raise ValueError(
+                        f"Duplicate method/benchmark; pass one trial at a time: {key}"
+                    )
                 result = observed.get((run, example), {})
                 outcome = result.get("result", {"Pending": None})
                 status, payload = next(iter(outcome.items()))
                 payload = payload if isinstance(payload, dict) else {}
-                progress = result.get("run_progress") or payload.get("run_progress") or {}
+                progress = (
+                    result.get("run_progress") or payload.get("run_progress") or {}
+                )
                 embedded = result.get("api_usage")
                 if isinstance(embedded, dict):
                     # Embedded accounting is authoritative, including null totals.
                     # Figures work with results.json alone and do not re-read logs.
-                    api = {key: embedded.get(key, default) for key, default in api_metrics([]).items()}
+                    api = {
+                        key: embedded.get(key, default)
+                        for key, default in api_metrics([]).items()
+                    }
                     models = embedded.get("resolved_models", [])
-                    api["resolved_models"] = ";".join(models) if isinstance(models, list) else models
+                    api["resolved_models"] = (
+                        ";".join(models) if isinstance(models, list) else models
+                    )
                     log_available = embedded.get("log_available", False)
                     evidence_available = True
                     usage_source = "embedded"
                 else:
                     # Compatibility for old results and still-running benchmarks.
-                    log = path.with_suffix(".api") / f"{run_index:04}-{example_index:04}.jsonl"
+                    log = (
+                        path.with_suffix(".api")
+                        / f"{run_index:04}-{example_index:04}.jsonl"
+                    )
                     if not log.exists():
-                        original = result.get("llm" if method == "openai" else "decision_model", {}).get(
-                            "llm_log" if method == "openai" else "jev_log")
+                        original = result.get(
+                            "llm" if method == "openai" else "decision_model", {}
+                        ).get("llm_log" if method == "openai" else "jev_log")
                         if original:
                             log = Path(original)
                     events = read_events(log) if method in GUIDED else []
@@ -131,14 +176,18 @@ def collect(inputs: list[Path]) -> tuple[list[dict], list[dict]]:
                         api["estimated_total_usd"] = None
                 depth = progress.get("deepest_completed_depth")
                 row = {
-                    "method": method, "example": example, "status": status,
-                    "target_depth": result.get("depth"), "runtime_seconds": result.get("run_time", 0) / 1000,
+                    "method": method,
+                    "example": example,
+                    "status": status,
+                    "target_depth": result.get("depth"),
+                    "runtime_seconds": result.get("run_time", 0) / 1000,
                     "completed_depths": depth + 1 if depth is not None else 0,
                     "instantiations": payload.get("total_instantiations_added", 0),
                     "no_guided_fallback": result.get("no_guided_fallback"),
                     "api_log_available": log_available,
                     "api_evidence_available": evidence_available,
-                    "api_usage_source": usage_source, **api,
+                    "api_usage_source": usage_source,
+                    **api,
                 }
                 rows[key] = row
     summaries = []
@@ -146,21 +195,51 @@ def collect(inputs: list[Path]) -> tuple[list[dict], list[dict]]:
         selected = [r for r in rows.values() if r["method"] == method]
         if not selected:
             continue
-        summary = {"method": method, "planned": len(selected), "completed": sum(r["status"] != "Pending" for r in selected),
-                   "solved": sum(r["status"] in SOLVED for r in selected)}
-        for field in ("api_calls", "unknown_cost_calls", "estimated_subtotal_usd", "api_seconds",
-                      "episodes", "accepted_episodes", "fallback_episodes", *TOKEN_FIELDS):
+        summary = {
+            "method": method,
+            "planned": len(selected),
+            "completed": sum(r["status"] != "Pending" for r in selected),
+            "solved": sum(r["status"] in SOLVED for r in selected),
+        }
+        for field in (
+            "api_calls",
+            "unknown_cost_calls",
+            "estimated_subtotal_usd",
+            "api_seconds",
+            "episodes",
+            "accepted_episodes",
+            "fallback_episodes",
+            *TOKEN_FIELDS,
+        ):
             summary[field] = sum(r[field] for r in selected)
-        summary["estimated_total_usd"] = (summary["estimated_subtotal_usd"]
-                                          if all(r["estimated_total_usd"] is not None for r in selected) else None)
-        summary["missing_api_evidence"] = sum(not r["api_evidence_available"] for r in selected) if method in GUIDED else 0
-        summary["incomplete_accounting_runs"] = sum(r["estimated_total_usd"] is None for r in selected)
+        summary["estimated_total_usd"] = (
+            summary["estimated_subtotal_usd"]
+            if all(r["estimated_total_usd"] is not None for r in selected)
+            else None
+        )
+        summary["missing_api_evidence"] = (
+            sum(not r["api_evidence_available"] for r in selected)
+            if method in GUIDED
+            else 0
+        )
+        summary["incomplete_accounting_runs"] = sum(
+            r["estimated_total_usd"] is None for r in selected
+        )
         summary["dry_run"] = any(r["dry_run"] for r in selected)
-        summary["acceptance_rate"] = summary["accepted_episodes"] / summary["episodes"] if summary["episodes"] else None
+        summary["acceptance_rate"] = (
+            summary["accepted_episodes"] / summary["episodes"]
+            if summary["episodes"]
+            else None
+        )
         accepted = summary["accepted_episodes"]
-        summary["usd_per_accepted_episode"] = (summary["estimated_total_usd"] / accepted
-                                               if accepted and summary["estimated_total_usd"] is not None else None)
-        summary["api_seconds_per_accepted_episode"] = summary["api_seconds"] / accepted if accepted else None
+        summary["usd_per_accepted_episode"] = (
+            summary["estimated_total_usd"] / accepted
+            if accepted and summary["estimated_total_usd"] is not None
+            else None
+        )
+        summary["api_seconds_per_accepted_episode"] = (
+            summary["api_seconds"] / accepted if accepted else None
+        )
         summaries.append(summary)
     return list(rows.values()), summaries
 
@@ -181,7 +260,13 @@ def render(inputs: list[Path], output: Path) -> None:
     (output / "summary.json").write_text(json.dumps(summaries, indent=2) + "\n")
     dry_run = any(s["dry_run"] for s in summaries)
     partial = any(s["completed"] < s["planned"] for s in summaries)
-    note = "DRY RUN — pipeline check" if dry_run else "Partial results" if partial else "Single-trial evaluation"
+    note = (
+        "DRY RUN — pipeline check"
+        if dry_run
+        else "Partial results"
+        if partial
+        else "Single-trial evaluation"
+    )
 
     def save(fig, name):
         fig.suptitle(note)
@@ -196,9 +281,20 @@ def render(inputs: list[Path], output: Path) -> None:
     guided_labels = [LABELS[s["method"]] for s in guided]
     fig, ax = plt.subplots(figsize=(9, 4))
     bottom = [0] * len(methods)
-    statuses = ("Success", "_FoundProof", "NoProgress", "Timeout", "Failed", "Error", "Pending")
+    statuses = (
+        "Success",
+        "_FoundProof",
+        "NoProgress",
+        "Timeout",
+        "Failed",
+        "Error",
+        "Pending",
+    )
     for status in statuses:
-        values = [sum(r["method"] == method and r["status"] == status for r in rows) for method in methods]
+        values = [
+            sum(r["method"] == method and r["status"] == status for r in rows)
+            for method in methods
+        ]
         if any(values):
             ax.bar(labels, values, bottom=bottom, label=status)
             bottom = [a + b for a, b in zip(bottom, values)]
@@ -213,16 +309,27 @@ def render(inputs: list[Path], output: Path) -> None:
     ]:
         fig, ax = plt.subplots(figsize=(7, 4))
         for method, label in zip(methods, labels):
-            values = sorted(r[field] for r in rows if r["method"] == method and
-                            (r["status"] in SOLVED if solved_only else r["status"] != "Pending"))
+            values = sorted(
+                r[field]
+                for r in rows
+                if r["method"] == method
+                and (r["status"] in SOLVED if solved_only else r["status"] != "Pending")
+            )
             ax.plot(range(1, len(values) + 1), values, label=label, marker=".")
         ax.set(xlabel="Benchmarks (sorted independently)", ylabel=ylabel)
         ax.legend(fontsize=8)
         save(fig, name)
 
     fig, axes = plt.subplots(1, 3, figsize=(12, 4))
-    for ax, field, label in zip(axes, ("estimated_subtotal_usd", "api_seconds", "acceptance_rate"),
-                               ("Known estimated API spend (USD)", "API latency (seconds)", "Accepted / completed episodes")):
+    for ax, field, label in zip(
+        axes,
+        ("estimated_subtotal_usd", "api_seconds", "acceptance_rate"),
+        (
+            "Known estimated API spend (USD)",
+            "API latency (seconds)",
+            "Accepted / completed episodes",
+        ),
+    ):
         ax.bar(guided_labels, [s[field] or 0 for s in guided])
         ax.tick_params(axis="x", labelsize=8)
         ax.set_ylabel(label)
@@ -235,10 +342,19 @@ def render(inputs: list[Path], output: Path) -> None:
     save(fig, "api_cost_latency_acceptance")
 
     fig, ax = plt.subplots(figsize=(7, 4))
-    llm = next((s for s in summaries if s["method"] == "openai"), {field: 0 for field in TOKEN_FIELDS})
-    ax.bar(("Uncached", "Cache reads", "Cache writes", "Output"),
-           [llm["uncached_input_tokens"], llm["cached_input_tokens"],
-            llm["short_cache_write_tokens"] + llm["long_cache_write_tokens"], llm["output_tokens"]])
+    llm = next(
+        (s for s in summaries if s["method"] == "openai"),
+        {field: 0 for field in TOKEN_FIELDS},
+    )
+    ax.bar(
+        ("Uncached", "Cache reads", "Cache writes", "Output"),
+        [
+            llm["uncached_input_tokens"],
+            llm["cached_input_tokens"],
+            llm["short_cache_write_tokens"] + llm["long_cache_write_tokens"],
+            llm["output_tokens"],
+        ],
+    )
     ax.set_ylabel("OpenAI tokens with normalized usage available")
     save(fig, "prompt_cache")
     outcomes = Counter(r["status"] for r in rows)

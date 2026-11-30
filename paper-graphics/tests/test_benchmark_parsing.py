@@ -14,12 +14,22 @@ class BenchmarkParserTests(unittest.TestCase):
         parser = BenchmarkParser.__new__(BenchmarkParser)
         for strategy in ("concrete", "abstract-with-quantifiers"):
             entry = {
-                "strategy": strategy, "cost_function": "bmc-cost",
-                "result": {"Success": {"solver_statistics": {"stats": {
-                    "quant instantiations": 12580032, "array ext ax": 18739,
-                    "array ax1": 2, "total.array ax1": 5,
-                    "array ax2": 3, "abstract.array ax1": 5,
-                }}}},
+                "strategy": strategy,
+                "cost_function": "bmc-cost",
+                "result": {
+                    "Success": {
+                        "solver_statistics": {
+                            "stats": {
+                                "quant instantiations": 12580032,
+                                "array ext ax": 18739,
+                                "array ax1": 2,
+                                "total.array ax1": 5,
+                                "array ax2": 3,
+                                "abstract.array ax1": 5,
+                            }
+                        }
+                    }
+                },
             }
             parsed = parser._parse_single_result("client_server.vmt", entry)
             self.assertEqual(parsed.used_instantiations, 12580032 + 18739 + 5 + 3)
@@ -27,51 +37,95 @@ class BenchmarkParserTests(unittest.TestCase):
     def test_countermodel_ablation_settings_remain_distinct(self):
         parser = BenchmarkParser.__new__(BenchmarkParser)
         base = {
-            "strategy": "abstract", "cost_function": "bmc-cost",
-            "policy": "countermodel-guided", "guidance_schedule": "immediate",
-            "guidance_work": 4096, "guidance_transition_order": "predecessor-first",
-            "guidance_action_requirements": "when-unproductive", "prefer_axioms": False,
+            "strategy": "abstract",
+            "cost_function": "bmc-cost",
+            "policy": "countermodel-guided",
+            "guidance_schedule": "immediate",
+            "guidance_work": 4096,
+            "guidance_transition_order": "predecessor-first",
+            "guidance_action_requirements": "when-unproductive",
+            "prefer_axioms": False,
             "result": {"Timeout": 500000},
         }
-        variants = [{}, {"theory": "array"}, {"theory": "quantifiers"}, {"guidance_work": 1024},
-                    {"guidance_transition_order": "current-first"},
-                    {"guidance_action_requirements": "always"},
-                    {"prefer_axioms": True}]
-        results = [parser._parse_single_result("bakery.vmt", {**base, **v})
-                   for v in variants]
+        variants = [
+            {},
+            {"theory": "array"},
+            {"theory": "quantifiers"},
+            {"guidance_work": 1024},
+            {"guidance_transition_order": "current-first"},
+            {"guidance_action_requirements": "always"},
+            {"prefer_axioms": True},
+        ]
+        results = [
+            parser._parse_single_result("bakery.vmt", {**base, **v}) for v in variants
+        ]
         _, keys = group_benchmark_results(results)
         self.assertEqual(len(keys), len(variants))
         self.assertEqual(len({r.get_display_name() for r in results}), len(variants))
         for result, variant in zip(results, variants):
-            self.assertEqual(result.get_configuration()["theory"], variant.get("theory", "auto"))
-            for key in ("guidance_work", "guidance_transition_order",
-                        "guidance_action_requirements", "prefer_axioms"):
-                self.assertEqual(result.get_configuration()[key], variant.get(key, base[key]))
+            self.assertEqual(
+                result.get_configuration()["theory"], variant.get("theory", "auto")
+            )
+            for key in (
+                "guidance_work",
+                "guidance_transition_order",
+                "guidance_action_requirements",
+                "prefer_axioms",
+            ):
+                self.assertEqual(
+                    result.get_configuration()[key], variant.get(key, base[key])
+                )
 
     def test_reasoning_sweep_configurations_remain_distinct(self):
         parser = BenchmarkParser.__new__(BenchmarkParser)
-        results = [parser._parse_single_result("a.vmt", {
-            "strategy": "abstract", "cost_function": "bmc-cost",
-            "policy": "llm-one-shot", "no_guided_fallback": True,
-            "llm": {"llm_provider": "openai", "llm_model": model,
-                    "llm_reasoning_effort": effort, "llm_max_output_tokens": 32768},
-            "result": {"Timeout": 120000},
-        }) for model, effort in [
-            ("gpt-6-astra", "low"), ("gpt-6-astra", "high"), ("gpt-6-astra", "max"),
-            ("gpt-6-luna", "low"), ("gpt-6-luna", "medium"), ("gpt-6-luna", "high"),
-        ]]
+        results = [
+            parser._parse_single_result(
+                "a.vmt",
+                {
+                    "strategy": "abstract",
+                    "cost_function": "bmc-cost",
+                    "policy": "llm-one-shot",
+                    "no_guided_fallback": True,
+                    "llm": {
+                        "llm_provider": "openai",
+                        "llm_model": model,
+                        "llm_reasoning_effort": effort,
+                        "llm_max_output_tokens": 32768,
+                    },
+                    "result": {"Timeout": 120000},
+                },
+            )
+            for model, effort in [
+                ("gpt-6-astra", "low"),
+                ("gpt-6-astra", "high"),
+                ("gpt-6-astra", "max"),
+                ("gpt-6-luna", "low"),
+                ("gpt-6-luna", "medium"),
+                ("gpt-6-luna", "high"),
+            ]
+        ]
         _, keys = group_benchmark_results(results)
         self.assertEqual(len(keys), 6)
         self.assertEqual(len({r.get_display_name() for r in results}), 6)
-        self.assertEqual(results[0].get_configuration()["llm"]["llm_reasoning_effort"], "low")
+        self.assertEqual(
+            results[0].get_configuration()["llm"]["llm_reasoning_effort"], "low"
+        )
 
     def test_guided_identity_uses_behavior_not_log_paths_or_pricing(self):
         parser = BenchmarkParser.__new__(BenchmarkParser)
+
         def parse(policy, section, settings):
-            return parser._parse_single_result("a.vmt", {
-                "strategy": "abstract", "cost_function": "bmc-cost", "policy": policy,
-                section: settings, "result": {"Timeout": 120000},
-            })
+            return parser._parse_single_result(
+                "a.vmt",
+                {
+                    "strategy": "abstract",
+                    "cost_function": "bmc-cost",
+                    "policy": policy,
+                    section: settings,
+                    "result": {"Timeout": 120000},
+                },
+            )
+
         for policy, section, field, first, second in [
             ("llm-one-shot", "llm", "llm_max_output_tokens", 4096, 32768),
             ("llm", "llm", "llm_max_calls", 10, 20),
@@ -85,21 +139,34 @@ class BenchmarkParserTests(unittest.TestCase):
                 b = parse(policy, section, {field: second})
                 self.assertNotEqual(a.get_strategy_id(), b.get_strategy_id())
         a = parse("llm-one-shot", "llm", {"llm_model": "model", "llm_log": "a.jsonl"})
-        b = parse("llm-one-shot", "llm", {"llm_model": "model", "llm_log": "b.jsonl", "pricing": {"rate": 1}})
+        b = parse(
+            "llm-one-shot",
+            "llm",
+            {"llm_model": "model", "llm_log": "b.jsonl", "pricing": {"rate": 1}},
+        )
         self.assertEqual(a.get_strategy_id(), b.get_strategy_id())
         with self.assertRaisesRegex(ValueError, "Duplicate benchmark/configuration"):
             group_benchmark_results([a, b])
 
     def test_strict_and_fallback_jev_remain_distinct_in_legacy_figures(self):
         parser = BenchmarkParser.__new__(BenchmarkParser)
-        results = [parser._parse_single_result("a.vmt", {
-            "strategy": "abstract", "cost_function": "bmc-cost",
-            "policy": "one-shot", "no_guided_fallback": strict,
-            "result": {"Timeout": 1000},
-        }) for strict in (True, False)]
+        results = [
+            parser._parse_single_result(
+                "a.vmt",
+                {
+                    "strategy": "abstract",
+                    "cost_function": "bmc-cost",
+                    "policy": "one-shot",
+                    "no_guided_fallback": strict,
+                    "result": {"Timeout": 1000},
+                },
+            )
+            for strict in (True, False)
+        ]
         self.assertNotEqual(results[0].get_strategy_id(), results[1].get_strategy_id())
-        self.assertNotEqual(results[0].get_display_name(), results[1].get_display_name())
-
+        self.assertNotEqual(
+            results[0].get_display_name(), results[1].get_display_name()
+        )
 
     def test_named_policies_and_guidance_schedules_remain_separate(self) -> None:
         parser = BenchmarkParser.__new__(BenchmarkParser)
@@ -251,6 +318,14 @@ class BenchmarkParserTests(unittest.TestCase):
         )
         baseline_id = result.get_strategy_id()
         self.assertEqual(choose_baseline_strategy({baseline_id, "other"}), baseline_id)
+
+    def test_quantified_axiom_series_identify_the_solver(self):
+        parser = BenchmarkParser.__new__(BenchmarkParser)
+        entry = {"strategy": "abstract-with-quantifiers", "result": {"Timeout": {}}}
+        cvc5 = parser._parse_single_result("a.vmt", {**entry, "solver": "cvc5"})
+        z3 = parser._parse_single_result("a.vmt", {**entry, "solver": "z3"})
+        self.assertEqual(cvc5.get_display_name(), "CVC5 Quantified Axioms")
+        self.assertNotEqual(cvc5.get_strategy_id(), z3.get_strategy_id())
 
     def test_recurrent_product_flag_has_distinct_identity_and_label(self) -> None:
         def entry(enabled: bool) -> dict:

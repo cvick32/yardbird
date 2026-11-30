@@ -27,7 +27,10 @@ from report.typst import typst_table  # noqa: E402
 from report.completed_depths import generate_depth_report  # noqa: E402
 from report.instantiation_depths import generate_instantiation_report  # noqa: E402
 from report.protocol_depths import protocol_depth_sections  # noqa: E402
-from guided_tables import generate as generate_guided_tables, supports as supports_guided_tables  # noqa: E402
+from guided_tables import (  # noqa: E402
+    generate as generate_guided_tables,
+    supports as supports_guided_tables,
+)
 
 
 FIGURE_PREFIXES = (
@@ -632,11 +635,13 @@ def workbook_body(
         lines.append(detail)
     lines.append("")
     if any(subrun["status"] != "COMPLETED" for subrun in manifest["subruns"]):
-        lines.extend([
-            "*Incomplete evaluation:* Analysis includes only completed subruns. "
-            "Failed or interrupted subruns and their partial snapshots are excluded.",
-            "",
-        ])
+        lines.extend(
+            [
+                "*Incomplete evaluation:* Analysis includes only completed subruns. "
+                "Failed or interrupted subruns and their partial snapshots are excluded.",
+                "",
+            ]
+        )
 
     runtime_cactus = [
         asset for asset in figure_assets if asset.stem == "runtime_cactus_plot"
@@ -653,21 +658,41 @@ def workbook_body(
     ]
     if not full:
         overview = analysis["overview"]
-        lines.extend([
-            "= Coverage", "",
-            f"{overview['benchmark_count']} benchmarks, {overview['strategy_count']} strategies. "
-            "Cactus plots summarize successful runs; the depth matrix includes partial progress. "
-            "A completed BMC bound is not an unbounded proof.", "",
-            typst_table(["Strategy", "Successful", "Unsuccessful", "Missing"], [
-                [row["display_name"], row["solved"], row["unsolved"], row["missing_results"]]
-                for row in analysis["strategy_summaries"]
-            ], columns="(2fr, 1fr, 1fr, 1fr)"), "",
-        ])
+        lines.extend(
+            [
+                "= Coverage",
+                "",
+                f"{overview['benchmark_count']} benchmarks, {overview['strategy_count']} strategies. "
+                "Cactus plots summarize successful runs; the depth matrix includes partial progress. "
+                "A completed BMC bound is not an unbounded proof.",
+                "",
+                typst_table(
+                    ["Strategy", "Successful", "Unsuccessful", "Missing"],
+                    [
+                        [
+                            row["display_name"],
+                            row["solved"],
+                            row["unsolved"],
+                            row["missing_results"],
+                        ]
+                        for row in analysis["strategy_summaries"]
+                    ],
+                    columns="(2fr, 1fr, 1fr, 1fr)",
+                ),
+                "",
+            ]
+        )
         lines.extend(figure_workbook_sections(runtime_cactus))
         lines.extend(depth_sections or [])
-        lines.extend(figure_workbook_sections([
-            asset for asset in figure_assets if asset.stem == "instantiation_cactus_plot"
-        ]))
+        lines.extend(
+            figure_workbook_sections(
+                [
+                    asset
+                    for asset in figure_assets
+                    if asset.stem == "instantiation_cactus_plot"
+                ]
+            )
+        )
         return "\n".join(lines)
 
     lines.extend(summary_workbook_sections(analysis))
@@ -744,10 +769,15 @@ def build_report_from_manifest(
         parsed = BenchmarkParser([Path(subrun["result_path"])])
         representatives = {r.get_strategy_id(): r for r in parsed.all_results}
         for key, result in representatives.items():
-            label = (subrun["benchmark_type"] if len(representatives) == 1
-                     else result.get_display_name())
+            label = (
+                subrun["benchmark_type"]
+                if len(representatives) == 1
+                else result.get_display_name()
+            )
             labels.setdefault(key, label)
-    repeated = {label for label in labels.values() if list(labels.values()).count(label) > 1}
+    repeated = {
+        label for label in labels.values() if list(labels.values()).count(label) > 1
+    }
     for index, key in enumerate(labels):
         if labels[key] in repeated:
             labels[key] += f" (S{index + 1})"
@@ -758,16 +788,22 @@ def build_report_from_manifest(
         raise RuntimeError("No benchmark strategies were found in the run artifacts")
     analysis = build_analysis(grouped, strategy_keys, baseline_strategy)
     data_exports = write_analysis_exports(report_dir, analysis)
-    instrumentation_report = build_instrumentation_report(manifest, report_dir) if full else None
+    instrumentation_report = (
+        build_instrumentation_report(manifest, report_dir) if full else None
+    )
     depth_sections, depth_exports = generate_depth_report(grouped, labels, report_dir)
-    instance_sections, instance_exports = generate_instantiation_report(grouped, labels, report_dir)
+    instance_sections, instance_exports = generate_instantiation_report(
+        grouped, labels, report_dir
+    )
     guided_tables = (
         generate_guided_tables(json_files, report_dir / "guided_tables")
-        if full and supports_guided_tables(json_files) else None
+        if full and supports_guided_tables(json_files)
+        else None
     )
-    include_pairwise = full and (pairwise_figures == "all" or (
-        pairwise_figures == "auto" and len(strategy_keys) <= 8
-    ))
+    include_pairwise = full and (
+        pairwise_figures == "all"
+        or (pairwise_figures == "auto" and len(strategy_keys) <= 8)
+    )
     generate_figures(
         grouped,
         strategy_keys,
@@ -794,9 +830,12 @@ def build_report_from_manifest(
             compiled_assets,
             table_sources,
             instrumentation_report.sections if instrumentation_report else [],
-            depth_sections + instance_sections + (
+            depth_sections
+            + instance_sections
+            + (
                 protocol_depth_sections(grouped) + guided_table_sections(guided_tables)
-                if full else []
+                if full
+                else []
             ),
             full=full,
         )
@@ -815,7 +854,9 @@ def build_report_from_manifest(
         "figure_assets": [str(path) for path in compiled_assets],
         "table_tex": [str(path) for path in table_sources],
         "pairwise_figures": include_pairwise,
-        "guided_table_data": str(report_dir / "guided_tables" / "table_data.json") if guided_tables else None,
+        "guided_table_data": str(report_dir / "guided_tables" / "table_data.json")
+        if guided_tables
+        else None,
         "full": full,
         **depth_exports,
         **instance_exports,
@@ -830,12 +871,21 @@ def guided_table_sections(generated: dict | None) -> list[str]:
     """Use the same cells and definitions in the workbook and TeX exports."""
     sections = []
     for spec in generated["specs"] if generated else []:
-        columns = "(" + ", ".join(["2fr", *(["1fr"] * (len(spec["headers"]) - 1))]) + ")"
-        sections.extend([
-            "#pagebreak()", "", "= " + spec["caption"], "",
-            typst_table(spec["headers"], spec["rows"], columns=columns), "",
-            "#text(size: 8pt, " + json.dumps(spec["notes"]) + ")", "",
-        ])
+        columns = (
+            "(" + ", ".join(["2fr", *(["1fr"] * (len(spec["headers"]) - 1))]) + ")"
+        )
+        sections.extend(
+            [
+                "#pagebreak()",
+                "",
+                "= " + spec["caption"],
+                "",
+                typst_table(spec["headers"], spec["rows"], columns=columns),
+                "",
+                "#text(size: 8pt, " + json.dumps(spec["notes"]) + ")",
+                "",
+            ]
+        )
     return sections
 
 
@@ -893,7 +943,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--run-dir", required=True, type=Path, help="Path to the run directory"
     )
-    parser.add_argument("--full", action="store_true", help="Include detailed tables and solver diagnostics")
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="Include detailed tables and solver diagnostics",
+    )
     parser.add_argument("--name", help="Display name for a standalone result report")
     parser.add_argument(
         "--pairwise-figures",

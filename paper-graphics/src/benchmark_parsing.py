@@ -5,7 +5,12 @@ from pathlib import Path
 import re
 from typing import Optional
 
-SOLVER_INSTANCE_STATS = ["array ax1", "array ax2", "array ext ax", "quant instantiations"]
+SOLVER_INSTANCE_STATS = [
+    "array ax1",
+    "array ax2",
+    "array ext ax",
+    "quant instantiations",
+]
 SOLVED_RESULT_TYPES = {"Success", "_FoundProof"}
 JSON_READ_CHUNK_SIZE = 1024 * 1024
 
@@ -23,9 +28,12 @@ def guided_configuration(entry: dict) -> dict:
     """Keep active policy settings, excluding per-example logs and billing rates."""
     section = GUIDED_SETTINGS_SECTION.get(entry.get("policy"))
     settings = {
-        key: value for key, value in (entry.get(section) or {}).items()
-        if value is not None and not key.endswith("_log")
-        and key != "pricing" and "_usd_per_million" not in key
+        key: value
+        for key, value in (entry.get(section) or {}).items()
+        if value is not None
+        and not key.endswith("_log")
+        and key != "pricing"
+        and "_usd_per_million" not in key
     }
     return {section: settings} if settings else {}
 
@@ -78,7 +86,6 @@ class BenchmarkResult:
     guidance_action_requirements: Optional[str] = None
     prefer_axioms: Optional[bool] = None
 
-
     timeout_ms: Optional[float] = None
     guided_settings: dict = field(default_factory=dict)
     report_label: Optional[str] = None
@@ -92,7 +99,9 @@ class BenchmarkResult:
 
     @property
     def uses_native_counts(self) -> bool:
-        return self.strategy == "concrete" or hybrid_ownership(self.strategy, self.theory)
+        return self.strategy == "concrete" or hybrid_ownership(
+            self.strategy, self.theory
+        )
 
     def plot_runtime_ms(self) -> float:
         """Use the recorded limit for timeouts, elapsed time for other outcomes."""
@@ -111,7 +120,6 @@ class BenchmarkResult:
                 self.guidance_transition_order,
                 self.guidance_action_requirements,
                 self.prefer_axioms,
-
                 self.instantiation_ranker,
                 self.candidate_winners_per_group,
                 self.property_check_mode,
@@ -142,7 +150,6 @@ class BenchmarkResult:
             "guidance_transition_order": self.guidance_transition_order,
             "guidance_action_requirements": self.guidance_action_requirements,
             "prefer_axioms": self.prefer_axioms,
-
             "solver": self.solver,
             "strategy": self.strategy,
             "cost_function": self.cost_function,
@@ -175,15 +182,20 @@ class BenchmarkResult:
                 components: list[tuple[str, object | None]] = [
                     ("theory", self.theory if self.theory != "auto" else None),
                     ("policy", self.policy),
-                    ("fallback", None if self.no_guided_fallback is None else
-                     "disabled" if self.no_guided_fallback else "ordinary"),
+                    (
+                        "fallback",
+                        None
+                        if self.no_guided_fallback is None
+                        else "disabled"
+                        if self.no_guided_fallback
+                        else "ordinary",
+                    ),
                     ("guidance", self.guidance_schedule),
                     ("work", self.guidance_work),
                     ("tuple-work", self.source_tuple_work),
                     ("transition", self.guidance_transition_order),
                     ("requirements", self.guidance_action_requirements),
                     ("prefer-axioms", self.prefer_axioms),
-
                     ("solver", self.solver),
                     ("depth", self.depth),
                     ("egraph", self.egraph_builder),
@@ -232,7 +244,9 @@ class BenchmarkResult:
                 )
                 if self.guided_settings:
                     # Bound filenames while preserving all active policy settings.
-                    encoded = json.dumps(self.guided_settings, sort_keys=True, separators=(",", ":"))
+                    encoded = json.dumps(
+                        self.guided_settings, sort_keys=True, separators=(",", ":")
+                    )
                     digest = hashlib.sha256(encoded.encode()).hexdigest()[:16]
                     suffix += f"__guided-{digest}"
                 return f"{strategy_id}__{suffix}"
@@ -251,20 +265,20 @@ class BenchmarkResult:
                 if value is not None
             )
             return f"{self.strategy}__{suffix}" if suffix else self.strategy
+        if self.strategy == "abstract-with-quantifiers" and self.solver == "cvc5":
+            return f"{self.strategy}__solver-cvc5"
         return self.strategy
 
     def get_display_name(self) -> str:
         if self.report_label is not None:
             return self.report_label
         if self.strategy == "concrete":
-            name = "Z3 Array Theory"
+            name = f"{(self.solver or 'z3').upper()} Array Theory"
             if not self.property_check_mode and self.solver in {None, "z3"}:
                 return name
             if self.depth:
                 name = f"{name} d{self.depth}"
             details = []
-            if self.solver and self.solver != "z3":
-                details.append(self.solver.upper())
             property_names = {
                 "scoped": "scoped",
                 "assumptions": "assuming",
@@ -280,6 +294,8 @@ class BenchmarkResult:
                 name = f"{name} [{', '.join(details)}]"
             return name
         elif self.strategy == "abstract-with-quantifiers":
+            if self.solver == "cvc5":
+                return "CVC5 Quantified Axioms"
             return "Z3 MBQI"
         elif self.strategy == "abstract":
             display_names = {
@@ -321,7 +337,9 @@ class BenchmarkResult:
                 if "random_seed" in random:
                     details.append(f"seed={random['random_seed']}")
                 if self.no_guided_fallback is not None:
-                    details.append("strict" if self.no_guided_fallback else "ordinary fallback")
+                    details.append(
+                        "strict" if self.no_guided_fallback else "ordinary fallback"
+                    )
                 if self.theory != "auto":
                     details.append(f"theory={self.theory}")
                 if self.guidance_work is not None:
@@ -333,7 +351,9 @@ class BenchmarkResult:
                 if self.guidance_action_requirements is not None:
                     details.append(f"requirements={self.guidance_action_requirements}")
                 if self.prefer_axioms is not None:
-                    details.append("axioms first" if self.prefer_axioms else "default axiom order")
+                    details.append(
+                        "axioms first" if self.prefer_axioms else "default axiom order"
+                    )
                 if self.guidance_schedule:
                     details.append(self.guidance_schedule)
                 if self.solver and self.solver != "z3":
@@ -415,8 +435,18 @@ class BenchmarkResult:
         """Return a semantic PGFPlots style for an ablation configuration."""
         if self.strategy != "abstract" or not self.has_extended_configuration():
             return None
-        if self.policy in {"one-shot", "conditional-binding", "llm-one-shot", "llm", "symbolic-llm"}:
-            color = "softPurple" if self.policy in {"llm-one-shot", "llm", "symbolic-llm"} else "softGreen"
+        if self.policy in {
+            "one-shot",
+            "conditional-binding",
+            "llm-one-shot",
+            "llm",
+            "symbolic-llm",
+        }:
+            color = (
+                "softPurple"
+                if self.policy in {"llm-one-shot", "llm", "symbolic-llm"}
+                else "softGreen"
+            )
             line = "densely dashed" if self.no_guided_fallback is False else "solid"
             return f"color={color}, very thick, {line}, mark=none"
         if self.instantiation_ranker == "term-cost":
@@ -685,29 +715,39 @@ class BenchmarkParser:
             theory=result_entry.get("theory", "auto"),
             guided_settings=guided_configuration(result_entry),
             policy=result_entry.get("policy"),
-            no_guided_fallback=(result_entry.get("no_guided_fallback")
-                if result_entry.get("policy") in GUIDED_SETTINGS_SECTION else None),
+            no_guided_fallback=(
+                result_entry.get("no_guided_fallback")
+                if result_entry.get("policy") in GUIDED_SETTINGS_SECTION
+                else None
+            ),
             guidance_schedule=result_entry.get("guidance_schedule"),
             guidance_work=result_entry.get("guidance_work"),
             source_tuple_work=result_entry.get("source_tuple_work"),
             guidance_transition_order=result_entry.get("guidance_transition_order"),
-            guidance_action_requirements=result_entry.get("guidance_action_requirements"),
+            guidance_action_requirements=result_entry.get(
+                "guidance_action_requirements"
+            ),
             prefer_axioms=result_entry.get("prefer_axioms"),
-
             run_progress=run_progress,
             unsat_instantiation_totals={
                 event["bmc_depth"]: event["total_instantiations_added"]
                 for event in (payload.get("unsat_events") or [])
                 if event.get("bmc_depth") is not None
                 and event.get("total_instantiations_added") is not None
-            } if isinstance(payload, dict) else {},
+            }
+            if isinstance(payload, dict)
+            else {},
             native_unsat_snapshots={
                 event["bmc_depth"]: {
-                    key: event["solver_stats_snapshot"].get(key, 0) for key in SOLVER_INSTANCE_STATS
+                    key: event["solver_stats_snapshot"].get(key, 0)
+                    for key in SOLVER_INSTANCE_STATS
                 }
                 for event in (payload.get("unsat_events") or [])
-                if event.get("bmc_depth") is not None and event.get("solver_stats_snapshot")
-            } if isinstance(payload, dict) else {},
+                if event.get("bmc_depth") is not None
+                and event.get("solver_stats_snapshot")
+            }
+            if isinstance(payload, dict)
+            else {},
             native_terminal_snapshot=(
                 (payload.get("solver_statistics") or {}).get("stats")
                 if isinstance(payload, dict)

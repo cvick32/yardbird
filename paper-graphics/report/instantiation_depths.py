@@ -15,6 +15,7 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 
+from report.typst import typst_table
 from src.benchmark_parsing import SOLVER_INSTANCE_STATS
 
 
@@ -44,7 +45,9 @@ def native_counts(snapshot):
     # A recorded solver snapshot omits unused counters. An absent snapshot is unknown.
     quant = int(snapshot.get("quant instantiations", 0))
     array = sum(
-        int(snapshot.get(key, 0)) for key in SOLVER_INSTANCE_STATS if key != "quant instantiations"
+        int(snapshot.get(key, 0))
+        for key in SOLVER_INSTANCE_STATS
+        if key != "quant instantiations"
     )
     return quant, array
 
@@ -60,7 +63,9 @@ def depth_work(result):
         count = completion.get("total_instantiations_added")
         if count is not None:
             totals[depth] = count
-        snapshot = completion.get("solver_instance_counts", completion.get("z3_instance_counts"))
+        snapshot = completion.get(
+            "solver_instance_counts", completion.get("z3_instance_counts")
+        )
         if snapshot is not None:
             snapshots[depth] = snapshot
         if (
@@ -71,7 +76,9 @@ def depth_work(result):
     deepest = progress.get("deepest_completed_depth")
     if deepest is None:
         deepest = max(totals.keys() | snapshots.keys(), default=-1)
-    outcomes = {d: "after deadline" if d in late else "completed" for d in range(deepest + 1)}
+    outcomes = {
+        d: "after deadline" if d in late else "completed" for d in range(deepest + 1)
+    }
     current = progress.get("current_depth")
     if current is not None and current > deepest:
         outcomes[current] = progress.get("termination_reason") or "unfinished"
@@ -102,7 +109,16 @@ def depth_work(result):
                 added = add_counts(added, yardbird_added)
         else:
             total, added = installed, yardbird_added
-        yield DepthWork(depth, outcome, total, added, quant_added, array_added, installed, yardbird_added)
+        yield DepthWork(
+            depth,
+            outcome,
+            total,
+            added,
+            quant_added,
+            array_added,
+            installed,
+            yardbird_added,
+        )
         previous_depth, previous_installed = depth, installed
         previous_quant, previous_array = quant, array
 
@@ -119,12 +135,19 @@ def save_figure(fig, report_dir, stem, assets):
 def budget_figure(series, labels, keys, report_dir, stem, assets, maximum):
     fig, ax = plt.subplots(figsize=(9, 4.8), layout="constrained")
     right_edge = maximum * 1.25
-    for key in keys:
+    for index, key in enumerate(keys):
         counts = series[key]
         # A repeated budget can discharge multiple depths, including at budget zero.
         budgets = sorted({0, right_edge, *counts})
         coverage = np.cumsum([counts[b] for b in budgets])
-        ax.step(budgets, coverage, where="post", label=labels[key])
+        # Each page has up to 14 curves. Distinguish the repeated Matplotlib colors.
+        ax.step(
+            budgets,
+            coverage,
+            where="post",
+            label=labels[key],
+            linestyle="solid" if index < 10 else "dashed",
+        )
     ax.set_xscale("symlog", linthresh=1)
     ax.set_xlim(0, right_edge)
     ax.set_ylim(bottom=0)
@@ -136,7 +159,16 @@ def budget_figure(series, labels, keys, report_dir, stem, assets, maximum):
     return save_figure(fig, report_dir, stem, assets)
 
 
-COLORS = ["#f3f4f5", "#b8bec6", "#eadfd0", "#e0f2ef", "#a9dcd0", "#65b9a6", "#278575", "#104e49"]
+COLORS = [
+    "#f3f4f5",
+    "#b8bec6",
+    "#eadfd0",
+    "#e0f2ef",
+    "#a9dcd0",
+    "#65b9a6",
+    "#278575",
+    "#104e49",
+]
 
 
 def heatmap(work, grouped, labels, names, keys, start, stop, report_dir, stem, assets):
@@ -151,22 +183,29 @@ def heatmap(work, grouped, labels, names, keys, start, stop, report_dir, stem, a
         cells = np.zeros((len(keys), stop - start), dtype=int)
         for i, key in enumerate(keys):
             result = grouped[name].get(key)
-            if result is None or not (result.run_progress or result.unsat_instantiation_totals):
+            if result is None or not (
+                result.run_progress or result.unsat_instantiation_totals
+            ):
                 cells[i, :] = 1
             for item in work.get((name, key), []):
                 if not start <= item.depth < stop:
                     continue
                 col = item.depth - start
                 cells[i, col] = (
-                    2 if item.added is None else 3 + bisect_right([1, 10, 100, 1000], item.added)
+                    2
+                    if item.added is None
+                    else 3 + bisect_right([1, 10, 100, 1000], item.added)
                 )
                 if item.outcome != "completed":
                     marker = "×" if item.outcome == "timeout" else "•"
-                    if item.added is not None and item.outcome != "after deadline":
+                    if item.outcome != "after deadline":
+                        annotation = "?" if item.added is None else f"{item.added:,}"
+                        if item.outcome == "timeout" and item.added is not None:
+                            annotation = "≥" + annotation
                         ax.text(
                             1.01,
                             i,
-                            f"≥{item.added:,}" if item.outcome == "timeout" else f"{item.added:,}",
+                            annotation,
                             transform=ax.get_yaxis_transform(),
                             fontsize=8,
                             ha="left",
@@ -198,7 +237,16 @@ def heatmap(work, grouped, labels, names, keys, start, stop, report_dir, stem, a
         ax.grid(which="minor", color="white", linewidth=0.6)
         ax.tick_params(which="both", length=0)
     axes[-1, 0].set_xlabel("BMC depth")
-    legend = ["Unreached", "No record", "Count missing", "0", "1–9", "10–99", "100–999", "1,000+"]
+    legend = [
+        "Unreached",
+        "No record",
+        "Count missing",
+        "0",
+        "1–9",
+        "10–99",
+        "100–999",
+        "1,000+",
+    ]
     fig.legend(
         [Patch(facecolor=c) for c in COLORS],
         legend,
@@ -210,6 +258,106 @@ def heatmap(work, grouped, labels, names, keys, start, stop, report_dir, stem, a
     return save_figure(fig, report_dir, stem, assets)
 
 
+def matched_depth_comparison(work, grouped, labels, report_dir):
+    """Pair cumulative counts at the deepest on-time completion shared by both runs."""
+    completed = {
+        pair: {item.depth: item.total for item in items if item.outcome == "completed"}
+        for pair, items in work.items()
+    }
+    baselines = {
+        key
+        for name, key in completed
+        if grouped[name][key].strategy == "concrete"
+        and (grouped[name][key].solver or "z3") == "z3"
+    }
+    csv_rows = []
+    sections = []
+    for baseline in sorted(baselines):
+        summary = []
+        for key in labels:
+            if key == baseline:
+                continue
+            pairs = []
+            for name in sorted(grouped):
+                base = completed.get((name, baseline), {})
+                other = completed.get((name, key), {})
+                depth = max(base.keys() & other.keys(), default=None)
+                if depth is None or base[depth] is None or other[depth] is None:
+                    continue
+                pairs.append((base[depth], other[depth]))
+                csv_rows.append(
+                    (
+                        name,
+                        labels[baseline],
+                        labels[key],
+                        depth,
+                        base[depth],
+                        other[depth],
+                    )
+                )
+            if pairs:
+                summary.append(
+                    [
+                        labels[key],
+                        len(pairs),
+                        sum(c < b for b, c in pairs),
+                        sum(c == b for b, c in pairs),
+                        sum(c > b for b, c in pairs),
+                        f"{sum(b for b, _ in pairs):,}",
+                        f"{sum(c for _, c in pairs):,}",
+                    ]
+                )
+        if summary:
+            sections.extend(
+                [
+                    "#pagebreak()",
+                    "= Instantiations at Matched Depths",
+                    "",
+                    f"Baseline: `{labels[baseline]}`. Each protocol contributes once at the deepest "
+                    "bound both runs completed by the deadline. Pairs require measured counts at that bound. "
+                    "Fewer, equal and more compare the configuration with the baseline. The last two "
+                    "columns sum cumulative counts through those same bounds.",
+                    "",
+                    typst_table(
+                        [
+                            "Configuration",
+                            "Paired",
+                            "Fewer",
+                            "Equal",
+                            "More",
+                            "Baseline total",
+                            "Config. total",
+                        ],
+                        summary,
+                        columns="(2.7fr, auto, auto, auto, auto, 1fr, 1fr)",
+                    ),
+                    "",
+                    "Native counts include quantifier instantiations and array inferences. Yardbird "
+                    "counts installations including replay. Hybrid totals include both. "
+                    "Per-protocol bounds and counts are in `data/instantiations_matched_depth.csv`.",
+                    "",
+                ]
+            )
+    path = report_dir / "data" / "instantiations_matched_depth.csv"
+    if not csv_rows:
+        path.unlink(missing_ok=True)
+        return [], {}
+    with path.open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(
+            [
+                "benchmark",
+                "baseline",
+                "configuration",
+                "depth",
+                "baseline_instances",
+                "configuration_instances",
+            ]
+        )
+        writer.writerows(csv_rows)
+    return sections, {"instantiation_matched_depth_csv": str(path)}
+
+
 def generate_instantiation_report(grouped, labels, report_dir):
     work = {}
     for name, results in grouped.items():
@@ -219,6 +367,9 @@ def generate_instantiation_report(grouped, labels, report_dir):
             if result.strategy == "abstract" or result.uses_native_counts:
                 work[name, key] = list(depth_work(result))
     csv_path = report_dir / "data" / "instantiations_by_depth.csv"
+    sections, matched_exports = matched_depth_comparison(
+        work, grouped, labels, report_dir
+    )
     if not any(work.values()):
         csv_path.unlink(missing_ok=True)
         return [], {}
@@ -264,15 +415,31 @@ def generate_instantiation_report(grouped, labels, report_dir):
             for item in items:
                 elapsed = times.get(item.depth)
                 previous = 0 if item.depth == 0 else times.get(item.depth - 1)
-                seconds = elapsed - previous if elapsed is not None and previous is not None else None
+                seconds = (
+                    elapsed - previous
+                    if elapsed is not None and previous is not None
+                    else None
+                )
                 writer.writerow(
-                    [name, labels[key], key, item.depth, item.outcome,
-                     item.yardbird_total, item.added, source, item.total,
-                     item.quant_at_depth if solver == "z3" else None,
-                     item.array_at_depth if solver == "z3" else None, elapsed, seconds,
-                     item.quant_at_depth if solver == "cvc5" else None,
-                     item.array_at_depth if solver == "cvc5" else None, item.yardbird_at_depth,
-                     add_counts(item.quant_at_depth, item.array_at_depth)]
+                    [
+                        name,
+                        labels[key],
+                        key,
+                        item.depth,
+                        item.outcome,
+                        item.yardbird_total,
+                        item.added,
+                        source,
+                        item.total,
+                        item.quant_at_depth if solver == "z3" else None,
+                        item.array_at_depth if solver == "z3" else None,
+                        elapsed,
+                        seconds,
+                        item.quant_at_depth if solver == "cvc5" else None,
+                        item.array_at_depth if solver == "cvc5" else None,
+                        item.yardbird_at_depth,
+                        add_counts(item.quant_at_depth, item.array_at_depth),
+                    ]
                 )
                 if item.outcome == "completed":
                     if item.total is None:
@@ -280,14 +447,17 @@ def generate_instantiation_report(grouped, labels, report_dir):
                     else:
                         series[key][item.total] += 1
 
-    sections = []
     assets = []
     maximum = max([1] + [max(counts, default=0) for counts in series.values()])
     metric_note = (
         "Concrete solvers count native quantifier instantiations and read-over-write "
         "and extensionality inferences. Hybrid configurations add native counts and Yardbird "
         "installations. A missing component leaves the combined count unknown. "
-        if any(result.uses_native_counts for results in grouped.values() for result in results.values())
+        if any(
+            result.uses_native_counts
+            for results in grouped.values()
+            for result in results.values()
+        )
         else ""
     ) + "Yardbird counts installed instances, including replay."
     for i in range(0, len(keys), 14):
@@ -296,7 +466,8 @@ def generate_instantiation_report(grouped, labels, report_dir):
         plot_keys = [
             key
             for key in page_keys
-            if series[key] or (not missing[key] and any(work.get((name, key)) for name in names))
+            if series[key]
+            or (not missing[key] and any(work.get((name, key)) for name in names))
         ]
         if plot_keys:
             sections.extend(
@@ -304,14 +475,19 @@ def generate_instantiation_report(grouped, labels, report_dir):
                     "#pagebreak()",
                     "= Coverage vs. Instantiation Budget",
                     "",
-                    "Each completed bound with a measured count contributes once, including "
-                    "earlier bounds from timed-out runs. " + metric_note,
+                    "Higher curves mean more completed bounds at the same budget. Each bound with a measured "
+                    "count contributes once, including "
+                    "earlier bounds from timed-out runs. Work at the interrupted bound earns no coverage. "
+                    + metric_note,
                     "",
                     budget_figure(
                         series,
                         {
-                            key: (f"{labels[key]} ({series[key].total()}/{series[key].total() + missing[key]} measured)"
-                                  if missing[key] else labels[key])
+                            key: (
+                                f"{labels[key]} ({series[key].total()}/{series[key].total() + missing[key]} measured)"
+                                if missing[key]
+                                else labels[key]
+                            )
                             for key in plot_keys
                         },
                         plot_keys,
@@ -331,7 +507,12 @@ def generate_instantiation_report(grouped, labels, report_dir):
         # Split both axes to retain legible policy labels and cells on printed pages.
         # Long requested horizons may contain thousands of entirely unreached depths.
         horizon = 1 + max(
-            (item.depth for (_, key), items in work.items() if key in page_keys for item in items),
+            (
+                item.depth
+                for (_, key), items in work.items()
+                if key in page_keys
+                for item in items
+            ),
             default=-1,
         )
         for row in range(0, len(names), 2):
@@ -344,7 +525,7 @@ def generate_instantiation_report(grouped, labels, report_dir):
                         "",
                         metric_note + " Color shows instances added during each bound. "
                         "A cross marks a timeout and a dot marks another unfinished or late "
-                        "bound. The right margin gives the observed count. ≥ marks a lower bound. "
+                        "bound. In the margin, ≥ marks a lower bound and ? means the final count was unavailable. "
                         "Exact counts and outcomes are in `data/instantiations_by_depth.csv`.",
                         "",
                         heatmap(
@@ -363,6 +544,7 @@ def generate_instantiation_report(grouped, labels, report_dir):
                     ]
                 )
     return sections, {
+        **matched_exports,
         "instantiation_depth_csv": str(csv_path),
         "instantiation_depth_assets": assets,
     }

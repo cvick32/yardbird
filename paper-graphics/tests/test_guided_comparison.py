@@ -8,25 +8,37 @@ from guided_comparison import api_metrics, collect, read_events, render
 
 class GuidedComparisonTests(unittest.TestCase):
     def test_costs_are_per_call_and_unanswered_requests_are_unknown(self):
-        metrics = api_metrics([
-            {"event": "request", "query_id": 1},
-            {"event": "response", "query_id": 1, "cost": {"estimated_usd": 0.25},
-             "elapsed_secs": 2, "run_cost": {"estimated_total_usd": 99}},
-            {"event": "episode_end", "outcome": "violated"},
-            {"event": "request", "query_id": 2},
-        ])
+        metrics = api_metrics(
+            [
+                {"event": "request", "query_id": 1},
+                {
+                    "event": "response",
+                    "query_id": 1,
+                    "cost": {"estimated_usd": 0.25},
+                    "elapsed_secs": 2,
+                    "run_cost": {"estimated_total_usd": 99},
+                },
+                {"event": "episode_end", "outcome": "violated"},
+                {"event": "request", "query_id": 2},
+            ]
+        )
         self.assertEqual(metrics["api_calls"], 2)
         self.assertEqual(metrics["estimated_subtotal_usd"], 0.25)
         self.assertEqual(metrics["unknown_cost_calls"], 1)
         self.assertIsNone(metrics["estimated_total_usd"])
         self.assertEqual(metrics["accepted_episodes"], 1)
 
-
     def test_conditional_jev_synthetic_result_is_not_an_extra_call(self):
-        metrics = api_metrics([
-            {"event": "binding_result", "query_id": 1, "cost": {"estimated_usd": 0.1}},
-            {"event": "attempt_result", "query_id": 1, "cost": None},
-        ])
+        metrics = api_metrics(
+            [
+                {
+                    "event": "binding_result",
+                    "query_id": 1,
+                    "cost": {"estimated_usd": 0.1},
+                },
+                {"event": "attempt_result", "query_id": 1, "cost": None},
+            ]
+        )
         self.assertEqual(metrics["api_calls"], 1)
         self.assertEqual(metrics["estimated_total_usd"], 0.1)
 
@@ -34,19 +46,41 @@ class GuidedComparisonTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             path = root / "results.json"
-            runs = [f"{method}_d4" for method in ("jev", "jev-fallback", "openai", "yardbird", "z3")]
+            runs = [
+                f"{method}_d4"
+                for method in ("jev", "jev-fallback", "openai", "yardbird", "z3")
+            ]
             usage = api_metrics([])
-            usage.update(api_calls=2, estimated_subtotal_usd=0.2,
-                         estimated_total_usd=None, unknown_cost_calls=1,
-                         resolved_models=["jev-resolved"], episodes=2,
-                         fallback_episodes=1, log_available=True, status="incomplete")
-            path.write_text(json.dumps({
-                "metadata": {"planned_runs": runs, "examples": ["a.vmt"]},
-                "benchmarks": [{"example": "a.vmt", "result": [{
-                    "run_name": runs[1], "result": {"Success": {}},
-                    "api_usage": usage,
-                }]}],
-            }))
+            usage.update(
+                api_calls=2,
+                estimated_subtotal_usd=0.2,
+                estimated_total_usd=None,
+                unknown_cost_calls=1,
+                resolved_models=["jev-resolved"],
+                episodes=2,
+                fallback_episodes=1,
+                log_available=True,
+                status="incomplete",
+            )
+            path.write_text(
+                json.dumps(
+                    {
+                        "metadata": {"planned_runs": runs, "examples": ["a.vmt"]},
+                        "benchmarks": [
+                            {
+                                "example": "a.vmt",
+                                "result": [
+                                    {
+                                        "run_name": runs[1],
+                                        "result": {"Success": {}},
+                                        "api_usage": usage,
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                )
+            )
             # An invalid audit log must not affect embedded result processing.
             logs = path.with_suffix(".api")
             logs.mkdir()
@@ -77,13 +111,30 @@ class GuidedComparisonTests(unittest.TestCase):
             root = Path(directory)
             path = root / "results.json"
             runs = [f"{method}_d4" for method in ("jev", "openai", "yardbird", "z3")]
-            path.write_text(json.dumps({
-                "metadata": {"planned_runs": runs, "examples": ["a.vmt", "b.vmt"]},
-                "benchmarks": [{"example": "a.vmt", "result": [{
-                    "run_name": runs[0], "result": {"NoProgress": {}}, "run_time": 500,
-                    "run_progress": {"deepest_completed_depth": 0}, "no_guided_fallback": True,
-                }]}],
-            }))
+            path.write_text(
+                json.dumps(
+                    {
+                        "metadata": {
+                            "planned_runs": runs,
+                            "examples": ["a.vmt", "b.vmt"],
+                        },
+                        "benchmarks": [
+                            {
+                                "example": "a.vmt",
+                                "result": [
+                                    {
+                                        "run_name": runs[0],
+                                        "result": {"NoProgress": {}},
+                                        "run_time": 500,
+                                        "run_progress": {"deepest_completed_depth": 0},
+                                        "no_guided_fallback": True,
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                )
+            )
             rows, summaries = collect([path])
             self.assertEqual(len(rows), 8)
             self.assertEqual(sum(r["status"] == "Pending" for r in rows), 7)

@@ -29,9 +29,18 @@ def test_runtime_cactus_handles_no_solved_instances() -> None:
 
 def test_guided_methods_have_distinct_plot_styles() -> None:
     parser = BenchmarkParser.__new__(BenchmarkParser)
-    results = [parser._parse_single_result("a.vmt", {
-        "strategy": "abstract", "cost_function": "bmc-cost",
-        "policy": policy, "instantiation_ranker": "term-cost",
-        "no_guided_fallback": True, "result": {"NoProgress": {}},
-    }) for policy in ("conditional-binding", "llm-one-shot")]
+    results = [
+        parser._parse_single_result(
+            "a.vmt",
+            {
+                "strategy": "abstract",
+                "cost_function": "bmc-cost",
+                "policy": policy,
+                "instantiation_ranker": "term-cost",
+                "no_guided_fallback": True,
+                "result": {"NoProgress": {}},
+            },
+        )
+        for policy in ("conditional-binding", "llm-one-shot")
+    ]
     assert results[0].get_plot_style() != results[1].get_plot_style()

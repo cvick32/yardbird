@@ -171,11 +171,13 @@ def generate_figures(
         print("Generating shared benchmark analysis table")
         print(f"{'=' * 60}")
 
-        shared_analysis_table = TableTikzGenerator.generate_shared_benchmark_analysis_table(
-            grouped,
-            strategy_keys,
-            baseline_strategy=baseline_strategy,
-            min_baseline_runtime_ms=1000.0,
+        shared_analysis_table = (
+            TableTikzGenerator.generate_shared_benchmark_analysis_table(
+                grouped,
+                strategy_keys,
+                baseline_strategy=baseline_strategy,
+                min_baseline_runtime_ms=1000.0,
+            )
         )
         shared_analysis_file = output_dir / "shared_benchmark_analysis.tex"
         shared_analysis_file.write_text(shared_analysis_table)
@@ -200,7 +202,9 @@ def generate_figures(
 
     # Configuration sweeps often share the same semantic style. Distinguish
     # report series so ablations remain identifiable in both cactus plots.
-    report_names = list(dict.fromkeys(r.get_display_name() for r in all_results if r.report_label))
+    report_names = list(
+        dict.fromkeys(r.get_display_name() for r in all_results if r.report_label)
+    )
     colors = ["blue", "red", "teal", "orange", "violet", "brown", "magenta", "olive"]
     for index, name in enumerate(report_names):
         line = "solid" if index < len(colors) else "densely dashed"
@@ -377,9 +381,11 @@ def generate_figures(
             title="Runtime Performance Comparison",
             xlabel="Number of Solved Instances",
             ylabel="Runtime (s)",
-            caption=("Successful runs only, sorted independently by runtime. "
-                     "Timeouts, no-progress outcomes, and errors are excluded. "
-                     "Curve endpoints show solve counts; lower runtimes are better."),
+            caption=(
+                "Successful runs only, sorted independently by runtime. "
+                "Timeouts, no-progress outcomes, and errors are excluded. "
+                "Curve endpoints show solve counts; lower runtimes are better."
+            ),
             use_log_scale=True,
             series_styles=series_styles,
         )
@@ -458,10 +464,12 @@ def generate_figures(
             title="Instantiation Performance Comparison",
             xlabel="Number of Benchmarks",
             ylabel="Instantiations",
-            caption=("Successful runs only, sorted independently. Yardbird: installed refinement instances. "
-                     "Native solvers: quantifier instantiations plus array ax1, ax2, and extensionality lemmas. "
-                     "These are different operational counts, not equivalent units of work. "
-                     "Zero counts are displayed at 1 on the logarithmic axis."),
+            caption=(
+                "Successful runs only, sorted independently. Yardbird: installed refinement instances. "
+                "Native solvers: quantifier instantiations plus array ax1, ax2, and extensionality lemmas. "
+                "These are different operational counts, not equivalent units of work. "
+                "Zero counts are displayed at 1 on the logarithmic axis."
+            ),
             use_log_scale=True,
             series_styles=series_styles,
         )

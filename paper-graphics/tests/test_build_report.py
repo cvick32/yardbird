@@ -19,13 +19,19 @@ from report.build_report import (
 
 class ReportFragmentDiscoveryTests(unittest.TestCase):
     def test_failed_subrun_snapshot_is_excluded_from_report_analysis(self) -> None:
-        manifest = {"subruns": [
-            {"status": "COMPLETED", "result_path": "/completed.json"},
-            {"status": "FAILED", "result_path": "/partial.json"},
-        ]}
-        with tempfile.TemporaryDirectory() as temporary, patch(
-            "report.build_report.benchmark_groupings", side_effect=RuntimeError("stop at analysis")
-        ) as groupings:
+        manifest = {
+            "subruns": [
+                {"status": "COMPLETED", "result_path": "/completed.json"},
+                {"status": "FAILED", "result_path": "/partial.json"},
+            ]
+        }
+        with (
+            tempfile.TemporaryDirectory() as temporary,
+            patch(
+                "report.build_report.benchmark_groupings",
+                side_effect=RuntimeError("stop at analysis"),
+            ) as groupings,
+        ):
             with self.assertRaisesRegex(RuntimeError, "stop at analysis"):
                 build_report_from_manifest(manifest, Path(temporary))
         groupings.assert_called_once_with([Path("/completed.json")])

@@ -182,8 +182,14 @@ class CactusPlotTikzGenerator:
 
         # Find values for axis bounds
         max_instances = max(len(runtimes) for runtimes in strategy_data.values())
-        max_time = max((max(runtimes) for runtimes in strategy_data.values() if runtimes), default=1.0)
-        min_time = min((min(runtimes) for runtimes in strategy_data.values() if runtimes), default=1.0)
+        max_time = max(
+            (max(runtimes) for runtimes in strategy_data.values() if runtimes),
+            default=1.0,
+        )
+        min_time = min(
+            (min(runtimes) for runtimes in strategy_data.values() if runtimes),
+            default=1.0,
+        )
 
         # Determine axis type and bounds
         if use_log_scale:
@@ -1072,12 +1078,14 @@ Strategy & Shared Benchmarks & Avg. Speedup & Avg. Inst. Reduction \\\\
             if strategy_key not in display_names:
                 display_names[strategy_key] = strategy_key
 
-        timeout_limits = sorted({
-            result.timeout_ms / 1000.0
-            for strategies in grouped_results.values()
-            for key, result in strategies.items()
-            if key in strategy_keys and result.timeout_ms is not None
-        })
+        timeout_limits = sorted(
+            {
+                result.timeout_ms / 1000.0
+                for strategies in grouped_results.values()
+                for key, result in strategies.items()
+                if key in strategy_keys and result.timeout_ms is not None
+            }
+        )
         timeout_description = "timeout"
         if timeout_limits:
             limits = ", ".join(f"{limit:g}s" for limit in timeout_limits)
