@@ -252,6 +252,12 @@ pub struct YardbirdOptions {
     #[serde(default)]
     pub guidance_work: Option<usize>,
 
+    /// Helper contexts and complete tuples per source-tuple follow-up (0 disables).
+    /// Defaults to 100 for source-tuples and 0 for countermodel-guided.
+    #[arg(long, requires = "policy")]
+    #[serde(default)]
+    pub source_tuple_work: Option<usize>,
+
     /// Try exact instances inside the binder work selected by guided search.
     /// Preserves the guided operation schedule; requires --policy countermodel-guided.
     #[arg(long, requires = "policy")]
@@ -398,6 +404,7 @@ impl Default for YardbirdOptions {
             countermodel_trace_work: 0,
             guidance_schedule: None,
             guidance_work: None,
+            source_tuple_work: None,
             guided_exact_grounding: false,
             guided_read_frontiers: false,
             guided_read_support: false,
@@ -546,8 +553,10 @@ impl YardbirdOptions {
             agent_interaction::migrate_saved_options(&mut options)?;
             let mut run: Self = serde_json::from_value(options)?;
             // Older options files always wrote Immediate, even for unguided runs.
-            if run.policy != Some(policy::NamedPolicy::CountermodelGuided)
-                && run.guidance_schedule == Some(policy::effort::GuidanceSchedule::Immediate)
+            if !matches!(
+                run.policy,
+                Some(policy::NamedPolicy::CountermodelGuided | policy::NamedPolicy::SourceTuples)
+            ) && run.guidance_schedule == Some(policy::effort::GuidanceSchedule::Immediate)
             {
                 run.guidance_schedule = None;
             }
@@ -623,6 +632,10 @@ impl YardbirdOptions {
     /// Reject unsupported counter-model tracing modes instead of silently ignoring the option.
     pub fn validate_countermodel_trace_options(&self) -> anyhow::Result<()> {
         let guided = self.resolve_guidance()?.is_some();
+        anyhow::ensure!(
+            self.policy.is_none_or(|p| p.source_tuple_work(self) == 0) || !self.guided_read_support,
+            "source-tuples and guided-read-support require different effort schedules"
+        );
         anyhow::ensure!(
             self.solver != SolverBackend::Cvc5 || self.policy.is_none() || guided,
             "cvc5 supports the countermodel-guided named policy"
@@ -1420,6 +1433,33 @@ mod option_tests {
                 .unwrap()
                 .reuse_proved_properties
         );
+    }
+
+    #[test]
+    fn source_tuple_budget_is_independent_of_guidance_work() {
+        for (name, default) in [("source-tuples", 100), ("countermodel-guided", 0)] {
+            for budget in [None, Some("0"), Some("17")] {
+                let mut args = vec![
+                    "yardbird",
+                    "-f",
+                    "test.vmt",
+                    "--policy",
+                    name,
+                    "--guidance-work",
+                    "512",
+                ];
+                if let Some(value) = budget {
+                    args.extend(["--source-tuple-work", value]);
+                }
+                let run = YardbirdOptions::try_parse_from(args).unwrap();
+                run.validate_countermodel_trace_options().unwrap();
+                assert_eq!(
+                    run.policy.unwrap().source_tuple_work(&run),
+                    budget.map_or(default, |v| v.parse().unwrap())
+                );
+                assert_eq!(run.resolve_guidance().unwrap().unwrap().work, 512);
+            }
+        }
     }
 
     #[test]

@@ -73,6 +73,7 @@ class BenchmarkResult:
     no_guided_fallback: Optional[bool] = None
     guidance_schedule: Optional[str] = None
     guidance_work: Optional[int] = None
+    source_tuple_work: Optional[int] = None
     guidance_transition_order: Optional[str] = None
     guidance_action_requirements: Optional[str] = None
     prefer_axioms: Optional[bool] = None
@@ -106,6 +107,7 @@ class BenchmarkResult:
                 self.policy,
                 self.guidance_schedule,
                 self.guidance_work,
+                self.source_tuple_work,
                 self.guidance_transition_order,
                 self.guidance_action_requirements,
                 self.prefer_axioms,
@@ -136,6 +138,7 @@ class BenchmarkResult:
             "no_guided_fallback": self.no_guided_fallback,
             "guidance_schedule": self.guidance_schedule,
             "guidance_work": self.guidance_work,
+            "source_tuple_work": self.source_tuple_work,
             "guidance_transition_order": self.guidance_transition_order,
             "guidance_action_requirements": self.guidance_action_requirements,
             "prefer_axioms": self.prefer_axioms,
@@ -176,6 +179,7 @@ class BenchmarkResult:
                      "disabled" if self.no_guided_fallback else "ordinary"),
                     ("guidance", self.guidance_schedule),
                     ("work", self.guidance_work),
+                    ("tuple-work", self.source_tuple_work),
                     ("transition", self.guidance_transition_order),
                     ("requirements", self.guidance_action_requirements),
                     ("prefer-axioms", self.prefer_axioms),
@@ -322,6 +326,8 @@ class BenchmarkResult:
                     details.append(f"theory={self.theory}")
                 if self.guidance_work is not None:
                     details.append(f"work={self.guidance_work}")
+                if self.source_tuple_work is not None:
+                    details.append(f"tuple work={self.source_tuple_work}")
                 if self.guidance_transition_order is not None:
                     details.append(self.guidance_transition_order)
                 if self.guidance_action_requirements is not None:
@@ -683,6 +689,7 @@ class BenchmarkParser:
                 if result_entry.get("policy") in GUIDED_SETTINGS_SECTION else None),
             guidance_schedule=result_entry.get("guidance_schedule"),
             guidance_work=result_entry.get("guidance_work"),
+            source_tuple_work=result_entry.get("source_tuple_work"),
             guidance_transition_order=result_entry.get("guidance_transition_order"),
             guidance_action_requirements=result_entry.get("guidance_action_requirements"),
             prefer_axioms=result_entry.get("prefer_axioms"),

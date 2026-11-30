@@ -37,6 +37,14 @@ pub enum GuidanceTransitionOrder {
     CurrentFirst,
 }
 
+/// Vocabulary offered to bounded exact binder-tuple search. This changes
+/// candidate availability, never the quantified domain or logical assumptions.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum BinderTupleVocabulary {
+    Property,
+    Source,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct WorkAllowance {
     #[serde(default = "default_discovery_calls")]
@@ -44,10 +52,15 @@ pub struct WorkAllowance {
     pub winners: usize,
     /// Maximum term-construction attempts in one vocabulary-growth operation.
     pub vocabulary_work: usize,
-    /// Match/page budget; partial-tuple search counts visited prefixes instead.
+    /// Match/page budget; partial-tuple search counts visited prefixes, while
+    /// exact source search counts helper contexts and complete substitutions.
     pub binder_page_size: usize,
     /// Per-rule budget in the same units as `binder_page_size`.
     pub binder_search_limit: usize,
+    /// Offer exact tuples before ordinary Conflicts matching. None keeps the
+    /// existing e-graph search; page/search allowances bound enumeration work.
+    #[serde(default)]
+    pub binder_tuple_vocabulary: Option<BinderTupleVocabulary>,
     pub array_initial_limit: usize,
     pub array_rounds: usize,
     pub dependency_demands: usize,
@@ -74,6 +87,7 @@ impl Default for WorkAllowance {
             vocabulary_work: 64,
             binder_page_size: 100,
             binder_search_limit: 65_536,
+            binder_tuple_vocabulary: None,
             array_initial_limit: 1_000,
             array_rounds: 15,
             dependency_demands: 64,
