@@ -19,6 +19,7 @@ pub(crate) struct QuantifierRefinement {
     pub(crate) property_witnesses: Vec<smt2parser::concrete::Symbol>,
     pub(crate) exact_grounding: bool,
     pub(crate) read_frontiers: bool,
+    source_tuples: RefCell<super::source_tuples::SourceTupleSearch>,
 }
 
 /// One solver model's compiled searches and graph-versioned unsuccessful passes.
@@ -114,6 +115,7 @@ impl QuantifierRefinement {
         abstract_arrays: bool,
     ) -> VMTModel {
         self.configuration_error = None;
+        *self.source_tuples.get_mut() = Default::default();
         self.owns_quantifiers = model.as_commands().iter().any(|command| match command {
             smt2parser::concrete::Command::DefineFun { term, .. }
             | smt2parser::concrete::Command::Assert { term } => {
@@ -756,6 +758,20 @@ impl QuantifierRefinement {
         let profiling = &context.profiling;
         if self.plan.rules.is_empty() {
             return Ok(InstantiationBatch::default());
+        }
+        if phase == super::SearchPhase::Conflicts {
+            if let Some(vocabulary) = context.allowance.binder_tuple_vocabulary {
+                let (work, batch) = self
+                    .source_tuples
+                    .borrow_mut()
+                    .candidates(context, vocabulary)?;
+                // A bounded exact page is a complete operation. Once its
+                // symbolic enumeration is exhausted and no retained instance
+                // is violated, let ordinary domain search use this turn.
+                if work > 0 || batch.selected().next().is_some() {
+                    return Ok(batch);
+                }
+            }
         }
         let _phase_guard = profiling
             .as_ref()

@@ -190,6 +190,8 @@ struct StrategyResult {
     guidance_schedule: Option<yardbird::policy::effort::GuidanceSchedule>,
     #[serde(skip_serializing_if = "Option::is_none")]
     guidance_work: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    source_tuple_work: Option<usize>,
     #[serde(
         with = "config::optional_value_enum",
         skip_serializing_if = "Option::is_none"
@@ -573,6 +575,10 @@ fn run_single(
                 policy: options.policy,
                 prefer_axioms: options.prefer_axioms,
                 guidance_work: guidance.map(|g| g.work),
+                source_tuple_work: options
+                    .policy
+                    .map(|policy| policy.source_tuple_work(&options))
+                    .filter(|&w| w > 0 || options.source_tuple_work.is_some()),
                 guidance_transition_order: guidance.map(|g| g.transition_order),
                 guidance_action_requirements: guidance.map(|g| g.action_requirements),
                 guidance_schedule: guidance.map(|g| g.schedule),
@@ -908,6 +914,7 @@ fn configured_yardbird_options(
         prefer_axioms: run.prefer_axioms,
         guidance_schedule: run.guidance_schedule,
         guidance_work: run.guidance_work,
+        source_tuple_work: run.source_tuple_work,
         guidance_transition_order: run.guidance_transition_order,
         guidance_action_requirements: run.guidance_action_requirements,
         filename: Some(filename.to_string()),
@@ -1354,13 +1361,14 @@ individual_configs:
             ("countermodel-guided", None),
             ("countermodel-guided", Some("immediate")),
             ("countermodel-guided", Some("supplement")),
+            ("source-tuples", Some("immediate")),
         ] {
             let schedule_yaml = schedule
                 .map(|value| format!("    guidance_schedule: {value}\n"))
                 .unwrap_or_default();
             for prefer in [false, true] {
                 let guidance_yaml = if schedule.is_some() {
-                    "    guidance_work: 256\n    guidance_transition_order: current-first\n    guidance_action_requirements: always\n"
+                    "    guidance_work: 256\n    source_tuple_work: 17\n    guidance_transition_order: current-first\n    guidance_action_requirements: always\n"
                 } else {
                     ""
                 };
@@ -1394,6 +1402,7 @@ individual_configs:
                     assert_eq!(written.policy, Some(expected));
                     assert_eq!(written.prefer_axioms, prefer);
                     assert_eq!(written.guidance_work, schedule.map(|_| 256));
+                    assert_eq!(written.source_tuple_work, schedule.map(|_| 17));
                     assert_eq!(
                         written.guidance_transition_order,
                         schedule.map(|_| {

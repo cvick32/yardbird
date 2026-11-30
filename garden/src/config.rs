@@ -121,6 +121,8 @@ pub struct ParameterMatrix {
     pub guidance_schedule: Option<GuidanceSchedule>,
     #[serde(default)]
     pub guidance_work: Option<usize>,
+    #[serde(default)]
+    pub source_tuple_work: Option<usize>,
     #[serde(default, with = "optional_value_enum")]
     pub guidance_transition_order: Option<GuidanceTransitionOrder>,
     #[serde(default, with = "optional_value_enum")]
@@ -223,6 +225,8 @@ pub struct IndividualConfig {
     pub guidance_schedule: Option<GuidanceSchedule>,
     #[serde(default)]
     pub guidance_work: Option<usize>,
+    #[serde(default)]
+    pub source_tuple_work: Option<usize>,
     #[serde(default, with = "optional_value_enum")]
     pub guidance_transition_order: Option<GuidanceTransitionOrder>,
     #[serde(default, with = "optional_value_enum")]
@@ -318,6 +322,7 @@ pub struct BenchmarkRun {
     pub policy: Option<NamedPolicy>,
     pub guidance_schedule: Option<GuidanceSchedule>,
     pub guidance_work: Option<usize>,
+    pub source_tuple_work: Option<usize>,
     pub guidance_transition_order: Option<GuidanceTransitionOrder>,
     pub guidance_action_requirements: Option<ActionRequirementGuidance>,
     pub prefer_axioms: bool,
@@ -437,6 +442,7 @@ impl BenchmarkConfig {
                     guidance_schedule: config.guidance_schedule,
                     prefer_axioms: config.prefer_axioms,
                     guidance_work: config.guidance_work,
+                    source_tuple_work: config.source_tuple_work,
                     guidance_transition_order: config.guidance_transition_order,
                     guidance_action_requirements: config.guidance_action_requirements,
                     depth: config.depth,
@@ -474,6 +480,7 @@ impl BenchmarkConfig {
                 prefer_axioms: run.prefer_axioms,
                 guidance_schedule: run.guidance_schedule,
                 guidance_work: run.guidance_work,
+                source_tuple_work: run.source_tuple_work,
                 guidance_transition_order: run.guidance_transition_order,
                 guidance_action_requirements: run.guidance_action_requirements,
                 solver: run.solver,
@@ -542,6 +549,7 @@ impl BenchmarkConfig {
                                                 guidance_schedule: matrix.guidance_schedule,
                                                 prefer_axioms: matrix.prefer_axioms,
                                                 guidance_work: matrix.guidance_work,
+                                                source_tuple_work: matrix.source_tuple_work,
                                                 guidance_transition_order: matrix
                                                     .guidance_transition_order,
                                                 guidance_action_requirements: matrix

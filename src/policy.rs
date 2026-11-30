@@ -3,6 +3,7 @@
 //! Cost construction, complete-instance selection and effort settings have one owner.
 //! The effort policy chooses work; the engine validates and executes it.
 
+pub mod bounded_conflicts;
 pub mod decision_model;
 pub(crate) mod discovery;
 pub mod eager;
@@ -36,6 +37,8 @@ pub enum NamedPolicy {
     GermanFast,
     /// Try property-connected array axiom instances before general search.
     CountermodelGuided,
+    /// Reserve a bounded source-tuple search after productive guided refinement.
+    SourceTuples,
     /// Choose all axiom bindings in one Jev request, with ordinary fallback.
     OneShot,
     /// Choose axiom bindings sequentially, conditioned on earlier choices.
@@ -77,7 +80,10 @@ impl ResolvedGuidance {
 
 impl crate::YardbirdOptions {
     pub fn resolve_guidance(&self) -> anyhow::Result<Option<ResolvedGuidance>> {
-        if self.policy == Some(NamedPolicy::CountermodelGuided) {
+        if matches!(
+            self.policy,
+            Some(NamedPolicy::CountermodelGuided | NamedPolicy::SourceTuples)
+        ) {
             let guidance = ResolvedGuidance::countermodel_guided(self);
             anyhow::ensure!(
                 guidance.work > 0,
@@ -88,15 +94,21 @@ impl crate::YardbirdOptions {
         anyhow::ensure!(
             self.guidance_schedule.is_none()
                 && self.guidance_work.is_none()
+                && self.source_tuple_work.is_none()
                 && self.guidance_transition_order.is_none()
                 && self.guidance_action_requirements.is_none(),
-            "guidance overrides require --policy countermodel-guided"
+            "guidance overrides require --policy countermodel-guided or source-tuples"
         );
         Ok(None)
     }
 }
 
 impl NamedPolicy {
+    pub fn source_tuple_work(self, run: &crate::YardbirdOptions) -> usize {
+        run.source_tuple_work
+            .unwrap_or(if self == Self::SourceTuples { 100 } else { 0 })
+    }
+
     pub fn uses_llm(self) -> bool {
         matches!(self, Self::Llm | Self::SymbolicLlm)
     }
@@ -110,7 +122,7 @@ impl NamedPolicy {
             Self::RandomInstantiation => random::build_plan(run),
             Self::Llm | Self::SymbolicLlm => llm::build_plan(run),
             Self::GermanFast => run_german_fast(run),
-            Self::CountermodelGuided => run_countermodel_guided(run),
+            Self::CountermodelGuided | Self::SourceTuples => run_countermodel_guided(run, self),
             Self::OneShot => decision_model::build_plan(run, decision_model::BindingMode::OneShot),
             Self::ConditionalBinding => {
                 decision_model::build_plan(run, decision_model::BindingMode::Conditional)
@@ -147,7 +159,10 @@ fn run_german_fast(run: &crate::YardbirdOptions) -> crate::ArrayProofPlan {
     }
 }
 
-fn run_countermodel_guided(run: &crate::YardbirdOptions) -> crate::ArrayProofPlan {
+fn run_countermodel_guided(
+    run: &crate::YardbirdOptions,
+    preset: NamedPolicy,
+) -> crate::ArrayProofPlan {
     let guidance = ResolvedGuidance::countermodel_guided(run);
     let followup = (guidance.schedule == effort::GuidanceSchedule::Supplement).then_some(
         effort::WorkAllowance {
@@ -180,6 +195,16 @@ fn run_countermodel_guided(run: &crate::YardbirdOptions) -> crate::ArrayProofPla
             effort::WorkAllowance {
                 dependency_work: 2048,
                 winners: 20,
+                ..Default::default()
+            },
+        ))
+    } else if preset.source_tuple_work(run) > 0 {
+        policy.with_effort(bounded_conflicts::BoundedConflictsEffort::new(
+            ordinary,
+            effort::WorkAllowance {
+                winners: 20,
+                binder_page_size: preset.source_tuple_work(run),
+                binder_tuple_vocabulary: Some(effort::BinderTupleVocabulary::Property),
                 ..Default::default()
             },
         ))
