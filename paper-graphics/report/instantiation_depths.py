@@ -1,4 +1,4 @@
-"""Yardbird installation counts by BMC depth, including unfinished attempts."""
+"""Yardbird installations and native solver instance counts by BMC depth."""
 
 import csv
 from bisect import bisect_right
@@ -15,6 +15,8 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 
+from src.benchmark_parsing import SOLVER_INSTANCE_STATS
+
 
 @dataclass(frozen=True)
 class DepthWork:
@@ -22,18 +24,45 @@ class DepthWork:
     outcome: str
     total: int | None
     added: int | None
+    quant_at_depth: int | None = None
+    array_at_depth: int | None = None
+    yardbird_total: int | None = None
+    yardbird_at_depth: int | None = None
+
+
+def delta(current, previous):
+    return current - previous if current is not None and previous is not None else None
+
+
+def add_counts(first, second):
+    return first + second if first is not None and second is not None else None
+
+
+def native_counts(snapshot):
+    if not snapshot:
+        return None
+    # A recorded solver snapshot omits unused counters. An absent snapshot is unknown.
+    quant = int(snapshot.get("quant instantiations", 0))
+    array = sum(
+        int(snapshot.get(key, 0)) for key in SOLVER_INSTANCE_STATS if key != "quant instantiations"
+    )
+    return quant, array
 
 
 def depth_work(result):
     """Attribute cumulative counter changes to the depth being checked."""
     progress = result.run_progress or {}
     totals = result.unsat_instantiation_totals.copy()
+    snapshots = result.native_unsat_snapshots.copy()
     late = set()
     for completion in progress.get("depth_completions", []):
         depth = completion["depth"]
         count = completion.get("total_instantiations_added")
         if count is not None:
             totals[depth] = count
+        snapshot = completion.get("solver_instance_counts", completion.get("z3_instance_counts"))
+        if snapshot is not None:
+            snapshots[depth] = snapshot
         if (
             result.timeout_ms is not None
             and completion["elapsed_wall_secs"] * 1000 > result.timeout_ms
@@ -41,18 +70,41 @@ def depth_work(result):
             late.add(depth)
     deepest = progress.get("deepest_completed_depth")
     if deepest is None:
-        deepest = max(totals, default=-1)
-    previous = 0
-    for depth in range(deepest + 1):
-        total = totals.get(depth)
-        added = total - previous if total is not None and previous is not None else None
-        yield DepthWork(depth, "after deadline" if depth in late else "completed", total, added)
-        previous = total
+        deepest = max(totals.keys() | snapshots.keys(), default=-1)
+    outcomes = {d: "after deadline" if d in late else "completed" for d in range(deepest + 1)}
     current = progress.get("current_depth")
     if current is not None and current > deepest:
-        total = progress.get("total_instantiations_added")
-        added = total - previous if total is not None and previous is not None else None
-        yield DepthWork(current, progress.get("termination_reason") or "unfinished", total, added)
+        outcomes[current] = progress.get("termination_reason") or "unfinished"
+        totals[current] = progress.get("total_instantiations_added")
+        snapshots[current] = (
+            progress.get("solver_instance_counts", progress.get("z3_instance_counts"))
+            or result.native_terminal_snapshot
+        )
+
+    previous_depth = -1
+    previous_installed = 0
+    previous_quant = previous_array = 0
+    for depth, outcome in outcomes.items():
+        if depth != previous_depth + 1:
+            previous_installed = previous_quant = previous_array = None
+        installed = totals.get(depth)
+        yardbird_added = delta(installed, previous_installed)
+        counts = native_counts(snapshots.get(depth))
+        quant, array = counts if counts is not None else (None, None)
+        quant_added = delta(quant, previous_quant)
+        array_added = delta(array, previous_array)
+
+        if result.uses_native_counts:
+            total = add_counts(quant, array)
+            added = add_counts(quant_added, array_added)
+            if result.strategy == "abstract":
+                total = add_counts(total, installed)
+                added = add_counts(added, yardbird_added)
+        else:
+            total, added = installed, yardbird_added
+        yield DepthWork(depth, outcome, total, added, quant_added, array_added, installed, yardbird_added)
+        previous_depth, previous_installed = depth, installed
+        previous_quant, previous_array = quant, array
 
 
 def save_figure(fig, report_dir, stem, assets):
@@ -77,7 +129,7 @@ def budget_figure(series, labels, keys, report_dir, stem, assets, maximum):
     ax.set_xlim(0, right_edge)
     ax.set_ylim(bottom=0)
     ax.yaxis.set_major_locator(MaxNLocator(integer=True))
-    ax.set_xlabel("Cumulative Yardbird instances per input")
+    ax.set_xlabel("Cumulative instances per input")
     ax.set_ylabel("Completed protocol–depth pairs")
     ax.grid(axis="y", alpha=0.25)
     ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(1, 1))
@@ -164,7 +216,7 @@ def generate_instantiation_report(grouped, labels, report_dir):
         if not name.lower().endswith(".vmt"):
             continue
         for key, result in results.items():
-            if result.strategy == "abstract":
+            if result.strategy == "abstract" or result.uses_native_counts:
                 work[name, key] = list(depth_work(result))
     csv_path = report_dir / "data" / "instantiations_by_depth.csv"
     if not any(work.values()):
@@ -185,12 +237,42 @@ def generate_instantiation_report(grouped, labels, report_dir):
                 "outcome",
                 "total_instantiations_added",
                 "instantiations_at_depth",
+                "count_source",
+                "cumulative_instances",
+                "z3_quant_instantiations_at_depth",
+                "z3_array_lemmas_at_depth",
+                "completion_wall_secs",
+                "wall_secs_at_depth",
+                "cvc5_quant_instantiations_at_depth",
+                "cvc5_array_inferences_at_depth",
+                "yardbird_instantiations_at_depth",
+                "native_instances_at_depth",
             ]
         )
         for (name, key), items in sorted(work.items()):
+            result = grouped[name][key]
+            solver = result.solver or "z3"
+            source = "yardbird"
+            if result.uses_native_counts:
+                source = f"{solver}_native"
+                if result.strategy == "abstract":
+                    source = f"yardbird+{source}"
+            times = {
+                entry["depth"]: entry["elapsed_wall_secs"]
+                for entry in (result.run_progress or {}).get("depth_completions", [])
+            }
             for item in items:
+                elapsed = times.get(item.depth)
+                previous = 0 if item.depth == 0 else times.get(item.depth - 1)
+                seconds = elapsed - previous if elapsed is not None and previous is not None else None
                 writer.writerow(
-                    [name, labels[key], key, item.depth, item.outcome, item.total, item.added]
+                    [name, labels[key], key, item.depth, item.outcome,
+                     item.yardbird_total, item.added, source, item.total,
+                     item.quant_at_depth if solver == "z3" else None,
+                     item.array_at_depth if solver == "z3" else None, elapsed, seconds,
+                     item.quant_at_depth if solver == "cvc5" else None,
+                     item.array_at_depth if solver == "cvc5" else None, item.yardbird_at_depth,
+                     add_counts(item.quant_at_depth, item.array_at_depth)]
                 )
                 if item.outcome == "completed":
                     if item.total is None:
@@ -201,8 +283,15 @@ def generate_instantiation_report(grouped, labels, report_dir):
     sections = []
     assets = []
     maximum = max([1] + [max(counts, default=0) for counts in series.values()])
-    for i in range(0, len(keys), 10):
-        page_keys = keys[i : i + 10]
+    metric_note = (
+        "Concrete solvers count native quantifier instantiations and read-over-write "
+        "and extensionality inferences. Hybrid configurations add native counts and Yardbird "
+        "installations. A missing component leaves the combined count unknown. "
+        if any(result.uses_native_counts for results in grouped.values() for result in results.values())
+        else ""
+    ) + "Yardbird counts installed instances, including replay."
+    for i in range(0, len(keys), 14):
+        page_keys = keys[i : i + 14]
         # A legacy run with no recorded costs cannot supply a coverage curve.
         plot_keys = [
             key
@@ -215,13 +304,16 @@ def generate_instantiation_report(grouped, labels, report_dir):
                     "#pagebreak()",
                     "= Coverage vs. Instantiation Budget",
                     "",
-                    "Each completed bound contributes once at its cumulative Yardbird "
-                    "installation count. Earlier bounds from timed-out runs count. "
-                    "Concrete solver instantiations are excluded.",
+                    "Each completed bound with a measured count contributes once, including "
+                    "earlier bounds from timed-out runs. " + metric_note,
                     "",
                     budget_figure(
                         series,
-                        labels,
+                        {
+                            key: (f"{labels[key]} ({series[key].total()}/{series[key].total() + missing[key]} measured)"
+                                  if missing[key] else labels[key])
+                            for key in plot_keys
+                        },
                         plot_keys,
                         report_dir,
                         f"instantiation_budget_{i + 1}",
@@ -250,7 +342,7 @@ def generate_instantiation_report(grouped, labels, report_dir):
                         "#pagebreak()",
                         "= Instantiations at Each Depth",
                         "",
-                        "Color shows instances added during that bound, including replay. "
+                        metric_note + " Color shows instances added during each bound. "
                         "A cross marks a timeout and a dot marks another unfinished or late "
                         "bound. The right margin gives the observed count. ≥ marks a lower bound. "
                         "Exact counts and outcomes are in `data/instantiations_by_depth.csv`.",

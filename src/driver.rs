@@ -18,7 +18,7 @@ use crate::profiling::{DriverProfilingRecord, Profiler, ProfilingRunRecord, Solv
 use crate::solver::{SolverCapture, SolverCheckResult};
 use crate::strategies::{ProofAction, ProofStrategy, ProofStrategyExt};
 use crate::training::UnsatEventRecord;
-use crate::utils::SolverStatistics;
+use crate::utils::{SolverInstanceCounts, SolverStatistics};
 use crate::SolverBackend;
 
 /// Information about the unsat core when tracking is enabled
@@ -49,6 +49,10 @@ pub struct DepthCompletion {
     /// Cumulative Yardbird installations at the first completion of this depth.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub total_instantiations_added: Option<u64>,
+    /// Native cumulative counters at this completed solver check.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(alias = "z3_instance_counts")]
+    pub solver_instance_counts: Option<SolverInstanceCounts>,
 }
 
 /// Progress uses zero-based BMC depths; `None` means no depth completed/started.
@@ -67,6 +71,10 @@ pub struct RunProgress {
     /// Cumulative installations observed at the latest checkpoint, including unfinished work.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub total_instantiations_added: Option<u64>,
+    /// Last returned solver check at the current depth. Absent while its first check runs.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(alias = "z3_instance_counts")]
+    pub solver_instance_counts: Option<SolverInstanceCounts>,
     pub current_depth: Option<u16>,
     pub current_refinement_step: Option<u32>,
     /// Last completed high-level action before termination.
@@ -87,6 +95,7 @@ impl RunProgress {
                 depth,
                 elapsed_wall_secs: elapsed.as_secs_f64(),
                 total_instantiations_added: Some(total),
+                solver_instance_counts: self.solver_instance_counts,
             });
         }
     }
@@ -739,6 +748,7 @@ impl<'ctx, S> Driver<'ctx, S> {
             target_depth,
             deepest_completed_depth: None,
             depth_completions: Vec::new(),
+            solver_instance_counts: None,
             total_instantiations_added: None,
             current_depth: None,
             current_refinement_step: None,
@@ -837,6 +847,7 @@ impl<'ctx, S> Driver<'ctx, S> {
             'bmc: for depth in 0..target_depth {
                 checkpoint!('bmc, if depth == 0 { "setup" } else { "depth_completed" }, None::<DriverProfilingRecord>, driver_start);
                 progress.current_depth = Some(depth);
+                progress.solver_instance_counts = None;
                 progress.current_refinement_step = None;
                 progress_checkpoint.write(&progress, driver_start.elapsed(), true, true)?;
                 info!("STARTING BMC FOR DEPTH {depth}");
@@ -911,6 +922,7 @@ impl<'ctx, S> Driver<'ctx, S> {
                             measurement,
                         );
                     }
+                    progress.solver_instance_counts = Some(smt_problem.solver_instance_counts());
                     let partial_unsat = check_result == SolverCheckResult::Unsat
                         && smt_problem.has_remaining_property_parts();
                     if check_result == SolverCheckResult::Unsat && !partial_unsat {

@@ -1210,7 +1210,9 @@ individual_configs:
             "depth_completions": [
                 {"depth": 0, "elapsed_wall_secs": 0.001, "total_instantiations_added": 0},
                 {"depth": 1, "elapsed_wall_secs": 0.004, "total_instantiations_added": 3},
-                {"depth": 2, "elapsed_wall_secs": 0.009, "total_instantiations_added": 7}
+                {"depth": 2, "elapsed_wall_secs": 0.009, "total_instantiations_added": 7,
+                 "solver_instance_counts": {"quant instantiations": 120, "array ax1": 4,
+                                             "array ax2": 0, "array ext ax": 0}}
             ],
             "current_depth": 3, "current_refinement_step": 7, "total_instantiations_added": 11,
             "last_completed_action": "check"

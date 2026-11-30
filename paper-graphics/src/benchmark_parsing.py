@@ -34,6 +34,10 @@ def _slug(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
 
+def hybrid_ownership(strategy, theory):
+    return strategy == "abstract" and theory in ("array", "quantifiers")
+
+
 @dataclass
 class BenchmarkResult:
     """Represents a single benchmark result with strategy outcomes"""
@@ -80,6 +84,14 @@ class BenchmarkResult:
     theory: str = "auto"
     # Older VMT runs recorded per-depth counts only in the final UNSAT events.
     unsat_instantiation_totals: dict[int, int] = field(default_factory=dict)
+
+    # Native solver counters from completed checks in pre-checkpoint result files.
+    native_unsat_snapshots: dict[int, dict] = field(default_factory=dict)
+    native_terminal_snapshot: dict | None = None
+
+    @property
+    def uses_native_counts(self) -> bool:
+        return self.strategy == "concrete" or hybrid_ownership(self.strategy, self.theory)
 
     def plot_runtime_ms(self) -> float:
         """Use the recorded limit for timeouts, elapsed time for other outcomes."""
@@ -506,7 +518,12 @@ def compute_axiom_instantiations(full_entry: dict, strategy: str, success: bool)
         return 10000000  # Large penalty for unsuccessful results
     entry = successful_payload(full_entry, success)
     if strategy == "abstract":
-        return int(entry.get("total_instantiations_added") or 0)
+        installed = int(entry.get("total_instantiations_added") or 0)
+        if hybrid_ownership(strategy, full_entry.get("theory")):
+            stats = entry.get("solver_statistics", {}).get("stats", {})
+            # Per-depth measurements are from the primary solver session.
+            installed += sum(int(stats.get(key, 0)) for key in SOLVER_INSTANCE_STATS)
+        return installed
     elif strategy in {"concrete", "abstract-with-quantifiers"}:
         # Native solving can instantiate source quantifiers as well as array
         # axioms. Prefer aggregated counters, without also adding their aliases.
@@ -677,6 +694,20 @@ class BenchmarkParser:
                 if event.get("bmc_depth") is not None
                 and event.get("total_instantiations_added") is not None
             } if isinstance(payload, dict) else {},
+            native_unsat_snapshots={
+                event["bmc_depth"]: {
+                    key: event["solver_stats_snapshot"].get(key, 0) for key in SOLVER_INSTANCE_STATS
+                }
+                for event in (payload.get("unsat_events") or [])
+                if event.get("bmc_depth") is not None and event.get("solver_stats_snapshot")
+            } if isinstance(payload, dict) else {},
+            native_terminal_snapshot=(
+                (payload.get("solver_statistics") or {}).get("stats")
+                if isinstance(payload, dict)
+                and (run_progress or {}).get("termination_reason") == "solver_unknown"
+                and (run_progress or {}).get("last_completed_action") == "check"
+                else None
+            ),
             example_name=example_name,
             strategy=strategy,
             cost_function=cost_function,

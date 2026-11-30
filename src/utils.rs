@@ -174,6 +174,20 @@ impl StatisticsValue {
     }
 }
 
+/// Cumulative counters shared by Z3 and the cvc5 statistics adapter.
+#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize)]
+#[serde(default)]
+pub struct SolverInstanceCounts {
+    #[serde(rename = "quant instantiations")]
+    pub quantifiers: u64,
+    #[serde(rename = "array ax1")]
+    pub read_after_write: u64,
+    #[serde(rename = "array ax2")]
+    pub read_over_write: u64,
+    #[serde(rename = "array ext ax")]
+    pub array_extensionality: u64,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 pub struct SolverStatistics {
     stats: BTreeMap<String, StatisticsValue>,
@@ -213,6 +227,17 @@ impl SolverStatistics {
 
     pub fn get_f64(&self, key: &str) -> Option<f64> {
         self.stats.get(key).map(StatisticsValue::as_f64)
+    }
+
+    pub(crate) fn instance_counts(&self) -> SolverInstanceCounts {
+        // Both backends omit unused counters. cvc5 normalizes its names when collecting statistics.
+        let count = |key| self.get_f64(key).unwrap_or_default() as u64;
+        SolverInstanceCounts {
+            quantifiers: count("quant instantiations"),
+            read_after_write: count("array ax1"),
+            read_over_write: count("array ax2"),
+            array_extensionality: count("array ext ax"),
+        }
     }
 
     pub fn to_json_value(&self) -> JsonValue {

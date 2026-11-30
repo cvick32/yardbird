@@ -558,6 +558,7 @@ impl SmtlibRefinementRunner {
             target_depth: 1,
             deepest_completed_depth: None,
             depth_completions: Vec::new(),
+            solver_instance_counts: None,
             total_instantiations_added: None,
             current_depth: Some(0),
             current_refinement_step: None,
