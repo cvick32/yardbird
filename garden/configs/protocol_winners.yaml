@@ -317,8 +317,7 @@ parameter_matrices:
     auxiliary_synthesis:
       trigger: "off"
       guard_policy: "true"
-  # Unguided cvc5 baseline.
-  qts-cvc5-german-fast:
+  qts-cvc5-always16384:
     depths:
       - 30
     solvers:
@@ -341,6 +340,11 @@ parameter_matrices:
     auxiliary_synthesis:
       trigger: "off"
       guard_policy: "true"
+    policy: countermodel-guided
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
   qts-cvc5-always16384-native-arrays:
     theory: quantifiers
     depths:
