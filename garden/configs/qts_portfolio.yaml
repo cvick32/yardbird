@@ -176,6 +176,66 @@ parameter_matrices:
     guidance_work: 16384
     guidance_transition_order: predecessor-first
     guidance_action_requirements: always
+  qts-cvc5-always16384-native-arrays:
+    theory: quantifiers
+    depths:
+      - 20
+    solvers:
+      - cvc5
+    strategies:
+      - abstract
+    cost_functions:
+      - bmc-cost
+    egraph_builders:
+      - source-then-full
+    instantiation_rankers:
+      - prefer-source
+    candidate_winners_per_group:
+      - 20
+    property_check_modes:
+      - assumptions
+    instantiation_strategies:
+      - full-unroll
+    prefer_axioms: false
+    auxiliary_synthesis:
+      trigger: "off"
+      guard_policy: "true"
+    source_tuple_work: 0
+    policy: countermodel-guided
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
+  qts-cvc5-always16384-native-qi:
+    theory: array
+    depths:
+      - 20
+    solvers:
+      - cvc5
+    strategies:
+      - abstract
+    cost_functions:
+      - bmc-cost
+    egraph_builders:
+      - source-then-full
+    instantiation_rankers:
+      - prefer-source
+    candidate_winners_per_group:
+      - 20
+    property_check_modes:
+      - assumptions
+    instantiation_strategies:
+      - full-unroll
+    prefer_axioms: false
+    auxiliary_synthesis:
+      trigger: "off"
+      guard_policy: "true"
+    source_tuple_work: 0
+    policy: countermodel-guided
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
 individual_configs: []
 output:
   include_metadata: true
