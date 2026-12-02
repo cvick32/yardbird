@@ -75,6 +75,7 @@ def read_user_data(
     api_key_parameters: dict[str, str] | None = None,
     region: str = DEFAULT_AWS_REGION,
     git_ref: str | None = None,
+    cvc5_deps_prefix: str | None = None,
 ) -> str:
     secret_lines = []
     for variable, parameter in (api_key_parameters or {}).items():
@@ -90,6 +91,10 @@ def read_user_data(
             f'export {variable}',
         ])
     template = USER_DATA_TEMPLATE.read_text()
+    prefix = (cvc5_deps_prefix or "dependencies/cvc5/1.4.0").rstrip("/")
+    if not re.fullmatch(r"[A-Za-z0-9_./-]+", prefix):
+        raise ValueError("Expected an S3 key prefix for cvc5 dependencies")
+    template = template.replace("${cvc5_deps_prefix}", prefix)
     template = template.replace("${aws_region}", shlex.quote(region))
     template = template.replace("${api_key_setup}", "\n".join(secret_lines))
     checkout = ""
@@ -198,6 +203,7 @@ def launch_aws_run(args) -> dict[str, Any]:
                 }.items() if parameter
             },
             region=region,
+            cvc5_deps_prefix=getattr(args, "cvc5_deps_prefix", None),
             git_ref=getattr(args, "git_ref", None),
         )
         user_data_path = aws_dir / f"{slugify(matrix)}_user_data.sh"
@@ -283,6 +289,8 @@ def refresh_aws_run(manifest: dict[str, Any]) -> dict[str, Any]:
         new_status = subrun["status"]
         if completion_exists or (results_exist and not subrun.get("requires_completion_marker", False)):
             new_status = STATUS_COMPLETED
+        elif s3_object_exists(bucket, f"{prefix}/failure.txt", region):
+            new_status = STATUS_FAILED
         elif state in {"shutting-down", "terminated", "stopped", "stopping"}:
             new_status = STATUS_FAILED
         elif state is None and subrun["status"] == STATUS_FAILED:

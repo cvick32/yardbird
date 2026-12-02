@@ -15,8 +15,21 @@ upload_logs() {
     aws s3 cp /var/log/user-data.log s3://${s3_bucket_name}/benchmarks/${unique_benchmark_name}/user-data.log --region ${aws_region} || true
 }
 
-# Trap to upload logs on exit
-trap upload_logs EXIT
+# Capture failures from both the root setup and the nested ubuntu build shell.
+finish_worker() {
+    local exit_code=$?
+    if [ "$exit_code" -ne 0 ]; then
+        echo "Worker exited with status $exit_code at $(date -u)" |
+            aws s3 cp - s3://${s3_bucket_name}/benchmarks/${unique_benchmark_name}/failure.txt --region ${aws_region} || true
+    fi
+    if [ -n "${disk_monitor_pid:-}" ]; then
+        kill "$disk_monitor_pid" 2>/dev/null || true
+        wait "$disk_monitor_pid" 2>/dev/null || true
+    fi
+    upload_logs
+    shutdown -h now
+}
+trap finish_worker EXIT
 
 log_status "INFO" "Starting Yardbird benchmark setup"
 
@@ -27,6 +40,26 @@ if ! apt-get install -y git curl cmake m4 build-essential python3 python3-pip py
     log_status "ERROR" "Failed to install system dependencies"
     exit 1
 fi
+
+# Stream snapshots directly to S3 so diagnostics do not require free space
+# on the root volume, or a responsive Garden results uploader.
+record_disk_usage() {
+    local timestamp
+    timestamp=$(date -u +%Y%m%dT%H%M%SZ)
+    {
+        echo "UTC $timestamp"
+        echo "Filesystem capacity (KiB)"
+        df -Pk / /home/ubuntu /tmp
+        echo "Filesystem inodes"
+        df -Pi / /home/ubuntu /tmp
+    } | aws s3 cp - "s3://${s3_bucket_name}/benchmarks/${unique_benchmark_name}/disk-usage/$timestamp.txt" \
+        --region ${aws_region} --only-show-errors
+}
+(while true; do
+    record_disk_usage || echo "Disk usage upload failed at $(date -u)"
+    sleep 60
+done) &
+disk_monitor_pid=$!
 
 # Z3 5.4.1 uses the C++20 <format> header, which is unavailable in the GCC 11
 # toolchain shipped by Ubuntu 22.04. Install GCC 13 before compiling the
@@ -120,6 +153,31 @@ PYTHON
 feature_args=()
 if [ -n "$yardbird_features" ]; then
     feature_args=(--features "$yardbird_features")
+fi
+# cvc5-sys 0.6.1 builds cvc5 1.4.0 in CVC5_DIR/build. Seed the
+# ExternalProject download directory so CMake reuses the hash-checked files.
+cache_cvc5_archive() {
+    local package=$1 archive=$2 digest=$3
+    local dest="$CVC5_DIR/build/deps/src/$archive"
+    local object="s3://${s3_bucket_name}/${cvc5_deps_prefix}/$archive"
+    if aws s3 cp "$object" "$dest" --only-show-errors &&
+        echo "$digest  $dest" | sha256sum -c -; then
+        return 0
+    fi
+    curl --fail --location --retry 3 "https://ftp.gnu.org/gnu/$package/$archive" --output "$dest"
+    echo "$digest  $dest" | sha256sum -c -
+    aws s3 cp "$dest" "$object" --only-show-errors || log_status "WARN" "Could not cache $archive"
+}
+
+if [ "$yardbird_features" = cvc5-backend ]; then
+    cvc5_binding=$(cargo tree --locked --features cvc5-backend -p yardbird --invert cvc5-sys --depth 0 --prefix none)
+    if [ "$cvc5_binding" = "cvc5-sys v0.6.1" ]; then
+        export CVC5_DIR=/home/ubuntu/cvc5-1.4.0
+        git clone --depth 1 --branch cvc5-1.4.0 https://github.com/cvc5/cvc5.git "$CVC5_DIR"
+        mkdir -p "$CVC5_DIR/build/deps/src"
+        cache_cvc5_archive gmp gmp-6.3.0.tar.bz2 ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb
+        cache_cvc5_archive mpfr mpfr-4.2.2.tar.xz b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01
+    fi
 fi
 log_status "INFO" "Building yardbird with features [$yardbird_features]"
 if ! cargo build --release -p yardbird --no-default-features "${feature_args[@]}"; then
@@ -220,6 +278,3 @@ echo "Benchmark completed at $(date)" | aws s3 cp - s3://${s3_bucket_name}/bench
 
 log_status "INFO" "Setup and benchmark complete"
 EOF
-
-# Terminate instance
-sudo shutdown -h now

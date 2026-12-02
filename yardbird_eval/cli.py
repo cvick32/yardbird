@@ -98,6 +98,8 @@ def legacy_parser() -> argparse.ArgumentParser:
         default=str(DEFAULT_CONFIG),
         help="Path to the garden benchmark config YAML",
     )
+    parser.add_argument("--cvc5-deps-prefix",
+                        help="S3 key prefix in the AWS run bucket containing verified GMP and MPFR archives")
     parser.add_argument("--openai-api-key-parameter", help="SSM SecureString name/ARN, never the key")
     parser.add_argument("--jev-api-key-parameter", help="SSM SecureString name/ARN, never the key")
     parser.add_argument("--git-ref", help="Pushed Git ref or commit for AWS workers (default: main)")

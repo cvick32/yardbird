@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import io
+import subprocess
 import tarfile
 import tempfile
 import unittest
@@ -16,6 +18,52 @@ from yardbird_eval.common import STATUS_COMPLETED, STATUS_RUNNING
 
 
 class RefreshAwsRunTests(unittest.TestCase):
+    def test_disk_snapshot_streams_capacity_and_inodes_to_run_prefix(self):
+        script = read_user_data("matrix", "run", "bucket")
+        function = script[script.index("record_disk_usage()"):script.index("(while true; do")]
+        shell = """
+df() { echo "sample $*"; }
+aws() {
+    [[ "$1 $2 $3" == 's3 cp -' ]] || return 1
+    [[ "$4" =~ ^s3://bucket/benchmarks/run/disk-usage/[0-9]{8}T[0-9]{6}Z[.]txt$ ]] || return 1
+    cat
+}
+""" + function + "\nrecord_disk_usage"
+        output = subprocess.check_output(["bash", "-ec", shell], text=True)
+        self.assertIn("sample -Pk / /home/ubuntu /tmp", output)
+        self.assertIn("sample -Pi / /home/ubuntu /tmp", output)
+
+    @patch("yardbird_eval.aws_backend.save_manifest")
+    @patch("yardbird_eval.aws_backend.describe_instance_state", return_value="running")
+    @patch("yardbird_eval.aws_backend.s3_object_exists")
+    def test_worker_exit_publishes_failure_before_shutdown(self, exists, state, save):
+        script = read_user_data("matrix", "run", "bucket")
+        handlers = script.split("# Function to log and upload status to S3", 1)[1].split(
+            'log_status "INFO" "Starting Yardbird benchmark setup"', 1
+        )[0]
+        with tempfile.TemporaryDirectory() as directory:
+            check = subprocess.run(
+                ["bash", "-c", """set -e
+aws() { echo "$*" >> calls; }
+shutdown() { echo shutdown >> calls; }
+""" + handlers + "\nbash -c 'exit 17'"],
+                cwd=directory,
+            )
+            self.assertEqual(check.returncode, 17)
+            calls = (Path(directory) / "calls").read_text().splitlines()
+        self.assertIn("s3://bucket/benchmarks/run/failure.txt", calls[0])
+        self.assertIn("/user-data.log", calls[1])
+        self.assertEqual(calls[-1], "shutdown")
+        exists.side_effect = lambda bucket, key, region: any(
+            f"s3://{bucket}/{key} " in call for call in calls
+        )
+        subrun = {"status": STATUS_RUNNING, "bucket": "bucket", "region": "us-east-2",
+                  "s3_prefix": "benchmarks/run", "instance_id": "i-test"}
+        manifest = {"subruns": [subrun], "status": STATUS_RUNNING}
+        refresh_aws_run(manifest)
+        self.assertEqual(manifest["progress"]["failed"], 1)
+        self.assertEqual(subrun["status"], "FAILED")
+
     @patch("yardbird_eval.aws_backend.save_manifest")
     @patch("yardbird_eval.aws_backend.describe_instance_state", return_value=None)
     @patch("yardbird_eval.aws_backend.s3_object_exists", return_value=False)
@@ -67,6 +115,32 @@ class RefreshAwsRunTests(unittest.TestCase):
 
 
 class CaptureArchiveTests(unittest.TestCase):
+    def test_cvc5_archive_must_match_digest_before_build(self):
+        script = read_user_data("matrix", "run", "bucket", cvc5_deps_prefix="verified")
+        helper = "cache_cvc5_archive() {" + script.split("cache_cvc5_archive() {", 1)[1].split(
+            '\nif [ "$yardbird_features" = cvc5-backend ];', 1
+        )[0]
+        digest = hashlib.sha256(b"good").hexdigest()
+        for cached, upstream, expected, fetch in [
+            ("good", "unused", 0, False), ("bad", "good", 0, True), ("bad", "bad", 1, True)
+        ]:
+            with self.subTest(cached=cached, upstream=upstream), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "build/deps/src").mkdir(parents=True)
+                (root / "cache").write_text(cached)
+                (root / "upstream").write_text(upstream)
+                result = subprocess.run(["bash", "-c", """set -e
+CVC5_DIR=$PWD
+aws() {
+    if [[ "$3" == s3://bucket/verified/test.tar ]]; then cp cache "$4"
+    else cp "$3" uploaded; fi
+}
+curl() { touch fetched; cp upstream "${!#}"; }
+""" + helper + f"\ncache_cvc5_archive gmp test.tar {digest}"], cwd=root, capture_output=True)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                self.assertEqual((root / "fetched").exists(), fetch)
+                self.assertEqual((root / "uploaded").exists(), fetch and expected == 0)
+
     def test_worker_capture_switch_is_rendered_explicitly(self) -> None:
         ordinary = read_user_data("deep-concrete", "ordinary", "bucket")
         captured = read_user_data(
@@ -208,7 +282,7 @@ class ApiCredentialTests(unittest.TestCase):
 
     @patch("yardbird_eval.aws_backend.save_manifest")
     @patch("yardbird_eval.aws_backend.describe_instance_state", return_value="running")
-    @patch("yardbird_eval.aws_backend.s3_object_exists", side_effect=[True, False])
+    @patch("yardbird_eval.aws_backend.s3_object_exists", side_effect=lambda bucket, key, region: key.endswith("/results.json"))
     def test_new_worker_waits_for_completion_after_final_api_upload(self, exists, state, save):
         subrun = {"status": STATUS_RUNNING, "bucket": "bucket", "region": "us-east-2",
                   "s3_prefix": "run", "instance_id": "i-test",
