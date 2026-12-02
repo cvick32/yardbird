@@ -246,6 +246,10 @@ class CactusPlotTikzGenerator:
             style = (series_styles or {}).get(strategy_name)
             if style is None:
                 style = f"color={strategy_colors.get(strategy_name, 'black')}"
+            if not sorted_times:
+                tikz_code += f"\\addlegendimage{{thick, {style}}}\n"
+                tikz_code += f"\\addlegendentry{{{strategy_name}}}\n"
+                continue
             tikz_code += f"\\addplot[thick, {style}] coordinates {{\n"
             for i, runtime in enumerate(sorted_times, start=1):
                 tikz_code += f"    ({i}, {runtime:.6f})\n"
