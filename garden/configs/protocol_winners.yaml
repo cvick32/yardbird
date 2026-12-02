@@ -1,7 +1,4 @@
-# Keep the first configuration to reach each protocol's deepest completed bound.
-# Source: protocol-encoding-winners-depth20-500s-aws-20261118_225856, 30 protocols.
-# Wins: z3 9, guided1024 3, guided16384 1, always4096 3, predecessor-only4096 7,
-# supplement4096 2, always16384 3, axioms-first 2.
+# Ivy depth-30 policy and theory-ownership comparisons.
 global:
   examples_dir: examples/distributed_protocols/
   timeout_seconds: 500
@@ -150,34 +147,6 @@ parameter_matrices:
     guidance_work: 4096
     guidance_transition_order: predecessor-only
     guidance_action_requirements: when-unproductive
-  qts-supplement4096:
-    depths:
-      - 30
-    solvers:
-      - z3
-    strategies:
-      - abstract
-    cost_functions:
-      - bmc-cost
-    egraph_builders:
-      - source-then-full
-    instantiation_rankers:
-      - prefer-source
-    candidate_winners_per_group:
-      - 20
-    property_check_modes:
-      - assumptions
-    instantiation_strategies:
-      - full-unroll
-    prefer_axioms: false
-    auxiliary_synthesis:
-      trigger: "off"
-      guard_policy: "true"
-    policy: countermodel-guided
-    guidance_schedule: supplement
-    guidance_work: 4096
-    guidance_transition_order: predecessor-first
-    guidance_action_requirements: when-unproductive
   qts-always16384:
     depths:
       - 30
@@ -201,6 +170,36 @@ parameter_matrices:
     auxiliary_synthesis:
       trigger: "off"
       guard_policy: "true"
+    source_tuple_work: 0
+    policy: countermodel-guided
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
+  qts-source-tuples:
+    depths:
+      - 30
+    solvers:
+      - z3
+    strategies:
+      - abstract
+    cost_functions:
+      - bmc-cost
+    egraph_builders:
+      - source-then-full
+    instantiation_rankers:
+      - prefer-source
+    candidate_winners_per_group:
+      - 20
+    property_check_modes:
+      - assumptions
+    instantiation_strategies:
+      - full-unroll
+    prefer_axioms: false
+    auxiliary_synthesis:
+      trigger: "off"
+      guard_policy: "true"
+    source_tuple_work: 100
     policy: countermodel-guided
     guidance_schedule: immediate
     guidance_work: 16384

@@ -1,4 +1,4 @@
-# QTS portfolio: 455 inputs, depths 0-19, 500 seconds per input and matrix.
+# QTS portfolio: 455 inputs, depths 0-29, 500 seconds per input and matrix.
 global:
   examples_dir: examples/quantified-transition-systems/generated-vmt
   timeout_seconds: 500
@@ -14,7 +14,7 @@ global:
 parameter_matrices:
   qts-z3:
     depths:
-      - 20
+      - 30
     solvers:
       - z3
     strategies:
@@ -37,7 +37,7 @@ parameter_matrices:
       guard_policy: "true"
   qts-always16384:
     depths:
-      - 20
+      - 30
     solvers:
       - z3
     strategies:
@@ -66,7 +66,7 @@ parameter_matrices:
     guidance_action_requirements: always
   qts-source-tuples:
     depths:
-      - 20
+      - 30
     solvers:
       - z3
     strategies:
@@ -95,7 +95,7 @@ parameter_matrices:
     guidance_action_requirements: always
   qts-cvc5-concrete:
     depths:
-      - 20
+      - 30
     solvers:
       - cvc5
     strategies:
@@ -119,7 +119,7 @@ parameter_matrices:
   qts-always16384-native-arrays:
     theory: quantifiers
     depths:
-      - 20
+      - 30
     solvers:
       - z3
     strategies:
@@ -149,7 +149,7 @@ parameter_matrices:
   qts-always16384-native-qi:
     theory: array
     depths:
-      - 20
+      - 30
     solvers:
       - z3
     strategies:
@@ -179,7 +179,7 @@ parameter_matrices:
   qts-cvc5-always16384-native-arrays:
     theory: quantifiers
     depths:
-      - 20
+      - 30
     solvers:
       - cvc5
     strategies:
@@ -209,7 +209,7 @@ parameter_matrices:
   qts-cvc5-always16384-native-qi:
     theory: array
     depths:
-      - 20
+      - 30
     solvers:
       - cvc5
     strategies:
