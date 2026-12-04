@@ -171,7 +171,13 @@ fn concrete_unsat_stall_keeps_searching_until_timeout() {
     let strategy =
         Abstract::<ArrayBMCCost>::new(1, false, yardbird::YardbirdPolicy::new(()), false);
     let result = driver.check_strategy(1, Box::new(strategy)).unwrap();
-    assert_eq!(result.run_progress.unwrap().termination_reason, "timeout");
+    let progress = result.run_progress.unwrap();
+    assert_eq!(progress.termination_reason, "timeout");
+    let total_check_secs = result
+        .solver_statistics
+        .get_f64("total_solver_time")
+        .unwrap();
+    assert!((progress.timing.unwrap().solver_check_secs - total_check_secs).abs() < 1e-9);
     assert!(!result.found_proof && !result.counterexample);
     assert_eq!(
         result

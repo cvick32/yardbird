@@ -44,9 +44,11 @@ impl ProfilingMetadata {
     }
 }
 
-#[derive(Debug, Clone)]
+/// The default profiler collects only stage durations. Detailed records are enabled by options.
+#[derive(Debug, Clone, Default)]
 pub struct Profiler {
-    metadata: ProfilingMetadata,
+    metadata: Option<ProfilingMetadata>,
+    pub(crate) progress: Option<crate::driver::progress::SharedProgress>,
     profile: ProfilingRunRecord,
     previous_instance_count: u64,
 }
@@ -54,10 +56,26 @@ pub struct Profiler {
 impl Profiler {
     pub fn from_options(options: &crate::YardbirdOptions) -> Self {
         Self {
-            metadata: ProfilingMetadata::from_options(options),
-            profile: ProfilingRunRecord::default(),
-            previous_instance_count: 0,
+            metadata: Some(ProfilingMetadata::from_options(options)),
+            ..Self::default()
         }
+    }
+
+    pub(crate) fn detailed(&self) -> bool {
+        self.metadata.is_some()
+    }
+
+    pub(crate) fn measure_refinement<T>(
+        &self,
+        record: &mut Option<DriverProfilingRecord>,
+        stage: &'static str,
+        operation: impl FnOnce() -> T,
+    ) -> T {
+        let (result, elapsed) = measure(self.progress.as_ref(), Phase::Refinement, operation);
+        if let Some(record) = record {
+            record.record_timing(stage, elapsed);
+        }
+        result
     }
 
     pub(crate) fn record_solver_check(
@@ -65,6 +83,9 @@ impl Profiler {
         context: SolverCheckContext,
         measurement: SolverCheckMeasurement,
     ) {
+        let Some(metadata) = &self.metadata else {
+            return;
+        };
         let check_id = self.profile.solver_checks.len() as u64;
         let instances_added_since_previous_check = context
             .instances_total
@@ -72,15 +93,15 @@ impl Profiler {
         self.previous_instance_count = context.instances_total;
 
         self.profile.solver_checks.push(SolverCheckProfilingRecord {
-            run_id: self.metadata.run_id.clone(),
+            run_id: metadata.run_id.clone(),
             check_id,
-            benchmark_id: self.metadata.benchmark_id.clone(),
+            benchmark_id: metadata.benchmark_id.clone(),
             depth: context.depth,
             refinement_id: context.refinement_id,
             refinement_step: context.refinement_step,
-            strategy: self.metadata.strategy.clone(),
-            cost_function: self.metadata.cost_function.clone(),
-            theory: self.metadata.theory.clone(),
+            strategy: metadata.strategy.clone(),
+            cost_function: metadata.cost_function.clone(),
+            theory: metadata.theory.clone(),
             backend: context.solver.backend,
             result: measurement.result,
             reason_unknown: measurement.reason_unknown,
@@ -127,6 +148,50 @@ impl Profiler {
     pub fn snapshot(&self) -> ProfilingRunRecord {
         self.profile.clone()
     }
+}
+
+#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize)]
+pub struct ProgressTiming {
+    pub elapsed_secs: f64,
+    pub solver_check_secs: f64,
+    pub refinement_secs: f64,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Phase {
+    Other,
+    SolverCheck,
+    Refinement,
+}
+
+impl ProgressTiming {
+    pub(crate) fn through(mut self, phase: Phase, end: Duration) -> Self {
+        let delta = end.as_secs_f64() - self.elapsed_secs;
+        match phase {
+            Phase::SolverCheck => self.solver_check_secs += delta,
+            Phase::Refinement => self.refinement_secs += delta,
+            Phase::Other => {}
+        }
+        self.elapsed_secs = end.as_secs_f64();
+        self
+    }
+}
+
+// Use the same interval for detailed records, solver statistics and checkpoints.
+fn measure<T>(
+    progress: Option<&crate::driver::progress::SharedProgress>,
+    phase: Phase,
+    operation: impl FnOnce() -> T,
+) -> (T, Duration) {
+    let now = Instant::now();
+    let (previous, start) =
+        progress.map_or((Phase::Other, now), |p| p.borrow_mut().switch(phase, now));
+    let result = operation();
+    let end = Instant::now();
+    if let Some(p) = progress {
+        p.borrow_mut().switch(previous, end);
+    }
+    (result, end - start)
 }
 
 fn next_run_id() -> String {
@@ -237,10 +302,12 @@ impl SolverCheckTimer {
         result
     }
 
-    pub fn measure_raw<T>(&mut self, operation: impl FnOnce() -> T) -> (T, Duration) {
-        let start = Instant::now();
-        let result = operation();
-        let elapsed = start.elapsed();
+    pub fn measure_raw<T>(
+        &mut self,
+        progress: Option<&crate::driver::progress::SharedProgress>,
+        operation: impl FnOnce() -> T,
+    ) -> (T, Duration) {
+        let (result, elapsed) = measure(progress, Phase::SolverCheck, operation);
         if self.total_start.is_some() {
             self.timing.raw_check = duration_nanos(elapsed);
         }

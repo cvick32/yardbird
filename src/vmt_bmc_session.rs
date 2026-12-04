@@ -59,6 +59,7 @@ impl NamedAssertion {
 }
 
 pub struct VmtBmcSession {
+    progress_timings: Option<crate::driver::progress::SharedProgress>,
     bmc_builder: BMCBuilder,
     definition_materializer: DefinitionMaterializer,
     sorts: Vec<Command>,
@@ -297,6 +298,7 @@ impl VmtBmcSession {
             logic,
             collect_check_profiles,
             last_solver_check_profile: None,
+            progress_timings: None,
             last_check_profile: BTreeMap::new(),
             last_unroll_profile: BTreeMap::new(),
         };
@@ -973,6 +975,14 @@ impl VmtBmcSession {
         self
     }
 
+    pub(crate) fn with_progress(
+        mut self,
+        progress: &crate::driver::progress::SharedProgress,
+    ) -> Self {
+        self.progress_timings = Some(progress.clone());
+        self
+    }
+
     pub(crate) fn with_split_property_checks(mut self, enabled: bool) -> Self {
         if self.split_property_checks != enabled {
             self.split_property_checks = enabled;
@@ -1116,6 +1126,7 @@ impl VmtBmcSession {
         let outcome = run_solver_check(
             self.solver.as_mut(),
             SolverCheckRequest {
+                progress_timings: self.progress_timings.as_ref(),
                 profiling_enabled: self.collect_check_profiles,
                 assertion_count,
                 temporary_negated_property,

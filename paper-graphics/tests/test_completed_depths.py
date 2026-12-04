@@ -1,5 +1,6 @@
 from dataclasses import replace
 from pathlib import Path
+import pytest
 import csv
 import tempfile
 
@@ -102,3 +103,45 @@ def test_concise_report_excludes_detailed_tables_and_solver_figures():
             "runtime_cactus_plot.tex",
             "instantiation_cactus_plot.tex",
         }
+
+
+def test_checkpoint_timings_use_sample_window_and_exclude_missing_from_averages(
+    tmp_path,
+):
+    checkpoint = result(
+        {
+            "deepest_completed_depth": 7,
+            "termination_reason": "timeout",
+            "elapsed_wall_secs": 1.0,
+            "timing": {
+                "elapsed_secs": 0.8,
+                "solver_check_secs": 0.2,
+                "refinement_secs": 0.4,
+            },
+        }
+    )
+    missing = replace(checkpoint, example_name="older.vmt", run_progress=None)
+    legacy = replace(
+        checkpoint,
+        example_name="finished.vmt",
+        success=True,
+        result_type="Success",
+        run_progress=None,
+        solver_stats={"solver_time": 0.0},
+    )
+    grouped, _ = group_benchmark_results([checkpoint, missing, legacy])
+    (tmp_path / "assets").mkdir()
+    sections, exports = generate_depth_report(
+        grouped, {checkpoint.get_strategy_id(): "guided"}, tmp_path
+    )
+    rows = {
+        r["benchmark"]: r
+        for r in csv.DictReader(Path(exports["completed_depth_csv"]).open())
+    }
+    assert float(rows[checkpoint.example_name]["yardbird_secs"]) == pytest.approx(0.6)
+    assert rows[checkpoint.example_name]["process_wall_secs"] == "1.0"
+    assert rows["older.vmt"]["solver_check_secs"] == ""
+    assert rows["finished.vmt"]["refinement_secs"] == ""
+    text = "\n".join(sections)
+    assert "25% / 75% / 50%" in text and "2 / 3" in text
+    assert "12.5%" in text and "50.0%" in text

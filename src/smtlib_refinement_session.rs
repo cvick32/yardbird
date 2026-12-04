@@ -439,6 +439,7 @@ impl SmtlibRefinementSession {
         let outcome = run_solver_check(
             self.solver.as_mut(),
             SolverCheckRequest {
+                progress_timings: None,
                 profiling_enabled: self.collect_check_profiles,
                 assertion_count,
                 temporary_negated_property: None,

@@ -297,6 +297,7 @@ fn run_vmt_mode(options: &YardbirdOptions) -> anyhow::Result<()> {
     let vmt_model = model_from_options(options);
     let mut training_session = TrainingSession::from_options(options)?;
     let solver_capture = options.build_solver_capture();
+    let deadline = garden_solver_deadline()?;
 
     match options.theory.legacy_theory() {
         None => {
@@ -322,12 +323,13 @@ fn run_vmt_mode(options: &YardbirdOptions) -> anyhow::Result<()> {
             .with_profiler(options.build_profiler())
             .with_wall_timeout(options.wall_timeout_secs.map(Duration::from_secs))
             .with_progress_file(options.progress_file.clone())
+            .with_timing_deadline(deadline)
             .with_proved_property_reuse(options.reuse_proved_properties)
             .with_proved_property_instance_limit(options.proved_property_instance_limit)
             .with_split_property_checks(options.split_property_checks)
             .with_solver_capture(solver_capture.clone());
-            if matches!(options.strategy, Strategy::Concrete) {
-                driver = driver.with_solver_check_deadline(garden_solver_deadline()?);
+            if matches!(options.strategy, Strategy::Concrete) && options.policy.is_none() {
+                driver = driver.with_solver_check_deadline(deadline);
             }
             if options.repl {
                 driver.add_extension(Repl);
@@ -380,6 +382,7 @@ fn run_vmt_mode(options: &YardbirdOptions) -> anyhow::Result<()> {
                 .with_profiler(options.build_profiler())
                 .with_wall_timeout(options.wall_timeout_secs.map(Duration::from_secs))
                 .with_progress_file(options.progress_file.clone())
+                .with_timing_deadline(deadline)
                 .with_proved_property_reuse(options.reuse_proved_properties)
                 .with_proved_property_instance_limit(options.proved_property_instance_limit)
                 .with_split_property_checks(options.split_property_checks)

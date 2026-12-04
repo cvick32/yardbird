@@ -10,6 +10,7 @@ use super::{SolverCheckResult, YardbirdSolver};
 /// share this lifecycle. VMT checks provide a temporary property, refinement
 /// checks provide model terms, and direct SMT-LIB commands provide neither.
 pub(crate) struct SolverCheckRequest<'a> {
+    pub progress_timings: Option<&'a crate::driver::progress::SharedProgress>,
     pub profiling_enabled: bool,
     pub assertion_count: u64,
     pub temporary_negated_property: Option<&'a Term>,
@@ -48,7 +49,7 @@ pub(crate) fn run_solver_check(
         });
     }
 
-    let (result, raw_check_elapsed) = timer.measure_raw(|| {
+    let (result, raw_check_elapsed) = timer.measure_raw(request.progress_timings, || {
         if request.assumptions.is_empty() {
             solver.check_sat()
         } else {

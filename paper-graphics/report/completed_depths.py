@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from report.protocol_depths import depth_cell
+from report.progress_timing import run_timing, timing_sections
 from report.typst import typst_cell
 
 
@@ -27,6 +28,11 @@ def generate_depth_report(grouped, labels, report_dir: Path):
     if not benchmarks:
         return [], {}
     keys = list(labels)
+    timings = {
+        (name, key): run_timing(grouped[name].get(key))
+        for name in benchmarks
+        for key in keys
+    }
     data_dir = report_dir / "data"
     data_dir.mkdir(exist_ok=True)
     csv_path = data_dir / "completed_depths.csv"
@@ -42,12 +48,19 @@ def generate_depth_report(grouped, labels, report_dir: Path):
                 "current_depth",
                 "target_depth",
                 "outcome",
+                "timing_source",
+                "timing_elapsed_secs",
+                "solver_check_secs",
+                "yardbird_secs",
+                "refinement_secs",
+                "process_wall_secs",
             ]
         )
         for name in benchmarks:
             for key in keys:
                 result = grouped[name].get(key)
                 progress = (result.run_progress or {}) if result else {}
+                timing = timings[name, key]
                 depth = completed_depth(result)
                 writer.writerow(
                     [
@@ -59,6 +72,12 @@ def generate_depth_report(grouped, labels, report_dir: Path):
                         progress.get("current_depth"),
                         progress.get("target_depth"),
                         depth_cell(result),
+                        timing.source if timing else None,
+                        timing.elapsed if timing else None,
+                        timing.checking if timing else None,
+                        timing.yardbird if timing else None,
+                        timing.refinement if timing else None,
+                        result.runtime_ms / 1000 if result else None,
                     ]
                 )
     depths = [completed_depth(r) for name in benchmarks for r in grouped[name].values()]
@@ -133,8 +152,8 @@ def generate_depth_report(grouped, labels, report_dir: Path):
                     "= Completed BMC Depths",
                     "",
                     typst_cell(
-                        "Largest completed depth, not the depth being attempted. Target 20 checks depths 0-19; "
-                        "completing the bound is not an unbounded proof. T = timeout; PROOF = proof; "
+                        "Each cell shows the largest completed zero-based depth. Reaching the requested bound "
+                        "completes bounded verification. T = timeout; PROOF = proof; "
                         "CEX/UNK@k = counterexample/unknown at k; ERR = failure. "
                         "none = no completed check; ? = unavailable; missing = no result. "
                         "Colors share one absolute depth scale across all panels."
@@ -160,6 +179,7 @@ def generate_depth_report(grouped, labels, report_dir: Path):
                     "",
                 ]
             )
+    sections.extend(timing_sections(grouped, benchmarks, labels, timings))
     return sections, {
         "completed_depth_csv": str(csv_path),
         "completed_depth_assets": assets,

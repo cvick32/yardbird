@@ -1,10 +1,11 @@
 use std::{
-    io::Write,
     path::PathBuf,
     time::{Duration, Instant},
 };
 
-use anyhow::Context;
+pub(crate) mod progress;
+pub use crate::profiling::ProgressTiming;
+use progress::{ProgressCheckpoint, SharedProgress};
 
 use itertools::Itertools;
 use log::info;
@@ -46,6 +47,8 @@ pub struct CoreInstantiation {
 pub struct DepthCompletion {
     pub depth: u16,
     pub elapsed_wall_secs: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub timing: Option<ProgressTiming>,
     /// Cumulative Yardbird installations at the first completion of this depth.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub total_instantiations_added: Option<u64>,
@@ -62,6 +65,11 @@ pub struct RunProgress {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
     pub elapsed_wall_secs: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub timing: Option<ProgressTiming>,
+    /// Totals through Garden's deadline if the current phase is interrupted.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub timing_at_timeout: Option<ProgressTiming>,
     pub target_depth: u16,
     pub deepest_completed_depth: Option<u16>,
     /// Ordered completion history, retained in timeout checkpoints without profiling.
@@ -82,6 +90,17 @@ pub struct RunProgress {
 }
 
 impl RunProgress {
+    pub fn close_at_timeout(&mut self) {
+        if let Some(timing) = self.timing_at_timeout.take() {
+            self.timing = Some(timing);
+        }
+    }
+
+    fn set_timing(&mut self, timing: ProgressTiming) {
+        self.elapsed_wall_secs = timing.elapsed_secs;
+        self.timing = Some(timing);
+    }
+
     pub(crate) fn record_depth_completion(&mut self, depth: u16, elapsed: Duration, total: u64) {
         self.total_instantiations_added = Some(total);
         // UNSAT and NextDepth can both report the same completion. Keep the
@@ -94,55 +113,11 @@ impl RunProgress {
             self.depth_completions.push(DepthCompletion {
                 depth,
                 elapsed_wall_secs: elapsed.as_secs_f64(),
+                timing: self.timing,
                 total_instantiations_added: Some(total),
                 solver_instance_counts: self.solver_instance_counts,
             });
         }
-    }
-}
-
-/// Small, atomic checkpoint independent of the final proof result and logging.
-/// Depth boundaries and changes in installation count are saved before the next action.
-struct ProgressCheckpoint {
-    path: Option<PathBuf>,
-    last_write: Option<Instant>,
-}
-
-impl ProgressCheckpoint {
-    fn write(
-        &mut self,
-        progress: &RunProgress,
-        elapsed: Duration,
-        running: bool,
-        force: bool,
-    ) -> anyhow::Result<()> {
-        let Some(path) = &self.path else {
-            return Ok(());
-        };
-        if !force
-            && self
-                .last_write
-                .is_some_and(|last| last.elapsed() < Duration::from_millis(250))
-        {
-            return Ok(());
-        }
-        let mut snapshot = progress.clone();
-        if running {
-            snapshot.elapsed_wall_secs = elapsed.as_secs_f64();
-            snapshot.termination_reason = "running".into();
-        }
-        let parent = path
-            .parent()
-            .filter(|p| !p.as_os_str().is_empty())
-            .unwrap_or_else(|| std::path::Path::new("."));
-        let mut temporary = tempfile::NamedTempFile::new_in(parent)
-            .with_context(|| format!("creating progress checkpoint for {}", path.display()))?;
-        temporary.write_all(&serde_json::to_vec(&snapshot)?)?;
-        temporary
-            .persist(path)
-            .with_context(|| format!("saving progress checkpoint {}", path.display()))?;
-        self.last_write = Some(Instant::now());
-        Ok(())
     }
 }
 
@@ -484,6 +459,7 @@ pub struct Driver<'ctx, S> {
     failed_result: Option<ProofLoopResult>,
     wall_timeout: Option<Duration>,
     solver_check_deadline: Option<Instant>,
+    timing_deadline: Option<Instant>,
     progress_file: Option<PathBuf>,
     profiler: Option<Profiler>,
     solver_capture: Option<SolverCapture>,
@@ -527,6 +503,7 @@ pub type Result<T> = std::result::Result<T, Error>;
 /// Mutable proof-loop resources available to extensions after a strategy has
 /// selected the refinement it intends to install.
 pub struct RefinementContext<'a> {
+    progress: &'a SharedProgress,
     abstract_problem: &'a mut crate::vmt_bmc_session::VmtBmcSession,
     concrete_vmt_model: &'a VMTModel,
     solver_backend: SolverBackend,
@@ -560,6 +537,7 @@ impl RefinementContext<'_> {
             depth,
             self.solver_backend,
             self.instantiation_strategy,
+            self.progress,
         )?;
         *self.concrete_validation_checks += 1;
         accumulate_solver_statistics(
@@ -654,6 +632,7 @@ impl<'ctx, S> Driver<'ctx, S> {
             failed_result: None,
             wall_timeout: None,
             solver_check_deadline: None,
+            timing_deadline: None,
             progress_file: None,
             profiler: None,
             solver_capture: None,
@@ -690,6 +669,12 @@ impl<'ctx, S> Driver<'ctx, S> {
     /// Interrupt the current solver check in time to checkpoint its native counters.
     pub fn with_solver_check_deadline(mut self, deadline: Option<Instant>) -> Self {
         self.solver_check_deadline = deadline;
+        self
+    }
+
+    /// Garden's hard timeout, used only to account for the last in-flight phase.
+    pub fn with_timing_deadline(mut self, deadline: Option<Instant>) -> Self {
+        self.timing_deadline = deadline;
         self
     }
 
@@ -753,6 +738,8 @@ impl<'ctx, S> Driver<'ctx, S> {
             termination_reason: "depth_limit".into(),
             error: None,
             elapsed_wall_secs: 0.0,
+            timing: None,
+            timing_at_timeout: None,
             target_depth,
             deepest_completed_depth: None,
             depth_completions: Vec::new(),
@@ -762,11 +749,15 @@ impl<'ctx, S> Driver<'ctx, S> {
             current_refinement_step: None,
             last_completed_action: None,
         };
-        let mut progress_checkpoint = ProgressCheckpoint {
-            path: self.progress_file.clone(),
-            last_write: None,
-        };
-        progress_checkpoint.write(&progress, driver_start.elapsed(), true, true)?;
+        let checkpoint = std::rc::Rc::new(std::cell::RefCell::new(ProgressCheckpoint::new(
+            driver_start,
+            self.timing_deadline,
+            self.progress_file.clone(),
+        )));
+        let mut profiler = self.profiler.take().unwrap_or_default();
+        let profiling = profiler.detailed();
+        profiler.progress = Some(checkpoint.clone());
+        checkpoint.borrow_mut().write(&mut progress, true, true)?;
         let concrete_vmt_model = self.vmt_model.clone();
         crate::theories::preparation::validate_vmt_backend(
             &concrete_vmt_model,
@@ -799,8 +790,6 @@ impl<'ctx, S> Driver<'ctx, S> {
         let mut concrete_validation_checks = 0_u64;
         let mut concrete_validation_statistics = SolverStatistics::new();
         let mut unsat_event_tracker = UnsatEventTracker::default();
-        let mut profiler = self.profiler.take();
-        let profiling = profiler.is_some();
         let mut smt_problem = crate::vmt_bmc_session::VmtBmcSession::new(
             &self.vmt_model,
             &strat,
@@ -810,6 +799,7 @@ impl<'ctx, S> Driver<'ctx, S> {
             profiling,
             self.solver_capture.clone(),
         )?
+        .with_progress(&checkpoint)
         .with_proved_property_reuse(self.reuse_proved_properties)
         .with_proved_property_instance_limit(self.proved_property_instance_limit)
         .with_split_property_checks(self.split_property_checks);
@@ -822,12 +812,9 @@ impl<'ctx, S> Driver<'ctx, S> {
                 let count_changed = progress.total_instantiations_added != Some(total);
                 progress.total_instantiations_added = Some(total);
                 progress.last_completed_action = Some($action.into());
-                progress_checkpoint.write(
-                    &progress,
-                    driver_start.elapsed(),
-                    true,
-                    count_changed,
-                )?;
+                checkpoint
+                    .borrow_mut()
+                    .write(&mut progress, true, count_changed)?;
                 if self
                     .wall_timeout
                     .is_some_and(|limit| driver_start.elapsed() >= limit)
@@ -838,13 +825,11 @@ impl<'ctx, S> Driver<'ctx, S> {
                     progress.termination_reason = "timeout".into();
                     if let Some(mut record) = $record {
                         record.record_timing("driver_step_total", $step_start.elapsed());
-                        if let Some(profiler) = &mut profiler {
-                            profiler.add_driver_record(record.finish(
-                                "timeout",
-                                smt_problem.get_instantiations().len(),
-                                smt_problem.get_number_instantiations_added(),
-                            ));
-                        }
+                        profiler.add_driver_record(record.finish(
+                            "timeout",
+                            smt_problem.get_instantiations().len(),
+                            smt_problem.get_number_instantiations_added(),
+                        ));
                     }
                     break $label;
                 }
@@ -860,7 +845,7 @@ impl<'ctx, S> Driver<'ctx, S> {
                 progress.current_depth = Some(depth);
                 progress.solver_instance_counts = None;
                 progress.current_refinement_step = None;
-                progress_checkpoint.write(&progress, driver_start.elapsed(), true, true)?;
+                checkpoint.borrow_mut().write(&mut progress, true, true)?;
                 info!("STARTING BMC FOR DEPTH {depth}");
                 // The concrete query is fixed at this depth, independently of
                 // the successive abstract models and valid refinement lemmas.
@@ -870,7 +855,7 @@ impl<'ctx, S> Driver<'ctx, S> {
                 {
                     progress.current_depth = Some(depth);
                     progress.current_refinement_step = Some(refinement_step);
-                    progress_checkpoint.write(&progress, driver_start.elapsed(), true, false)?;
+                    checkpoint.borrow_mut().write(&mut progress, true, false)?;
                     step_start = Instant::now();
                     driver_record = profiling.then(|| {
                         DriverProfilingRecord::new(
@@ -891,22 +876,18 @@ impl<'ctx, S> Driver<'ctx, S> {
                     }
                     checkpoint!('bmc, "unroll", driver_record.take(), step_start);
                     if depth == 0 && refinement_step == 0 {
-                        let seed_start = Instant::now();
-                        active_phase = Some(("eager_instantiation", seed_start));
-                        strat.seed_instances(&mut smt_problem)?;
-                        active_phase = None;
-                        if let Some(record) = &mut driver_record {
-                            record.record_timing("eager_instantiation", seed_start.elapsed());
-                        }
+                        profiler.measure_refinement(
+                            &mut driver_record,
+                            "eager_instantiation",
+                            || strat.seed_instances(&mut smt_problem),
+                        )?;
                         checkpoint!('bmc, "eager_instantiation", driver_record.take(), step_start);
                     }
-                    let setup_start = Instant::now();
-                    active_phase = Some(("strategy_setup", setup_start));
-                    let mut state = strat.setup(&smt_problem, depth)?;
-                    active_phase = None;
-                    if let Some(record) = &mut driver_record {
-                        record.record_timing("strategy_setup", setup_start.elapsed());
-                    }
+                    let mut state = profiler.measure_refinement(
+                        &mut driver_record,
+                        "strategy_setup",
+                        || strat.setup(&smt_problem, depth),
+                    )?;
                     checkpoint!('bmc, "strategy_setup", driver_record.take(), step_start);
                     let check_start = Instant::now();
                     if let Some(deadline) = self.solver_check_deadline {
@@ -923,7 +904,7 @@ impl<'ctx, S> Driver<'ctx, S> {
                             record.record_timing_secs(stage, secs);
                         }
                     }
-                    if let Some(profiler) = &mut profiler {
+                    if profiling {
                         let measurement = smt_problem
                             .take_last_solver_check_profile()
                             .expect("solver profiling should produce one measurement per check");
@@ -950,12 +931,7 @@ impl<'ctx, S> Driver<'ctx, S> {
                     }) {
                         progress.termination_reason = "timeout".into();
                         progress.last_completed_action = Some("check".into());
-                        progress_checkpoint.write(
-                            &progress,
-                            driver_start.elapsed(),
-                            false,
-                            true,
-                        )?;
+                        checkpoint.borrow_mut().write(&mut progress, false, true)?;
                         break 'bmc;
                     }
                     let partial_unsat = check_result == SolverCheckResult::Unsat
@@ -963,13 +939,14 @@ impl<'ctx, S> Driver<'ctx, S> {
                     if check_result == SolverCheckResult::Unsat && !partial_unsat {
                         // A completed check must be recorded even if it crossed
                         // the cooperative deadline before returning.
+                        progress.set_timing(checkpoint.borrow().snapshot());
                         progress.record_depth_completion(
                             depth,
                             driver_start.elapsed(),
                             smt_problem.get_number_instantiations_added(),
                         );
                         progress.last_completed_action = Some("check".into());
-                        progress_checkpoint.write(&progress, driver_start.elapsed(), true, true)?;
+                        checkpoint.borrow_mut().write(&mut progress, true, true)?;
                         unsat_event_tracker.record_vmt_event(
                             &smt_problem,
                             depth,
@@ -988,13 +965,11 @@ impl<'ctx, S> Driver<'ctx, S> {
                         if let Some(mut record) = driver_record.take() {
                             record.record_timing("property_partition", partition_start.elapsed());
                             record.record_timing("driver_step_total", step_start.elapsed());
-                            if let Some(profiler) = &mut profiler {
-                                profiler.add_driver_record(record.finish(
-                                    "property_partition_unsat",
-                                    smt_problem.get_instantiations().len(),
-                                    smt_problem.get_number_instantiations_added(),
-                                ));
-                            }
+                            profiler.add_driver_record(record.finish(
+                                "property_partition_unsat",
+                                smt_problem.get_instantiations().len(),
+                                smt_problem.get_number_instantiations_added(),
+                            ));
                         }
                         checkpoint!('bmc, "property_partition", driver_record.take(), step_start);
                         continue;
@@ -1040,16 +1015,18 @@ impl<'ctx, S> Driver<'ctx, S> {
                         }
                         SolverCheckResult::Sat => {
                             info!("  refinement: {}", refinement_step);
-                            let sat_start = Instant::now();
-                            active_phase = Some(("strategy_sat", sat_start));
-                            self.extensions
-                                .sat(&mut state, &smt_problem, refinement_step)?;
-                            let action = strat.sat(&mut state, &smt_problem, refinement_step)?;
-                            active_phase = None;
-                            if let Some(record) = &mut driver_record {
-                                record.record_timing("strategy_sat", sat_start.elapsed());
-                            }
-                            action
+                            profiler.measure_refinement(
+                                &mut driver_record,
+                                "strategy_sat",
+                                || {
+                                    self.extensions.sat(
+                                        &mut state,
+                                        &smt_problem,
+                                        refinement_step,
+                                    )?;
+                                    strat.sat(&mut state, &smt_problem, refinement_step)
+                                },
+                            )?
                         }
                     };
 
@@ -1061,13 +1038,11 @@ impl<'ctx, S> Driver<'ctx, S> {
                         if !strat.allows_concrete_validation() || concrete_rejected {
                             // Widen the abstract search without delegating any
                             // quantified formula to the concrete solver.
-                            let sat_start = Instant::now();
-                            active_phase = Some(("strategy_sat", sat_start));
-                            action = strat.sat(&mut state, &smt_problem, refinement_step)?;
-                            active_phase = None;
-                            if let Some(record) = &mut driver_record {
-                                record.record_timing("strategy_sat", sat_start.elapsed());
-                            }
+                            action = profiler.measure_refinement(
+                                &mut driver_record,
+                                "strategy_sat",
+                                || strat.sat(&mut state, &smt_problem, refinement_step),
+                            )?;
                             checkpoint!('bmc, "strategy_sat", driver_record.take(), step_start);
                             continue;
                         }
@@ -1077,7 +1052,13 @@ impl<'ctx, S> Driver<'ctx, S> {
                         let concrete_start = Instant::now();
                         active_phase = Some(("concrete_validation", concrete_start));
                         let (concrete_result, concrete_problem) =
-                            self.check_concrete_counterexample(&concrete_vmt_model, depth)?;
+                            run_concrete_counterexample_check(
+                                &concrete_vmt_model,
+                                depth,
+                                self.solver_backend,
+                                self.instantiation_strategy.as_ref(),
+                                &checkpoint,
+                            )?;
                         concrete_validation_checks += 1;
                         accumulate_solver_statistics(
                             &mut concrete_validation_statistics,
@@ -1100,13 +1081,11 @@ impl<'ctx, S> Driver<'ctx, S> {
                                 info!(
                                 "Concrete array theory rejected the abstract counterexample at depth {depth}; expanding Yardbird's e-graph"
                             );
-                                let sat_start = Instant::now();
-                                active_phase = Some(("strategy_sat", sat_start));
-                                action = strat.sat(&mut state, &smt_problem, refinement_step)?;
-                                active_phase = None;
-                                if let Some(record) = &mut driver_record {
-                                    record.record_timing("strategy_sat", sat_start.elapsed());
-                                }
+                                action = profiler.measure_refinement(
+                                    &mut driver_record,
+                                    "strategy_sat",
+                                    || strat.sat(&mut state, &smt_problem, refinement_step),
+                                )?;
                             }
                             SolverCheckResult::Unknown => {
                                 return Err(Error::SolverUnknown(
@@ -1119,14 +1098,13 @@ impl<'ctx, S> Driver<'ctx, S> {
                     checkpoint!('bmc, "refinement_search", driver_record.take(), step_start);
                     match action {
                         ProofAction::Continue => {
-                            let finish_start = Instant::now();
-                            active_phase = Some(("finish", finish_start));
                             let solver_assertions_before =
                                 smt_problem.get_number_instantiation_assertions_added();
                             let auxiliary_records_before =
                                 smt_problem.get_auxiliary_records().len();
-                            {
+                            profiler.measure_refinement(&mut driver_record, "finish", || {
                                 let mut context = RefinementContext {
+                                    progress: &checkpoint,
                                     abstract_problem: &mut smt_problem,
                                     concrete_vmt_model: &concrete_vmt_model,
                                     solver_backend: self.solver_backend,
@@ -1137,16 +1115,12 @@ impl<'ctx, S> Driver<'ctx, S> {
                                     allows_concrete_validation: strat.allows_concrete_validation(),
                                 };
                                 self.extensions.refine(&mut state, &mut context)?;
-                            }
-                            strat.finish(state, &mut smt_problem)?;
+                                strat.finish(state, &mut smt_problem)
+                            })?;
                             let instantiations_after = smt_problem.get_instantiations();
                             let solver_assertions_after =
                                 smt_problem.get_number_instantiation_assertions_added();
                             let auxiliary_records_after = smt_problem.get_auxiliary_records().len();
-                            active_phase = None;
-                            if let Some(record) = &mut driver_record {
-                                record.record_timing("finish", finish_start.elapsed());
-                            }
                             checkpoint!('bmc, "finish", driver_record.take(), step_start);
                             if !refinement_made_progress(
                                 solver_assertions_before,
@@ -1162,63 +1136,51 @@ impl<'ctx, S> Driver<'ctx, S> {
 
                             if let Some(mut record) = driver_record.take() {
                                 record.record_timing("driver_step_total", step_start.elapsed());
-                                if let Some(profiler) = &mut profiler {
-                                    profiler.add_driver_record(record.finish(
-                                        "continue",
-                                        smt_problem.get_instantiations().len(),
-                                        smt_problem.get_number_instantiations_added(),
-                                    ));
-                                }
+                                profiler.add_driver_record(record.finish(
+                                    "continue",
+                                    smt_problem.get_instantiations().len(),
+                                    smt_problem.get_number_instantiations_added(),
+                                ));
                             }
                         }
                         ProofAction::NextDepth => {
+                            progress.set_timing(checkpoint.borrow().snapshot());
                             progress.record_depth_completion(
                                 depth,
                                 driver_start.elapsed(),
                                 smt_problem.get_number_instantiations_added(),
                             );
                             progress.last_completed_action = Some("depth_completed".into());
-                            progress_checkpoint.write(
-                                &progress,
-                                driver_start.elapsed(),
-                                true,
-                                true,
-                            )?;
+                            checkpoint.borrow_mut().write(&mut progress, true, true)?;
                             if let Some(mut record) = driver_record.take() {
                                 record.record_timing("driver_step_total", step_start.elapsed());
-                                if let Some(profiler) = &mut profiler {
-                                    profiler.add_driver_record(record.finish(
-                                        "next_depth",
-                                        smt_problem.get_instantiations().len(),
-                                        smt_problem.get_number_instantiations_added(),
-                                    ));
-                                }
+                                profiler.add_driver_record(record.finish(
+                                    "next_depth",
+                                    smt_problem.get_instantiations().len(),
+                                    smt_problem.get_number_instantiations_added(),
+                                ));
                             }
                             continue 'bmc;
                         }
                         ProofAction::FoundCounterexample => {
                             if let Some(mut record) = driver_record.take() {
                                 record.record_timing("driver_step_total", step_start.elapsed());
-                                if let Some(profiler) = &mut profiler {
-                                    profiler.add_driver_record(record.finish(
-                                        "found_counterexample",
-                                        smt_problem.get_instantiations().len(),
-                                        smt_problem.get_number_instantiations_added(),
-                                    ));
-                                }
+                                profiler.add_driver_record(record.finish(
+                                    "found_counterexample",
+                                    smt_problem.get_instantiations().len(),
+                                    smt_problem.get_number_instantiations_added(),
+                                ));
                             }
                             return Err(Error::Counterexample);
                         }
                         ProofAction::FoundProof => {
                             if let Some(mut record) = driver_record.take() {
                                 record.record_timing("driver_step_total", step_start.elapsed());
-                                if let Some(profiler) = &mut profiler {
-                                    profiler.add_driver_record(record.finish(
-                                        "found_proof",
-                                        smt_problem.get_instantiations().len(),
-                                        smt_problem.get_number_instantiations_added(),
-                                    ));
-                                }
+                                profiler.add_driver_record(record.finish(
+                                    "found_proof",
+                                    smt_problem.get_instantiations().len(),
+                                    smt_problem.get_number_instantiations_added(),
+                                ));
                             }
                             progress.termination_reason = "proof".into();
                             break 'bmc;
@@ -1245,13 +1207,11 @@ impl<'ctx, S> Driver<'ctx, S> {
                     record.record_timing(phase, start.elapsed());
                 }
                 record.record_timing("driver_step_total", step_start.elapsed());
-                if let Some(profiler) = &mut profiler {
-                    profiler.add_driver_record(record.finish(
-                        &progress.termination_reason,
-                        smt_problem.get_instantiations().len(),
-                        smt_problem.get_number_instantiations_added(),
-                    ));
-                }
+                profiler.add_driver_record(record.finish(
+                    &progress.termination_reason,
+                    smt_problem.get_instantiations().len(),
+                    smt_problem.get_number_instantiations_added(),
+                ));
             }
         }
 
@@ -1286,7 +1246,7 @@ impl<'ctx, S> Driver<'ctx, S> {
         );
         result.total_refinement_steps = total_refinement_steps;
         result.unsat_events = unsat_event_tracker.events;
-        if let Some(mut profiler) = profiler {
+        if profiling {
             profiler.record_timing("driver_check_strategy_total", driver_start.elapsed());
             profiler.set_quantifier_provenance(strat.quantifier_provenance());
             profiler.extend_cost_records(strat.take_profiling_records());
@@ -1298,8 +1258,7 @@ impl<'ctx, S> Driver<'ctx, S> {
         result.indexed_instantiations = self.build_indexed_instantiation_records(&smt_problem);
         self.annotate_instantiation_core_membership(&mut result);
         progress.total_instantiations_added = Some(smt_problem.get_number_instantiations_added());
-        progress.elapsed_wall_secs = driver_start.elapsed().as_secs_f64();
-        progress_checkpoint.write(&progress, driver_start.elapsed(), false, true)?;
+        checkpoint.borrow_mut().write(&mut progress, false, true)?;
         result.run_progress = Some(progress);
         info!("Final proof result is ready");
         match loop_outcome {
@@ -1309,19 +1268,6 @@ impl<'ctx, S> Driver<'ctx, S> {
                 Err(error)
             }
         }
-    }
-
-    fn check_concrete_counterexample(
-        &self,
-        concrete_vmt_model: &VMTModel,
-        depth: u16,
-    ) -> Result<(SolverCheckResult, crate::vmt_bmc_session::VmtBmcSession)> {
-        run_concrete_counterexample_check(
-            concrete_vmt_model,
-            depth,
-            self.solver_backend,
-            self.instantiation_strategy.as_ref(),
-        )
     }
 
     /// Build UnsatCoreInfo from the SMT problem if tracking is enabled
@@ -1401,6 +1347,7 @@ fn run_concrete_counterexample_check(
     depth: u16,
     solver_backend: SolverBackend,
     instantiation_strategy: &dyn InstantiationStrategy,
+    progress: &SharedProgress,
 ) -> Result<(SolverCheckResult, crate::vmt_bmc_session::VmtBmcSession)> {
     let mut concrete_strategy: Box<dyn ProofStrategy<'_, crate::strategies::RefinementState>> =
         Box::new(crate::strategies::ConcreteArrayZ3::new(false));
@@ -1419,7 +1366,8 @@ fn run_concrete_counterexample_check(
         instantiation_strategy.clone_box(),
         false,
         None,
-    )?;
+    )?
+    .with_progress(progress);
 
     for unroll_depth in 0..=depth {
         concrete_problem.unroll(unroll_depth);

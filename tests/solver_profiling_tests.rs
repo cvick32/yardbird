@@ -24,6 +24,30 @@ fn assert_complete_solver_profile(result: &yardbird::ProofLoopResult, strategy: 
     assert!(!profiling.solver_checks.is_empty());
     assert!(!profiling.driver_records.is_empty());
 
+    let totals = result.run_progress.as_ref().unwrap().timing.unwrap();
+    let solver_ns: u64 = profiling
+        .solver_checks
+        .iter()
+        .map(|c| c.timing_ns.raw_check)
+        .sum();
+    let refinement_secs: f64 = profiling
+        .driver_records
+        .iter()
+        .flat_map(|r| {
+            [
+                "eager_instantiation",
+                "strategy_setup",
+                "strategy_sat",
+                "finish",
+            ]
+            .into_iter()
+            .filter_map(|stage| r.timing_secs.get(stage))
+        })
+        .sum();
+    assert!((totals.solver_check_secs - solver_ns as f64 * 1e-9).abs() < 1e-9);
+    // These runs have no concrete validation nested in refinement.
+    assert!((totals.refinement_secs - refinement_secs).abs() < 1e-9);
+
     let run_id = &profiling.solver_checks[0].run_id;
     for (expected_check_id, check) in profiling.solver_checks.iter().enumerate() {
         assert_eq!(&check.run_id, run_id);
@@ -154,4 +178,55 @@ fn strategy_smtlib_profiles_checks() {
     .0;
 
     assert!(!result.profiling.solver_checks.is_empty());
+}
+
+#[test]
+fn unprofiled_vmt_checkpoint_keeps_cumulative_phase_times() {
+    let temp = tempfile::tempdir().unwrap();
+    let checkpoint = temp.path().join("progress.json");
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_yardbird"))
+        .args([
+            "-f",
+            "examples/array/array_copy.vmt",
+            "-d",
+            "3",
+            "--json-output",
+            "--progress-file",
+        ])
+        .arg(&checkpoint)
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let result: yardbird::ProofLoopResult = serde_json::from_slice(&output.stdout).unwrap();
+    let progress = result.run_progress.as_ref().unwrap();
+    let sample = progress.timing.unwrap();
+    assert!(sample.refinement_secs > 0.0 && sample.solver_check_secs > 0.0);
+    assert!(sample.solver_check_secs + sample.refinement_secs <= sample.elapsed_secs);
+    assert!(
+        (sample.solver_check_secs
+            - result
+                .solver_statistics
+                .get_f64("total_solver_time")
+                .unwrap())
+        .abs()
+            < 1e-9
+    );
+    let mut previous = (0.0, 0.0);
+    assert_eq!(progress.depth_completions.len(), 3);
+    for depth in &progress.depth_completions {
+        let t = depth.timing.unwrap();
+        assert!(t.solver_check_secs >= previous.0 && t.refinement_secs >= previous.1);
+        assert!(t.elapsed_secs <= sample.elapsed_secs);
+        previous = (t.solver_check_secs, t.refinement_secs);
+    }
+    assert!(
+        result.profiling.solver_checks.is_empty() && result.profiling.driver_records.is_empty()
+    );
+    let saved: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(checkpoint).unwrap()).unwrap();
+    assert_eq!(saved, serde_json::to_value(progress).unwrap());
 }

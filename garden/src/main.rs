@@ -419,13 +419,12 @@ fn run_command_with_timeout(
     // Grace is for the solver to unwind and Yardbird to persist statistics. The solver
     // and the reported Timeout both use the original benchmark deadline.
     let start = Instant::now();
+    let deadline_ms = u128::try_from(Utc::now().timestamp_millis()).unwrap() + timeout.as_millis();
+    command.env(
+        yardbird::GARDEN_SOLVER_DEADLINE_ENV,
+        deadline_ms.to_string(),
+    );
     let grace = if timed_concrete {
-        let deadline_ms =
-            u128::try_from(Utc::now().timestamp_millis()).unwrap() + timeout.as_millis();
-        command.env(
-            yardbird::GARDEN_SOLVER_DEADLINE_ENV,
-            deadline_ms.to_string(),
-        );
         Duration::from_secs(3)
     } else {
         Duration::ZERO
@@ -470,6 +469,7 @@ fn run_command_with_timeout(
                 {
                     outcome.result = BenchmarkResult::Timeout(timeout.as_millis());
                     if let Some(progress) = &mut outcome.run_progress {
+                        progress.close_at_timeout();
                         progress.termination_reason = "timeout".into();
                     }
                 }
@@ -489,6 +489,7 @@ fn run_command_with_timeout(
                         .and_then(|result| result.run_progress)
                         .or_else(|| read_progress_checkpoint(progress_path))
                         .map(|mut progress| {
+                            progress.close_at_timeout();
                             progress.termination_reason = "timeout".into();
                             progress.elapsed_wall_secs = start.elapsed().as_secs_f64();
                             progress
@@ -1248,6 +1249,8 @@ individual_configs:
         let path = temp.path().join("progress.json");
         let checkpoint = serde_json::json!({
             "termination_reason": "running", "elapsed_wall_secs": 0.01,
+            "timing": {"elapsed_secs": 0.01, "solver_check_secs": 0.004, "refinement_secs": 0.005},
+            "timing_at_timeout": {"elapsed_secs": 0.27, "solver_check_secs": 0.004, "refinement_secs": 0.265},
             "target_depth": 20, "deepest_completed_depth": 2,
             "depth_completions": [
                 {"depth": 0, "elapsed_wall_secs": 0.001, "total_instantiations_added": 0},
@@ -1280,6 +1283,11 @@ individual_configs:
         assert_eq!(value["run_progress"]["deepest_completed_depth"], 2);
         assert_eq!(value["run_progress"]["current_depth"], 3);
         assert_eq!(value["run_progress"]["total_instantiations_added"], 11);
+        let timing = &value["run_progress"]["timing"];
+        assert_eq!(timing["elapsed_secs"], 0.27);
+        assert_eq!(timing["solver_check_secs"], 0.004);
+        assert!((timing["refinement_secs"].as_f64().unwrap() - 0.265).abs() < 1e-12);
+        assert!(value["run_progress"]["elapsed_wall_secs"].as_f64().unwrap() > 0.01);
         assert_eq!(value["run_progress"]["termination_reason"], "timeout");
         assert_eq!(
             value["run_progress"]["depth_completions"],

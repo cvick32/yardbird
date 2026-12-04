@@ -69,7 +69,7 @@ pub mod transition_index;
 mod utils;
 pub mod vmt_bmc_session;
 
-/// Per-attempt Garden watchdog deadline, shared only with its concrete solver subprocess.
+/// Per-attempt Garden watchdog deadline for VMT timing and native concrete solver interruption.
 pub const GARDEN_SOLVER_DEADLINE_ENV: &str = "YARDBIRD_GARDEN_SOLVER_DEADLINE_UNIX_MS";
 
 /// The array strategy and optional extensions constructed from one CLI

@@ -392,6 +392,7 @@ impl SmtlibCommandExecutor {
         let outcome = run_solver_check(
             self.solver.as_mut(),
             SolverCheckRequest {
+                progress_timings: None,
                 profiling_enabled: self.profiler.is_some(),
                 assertion_count: self.active_assertion_count,
                 temporary_negated_property: None,
@@ -583,6 +584,8 @@ impl SmtlibRefinementRunner {
             termination_reason: "refinement_limit".into(),
             error: None,
             elapsed_wall_secs: 0.0,
+            timing: None,
+            timing_at_timeout: None,
             target_depth: 1,
             deepest_completed_depth: None,
             depth_completions: Vec::new(),
