@@ -9,6 +9,7 @@ default-run = "yardbird"
 [dependencies]
 anstyle = "1.0.10"
 anyhow = { workspace = true }
+blake2-rfc = "0.2.18"
 clap = { workspace = true, features = ["derive", "env"] }
 cvc5 = { workspace = true, optional = true }
 dialoguer = "0.12.0"

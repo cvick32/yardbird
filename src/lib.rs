@@ -21,7 +21,8 @@ use strategies::{
 };
 
 use crate::policy::instance_selection::{
-    InstantiationRanker, PreferSourceInstantiationRanker, TermCostInstantiationRanker,
+    InstantiationRanker, MinFrameSpanInstantiationRanker, PreferSourceInstantiationRanker,
+    SeededRandomInstantiationRanker, TermCostInstantiationRanker,
 };
 use crate::policy::term_selection::array::{
     AdaptiveArrayCost, ArrayAstSize, ArrayBMCCost, ArrayGenerated, ArrayPreferConstants,
@@ -106,7 +107,7 @@ pub struct YardbirdOptions {
     /// Select an executable policy instead of configuring individual policy choices.
     #[arg(long, value_enum, conflicts_with_all = [
         "strategy", "cost_function", "egraph_builder", "candidate_winners_per_group",
-        "instantiation_ranker", "property_check_mode", "instantiation_strategy",
+        "property_check_mode", "instantiation_strategy",
         "ranker_model", "preprocess_exact_read_after_write",
         "abstract_recurrent_products", "guarded_read_updates",
     ])]
@@ -190,7 +191,7 @@ pub struct YardbirdOptions {
     #[arg(long, default_value_t = 1)]
     pub candidate_winners_per_group: usize,
 
-    /// Rank complete instantiations independently of the term cost function.
+    /// Rank complete instantiations in direct search or with countermodel-guided or source-tuples.
     #[arg(long, value_enum, default_value_t = InstantiationRankerStrategy::PreferSource)]
     pub instantiation_ranker: InstantiationRankerStrategy,
 
@@ -916,6 +917,8 @@ impl YardbirdOptions {
         match self.instantiation_ranker {
             InstantiationRankerStrategy::TermCost => Box::new(TermCostInstantiationRanker),
             InstantiationRankerStrategy::PreferSource => Box::new(PreferSourceInstantiationRanker),
+            InstantiationRankerStrategy::MinFrameSpan => Box::new(MinFrameSpanInstantiationRanker),
+            InstantiationRankerStrategy::SeededRandom => Box::new(SeededRandomInstantiationRanker),
         }
     }
 
@@ -1073,6 +1076,10 @@ pub enum EGraphBuilderStrategy {
 pub enum InstantiationRankerStrategy {
     TermCost,
     PreferSource,
+    /// Prefer the smallest mutable-frame span, then compare term cost.
+    MinFrameSpan,
+    /// Order whole formulas by a reproducible pseudo-random key with a fixed seed.
+    SeededRandom,
 }
 
 impl Display for InstantiationRankerStrategy {
@@ -1080,6 +1087,8 @@ impl Display for InstantiationRankerStrategy {
         match self {
             Self::TermCost => write!(f, "term-cost"),
             Self::PreferSource => write!(f, "prefer-source"),
+            Self::MinFrameSpan => write!(f, "min-frame-span"),
+            Self::SeededRandom => write!(f, "seeded-random"),
         }
     }
 }

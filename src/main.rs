@@ -1,4 +1,4 @@
-use clap::Parser;
+use clap::{parser::ValueSource, CommandFactory, FromArgMatches};
 use log::info;
 use std::{fs::File, io::Write, path::Path, time::Duration};
 use yardbird::audit::AuditConfig;
@@ -12,9 +12,23 @@ use yardbird::{
     YardbirdOptions,
 };
 
+fn resolve_cli_options(matches: &clap::ArgMatches) -> anyhow::Result<YardbirdOptions> {
+    use yardbird::policy::NamedPolicy::{CountermodelGuided, SourceTuples};
+    let options = YardbirdOptions::from_arg_matches(matches)?;
+    // Garden's saved options include ranker defaults even for fixed presets.
+    // Only an explicit CLI flag constitutes an override here.
+    if matches.value_source("instantiation_ranker") == Some(ValueSource::CommandLine) {
+        anyhow::ensure!(
+            matches!(options.policy, None | Some(CountermodelGuided | SourceTuples)),
+            "--instantiation-ranker can be set with --policy countermodel-guided or source-tuples, or without a named policy"
+        );
+    }
+    options.resolve()
+}
+
 fn main() -> anyhow::Result<()> {
     dotenvy::dotenv().ok();
-    let options = YardbirdOptions::parse().resolve()?;
+    let options = resolve_cli_options(&YardbirdOptions::command().get_matches())?;
     logger::init_logger(if options.verbose {
         log::Level::Trace
     } else {
@@ -480,4 +494,30 @@ fn print_file_results(
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod cli_tests {
+    use super::*;
+
+    #[test]
+    fn only_guided_presets_accept_an_explicit_whole_instance_ranker() {
+        for name in ["countermodel-guided", "source-tuples", "german-fast", "llm"] {
+            let parse = |flags: &[&str]| {
+                let matches = YardbirdOptions::command().try_get_matches_from(
+                    ["yardbird", "--policy", name]
+                        .into_iter()
+                        .chain(flags.iter().copied()),
+                )?;
+                resolve_cli_options(&matches)
+            };
+            assert!(parse(&[]).is_ok(), "{name}");
+            assert_eq!(
+                parse(&["--instantiation-ranker", "seeded-random"]).is_ok(),
+                matches!(name, "countermodel-guided" | "source-tuples"),
+                "{name}"
+            );
+            assert!(parse(&["--cost-function", "ast-size"]).is_err(), "{name}");
+        }
+    }
 }

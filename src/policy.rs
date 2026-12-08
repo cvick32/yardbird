@@ -159,10 +159,10 @@ fn run_german_fast(run: &crate::YardbirdOptions) -> crate::ArrayProofPlan {
     }
 }
 
-fn run_countermodel_guided(
+fn countermodel_guided_policy(
     run: &crate::YardbirdOptions,
     preset: NamedPolicy,
-) -> crate::ArrayProofPlan {
+) -> YardbirdPolicy<ArrayBMCCost> {
     let guidance = ResolvedGuidance::countermodel_guided(run);
     let followup = (guidance.schedule == effort::GuidanceSchedule::Supplement).then_some(
         effort::WorkAllowance {
@@ -188,7 +188,7 @@ fn run_countermodel_guided(
         .with_egraph_builder(Box::<SourceThenFullEGraphBuilder>::default())
         .with_winners_per_group(20);
     let policy = YardbirdPolicy::<ArrayBMCCost>::new(())
-        .with_instantiation_ranker(Box::new(PreferSourceInstantiationRanker));
+        .with_instantiation_ranker(run.build_instantiation_ranker());
     let policy = if run.guided_read_support {
         policy.with_effort(read_support::ReadSupportEffort::new(
             ordinary,
@@ -211,7 +211,14 @@ fn run_countermodel_guided(
     } else {
         policy.with_effort(ordinary)
     };
-    let policy = run.configure_eager_policy(policy);
+    run.configure_eager_policy(policy)
+}
+
+fn run_countermodel_guided(
+    run: &crate::YardbirdOptions,
+    preset: NamedPolicy,
+) -> crate::ArrayProofPlan {
+    let policy = countermodel_guided_policy(run, preset);
     let strategy = Abstract::new(run.depth, run.run_ic3ia, policy, run.profiling_enabled())
         .with_guided_exact_grounding(run.guided_exact_grounding)
         .with_guided_read_frontiers(run.guided_read_frontiers)
@@ -343,6 +350,29 @@ impl<F: TermCostFactory> YardbirdPolicy<F> {
 mod tests {
     use super::*;
     use crate::policy::term_selection::array::ArrayAstSize;
+    use clap::{Parser, ValueEnum};
+
+    #[test]
+    fn both_guided_presets_install_the_requested_whole_instance_ranker() {
+        for name in ["countermodel-guided", "source-tuples"] {
+            for ranker in crate::InstantiationRankerStrategy::value_variants() {
+                let run = crate::YardbirdOptions::try_parse_from([
+                    "yardbird",
+                    "--policy",
+                    name,
+                    "--instantiation-ranker",
+                    &ranker.to_string(),
+                ])
+                .unwrap();
+                let policy = countermodel_guided_policy(&run, run.policy.unwrap());
+                assert_eq!(
+                    format!("{:?}", policy.instantiation_ranker()),
+                    format!("{:?}", run.build_instantiation_ranker()),
+                    "{name} with {ranker}"
+                );
+            }
+        }
+    }
 
     #[test]
     fn countermodel_plan_runs_guidance_and_configures_the_supplement_directly() {

@@ -3507,6 +3507,7 @@ version = "0.1.0"
 dependencies = [
  "anstyle",
  "anyhow",
+ "blake2-rfc",
  "clap 4.6.7",
  "cvc5",
  "dialoguer",

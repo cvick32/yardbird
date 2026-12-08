@@ -61,6 +61,59 @@ impl InstantiationRanker for TermCostInstantiationRanker {
     }
 }
 
+/// Prefer the smallest distance between the earliest and latest mutable state
+/// frames in the ground formula. Equal spans use the ordinary term-cost order.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct MinFrameSpanInstantiationRanker;
+
+impl InstantiationRanker for MinFrameSpanInstantiationRanker {
+    fn clone_box(&self) -> Box<dyn InstantiationRanker> {
+        Box::new(*self)
+    }
+
+    fn compare(&self, left: &InstantiationCandidate, right: &InstantiationCandidate) -> Ordering {
+        let span = |candidate: &InstantiationCandidate| {
+            let term = crate::terms::language::expr_to_term(candidate.expression.clone());
+            crate::auxiliary_synthesis::FrameSpan::from_term(&term).span
+        };
+        span(left)
+            .cmp(&span(right))
+            .then_with(|| compare_by_term_cost(left, right))
+    }
+}
+
+/// Give each ground formula a reproducible pseudorandom priority. With a
+/// recorded `term_hash`, an auditor can compute the same ascending sort key:
+/// `hashlib.blake2b(term_hash.encode("ascii"), key=b"yardbird-rank-v1", digest_size=8).digest()`.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct SeededRandomInstantiationRanker;
+
+impl SeededRandomInstantiationRanker {
+    fn priority(term_hash: &str) -> blake2_rfc::blake2b::Blake2bResult {
+        blake2_rfc::blake2b::blake2b(8, b"yardbird-rank-v1", term_hash.as_bytes())
+    }
+}
+
+impl InstantiationRanker for SeededRandomInstantiationRanker {
+    fn clone_box(&self) -> Box<dyn InstantiationRanker> {
+        Box::new(*self)
+    }
+
+    fn compare(&self, left: &InstantiationCandidate, right: &InstantiationCandidate) -> Ordering {
+        let priority = |candidate: &InstantiationCandidate| {
+            Self::priority(&crate::training::canonical_term_hash(&candidate.expression))
+        };
+        priority(left)
+            .as_bytes()
+            .cmp(priority(right).as_bytes())
+            .then_with(|| {
+                left.expression
+                    .to_string()
+                    .cmp(&right.expression.to_string())
+            })
+    }
+}
+
 /// Rank a complete source-grounded substitution ahead of any substitution
 /// that relies on model-derived representatives, then use term cost.
 #[derive(Clone, Copy, Debug, Default)]
@@ -424,6 +477,76 @@ mod ranker_tests {
         assert!(TermCostInstantiationRanker
             .compare(&derived, &source)
             .is_lt());
+    }
+
+    fn sole_group_winner(
+        ranker: &dyn InstantiationRanker,
+        candidates: Vec<InstantiationCandidate>,
+    ) -> String {
+        let mut batch = InstantiationBatch {
+            candidates,
+            ..Default::default()
+        };
+        batch.select_groups(1, ranker, |_| true);
+        let mut winners = batch.selected();
+        let winner = winners.next().unwrap().expression.to_string();
+        assert!(winners.next().is_none());
+        winner
+    }
+
+    #[test]
+    fn minimum_span_uses_mutable_frames_then_cost_then_formula_text() {
+        let source = InstantiationGrounding::SourceGrounded;
+        let narrow = candidate("(= (Read Int Int a@2 i@3) N@99)", 50, source);
+        let wide = candidate("(= x@2 x@4)", 1, source);
+        // N is immutable. Only frames 2 and 3 count toward the first span.
+        for candidates in [
+            vec![narrow.clone(), wide.clone()],
+            vec![wide, narrow.clone()],
+        ] {
+            assert_eq!(
+                sole_group_winner(&MinFrameSpanInstantiationRanker, candidates),
+                narrow.expression.to_string()
+            );
+        }
+
+        let first = candidate("(= x@1 x@2)", 3, source);
+        let mut second = candidate("(= y@8 y@9)", 1, source);
+        assert!(MinFrameSpanInstantiationRanker
+            .compare(&second, &first)
+            .is_lt());
+        second.cost = first.cost;
+        assert!(MinFrameSpanInstantiationRanker
+            .compare(&first, &second)
+            .is_lt());
+    }
+
+    #[test]
+    fn seeded_priority_matches_hashlib_and_selects_independently_of_cost_and_input_order() {
+        let ranker = SeededRandomInstantiationRanker;
+        // Reference digest computed with Python's hashlib.blake2b.
+        assert_eq!(
+            SeededRandomInstantiationRanker::priority("0123456789abcdef").as_bytes(),
+            &[0xab, 0x52, 0x5c, 0xb4, 0x80, 0x10, 0x1a, 0x4a]
+        );
+        let mut left = candidate("(= x@0 1)", 1, InstantiationGrounding::SourceGrounded);
+        let mut right = candidate("(= x@0 2)", 99, InstantiationGrounding::Derived);
+        let priority = |c: &InstantiationCandidate| {
+            SeededRandomInstantiationRanker::priority(&crate::training::canonical_term_hash(
+                &c.expression,
+            ))
+        };
+        let expected = if priority(&left).as_bytes() < priority(&right).as_bytes() {
+            left.expression.to_string()
+        } else {
+            right.expression.to_string()
+        };
+        assert_eq!(
+            sole_group_winner(&ranker, vec![left.clone(), right.clone()]),
+            expected
+        );
+        std::mem::swap(&mut left.cost, &mut right.cost);
+        assert_eq!(sole_group_winner(&ranker, vec![right, left]), expected);
     }
 
     #[test]

@@ -116,7 +116,7 @@ pub struct ParameterMatrix {
     /// Named policy; its fixed choices take precedence over individual settings.
     #[serde(default, with = "optional_value_enum")]
     pub policy: Option<NamedPolicy>,
-    /// Only valid for countermodel-guided; omitted means immediate.
+    /// Used by countermodel-guided and source-tuples; omitted means immediate.
     #[serde(default, with = "optional_value_enum")]
     pub guidance_schedule: Option<GuidanceSchedule>,
     #[serde(default)]
@@ -220,7 +220,7 @@ pub struct IndividualConfig {
     /// Named policy; its fixed choices take precedence over individual settings.
     #[serde(default, with = "optional_value_enum")]
     pub policy: Option<NamedPolicy>,
-    /// Only valid for countermodel-guided; omitted means immediate.
+    /// Used by countermodel-guided and source-tuples; omitted means immediate.
     #[serde(default, with = "optional_value_enum")]
     pub guidance_schedule: Option<GuidanceSchedule>,
     #[serde(default)]
@@ -312,6 +312,7 @@ pub struct BenchmarkConfig {
 }
 
 #[derive(Debug, Clone)]
+#[cfg_attr(test, derive(Serialize))]
 pub struct BenchmarkRun {
     pub theory: TheorySelection,
     pub no_guided_fallback: bool,
@@ -375,9 +376,7 @@ fn matrix_run_name(
     };
     let name = match selection.instantiation_ranker {
         InstantiationRankerStrategy::PreferSource => name,
-        InstantiationRankerStrategy::TermCost => {
-            format!("{name}_r{:?}", selection.instantiation_ranker)
-        }
+        ranker => format!("{name}_r{ranker:?}"),
     };
     let name = if selection.candidate_winners_per_group == default_candidate_winners_per_group() {
         name
@@ -656,6 +655,101 @@ mod tests {
             supplemented[0].guidance_schedule,
             Some(yardbird::policy::effort::GuidanceSchedule::Supplement)
         );
+    }
+
+    #[test]
+    fn qts_instance_rankers_have_distinct_run_names() {
+        let config: BenchmarkConfig =
+            serde_yaml::from_str(include_str!("../configs/qts_policy_gaps.yaml")).unwrap();
+        let runs = config
+            .generate_benchmark_runs(Some("qts-instance-ranking-20"))
+            .unwrap();
+        let names: std::collections::HashSet<_> = runs.iter().map(|run| &run.name).collect();
+        assert_eq!(runs.len(), 4);
+        assert_eq!(names.len(), runs.len());
+    }
+
+    #[test]
+    fn qts_aws_matrices_assign_one_worker_to_each_non_ai_configuration() {
+        let grouped: BenchmarkConfig =
+            serde_yaml::from_str(include_str!("../configs/qts_policy_gaps.yaml")).unwrap();
+        let aws: BenchmarkConfig =
+            serde_yaml::from_str(include_str!("../configs/qts_policy_gaps_aws.yaml")).unwrap();
+        assert_eq!(
+            serde_json::to_value(&aws.global).unwrap(),
+            serde_json::to_value(&grouped.global).unwrap()
+        );
+
+        // The AWS matrix name identifies the worker. Every execution setting must match.
+        let settings = |mut run: super::BenchmarkRun| {
+            run.name.clear();
+            serde_json::to_string(&run).unwrap()
+        };
+        let mut unassigned: std::collections::HashSet<_> = grouped
+            .generate_benchmark_runs(None)
+            .unwrap()
+            .into_iter()
+            .map(settings)
+            .collect();
+        assert_eq!(unassigned.len(), 36);
+        assert_eq!(aws.parameter_matrices.len(), 36);
+        assert!(aws.individual_configs.is_empty());
+        for name in aws.parameter_matrices.keys() {
+            let mut runs = aws.generate_benchmark_runs(Some(name)).unwrap();
+            assert_eq!(runs.len(), 1, "{name}");
+            assert!(
+                unassigned.remove(&settings(runs.pop().unwrap())),
+                "{name} has unexpected or duplicate settings"
+            );
+        }
+        assert!(unassigned.is_empty());
+    }
+
+    #[test]
+    fn qts_guided_ranker_sweeps_match_the_portfolio_controls() {
+        use InstantiationRankerStrategy::{MinFrameSpan, PreferSource, SeededRandom, TermCost};
+        let portfolio: BenchmarkConfig =
+            serde_yaml::from_str(include_str!("../configs/qts_portfolio.yaml")).unwrap();
+        let sweeps: BenchmarkConfig =
+            serde_yaml::from_str(include_str!("../configs/qts_policy_gaps.yaml")).unwrap();
+        assert_eq!(
+            serde_json::to_value(&sweeps.global).unwrap(),
+            serde_json::to_value(&portfolio.global).unwrap()
+        );
+        assert_eq!(sweeps.generate_benchmark_runs(None).unwrap().len(), 36);
+        let rankers = [TermCost, MinFrameSpan, SeededRandom];
+        for (matrix, baseline, policy) in [
+            (
+                "qts-countermodel-guided-rankings",
+                "qts-always16384",
+                NamedPolicy::CountermodelGuided,
+            ),
+            (
+                "qts-source-tuples-rankings",
+                "qts-source-tuples",
+                NamedPolicy::SourceTuples,
+            ),
+        ] {
+            let mut expected = portfolio.parameter_matrices[baseline].clone();
+            assert_eq!(expected.instantiation_rankers, [PreferSource]);
+            expected.policy = Some(policy);
+            expected.instantiation_rankers = rankers.to_vec();
+            assert_eq!(
+                serde_json::to_value(&sweeps.parameter_matrices[matrix]).unwrap(),
+                serde_json::to_value(expected).unwrap(),
+                "{matrix}"
+            );
+            let runs = sweeps.generate_benchmark_runs(Some(matrix)).unwrap();
+            assert_eq!(runs.len(), rankers.len());
+            for ranker in rankers {
+                assert!(
+                    runs.iter().any(|run| {
+                        run.policy == Some(policy) && run.instantiation_ranker == ranker
+                    }),
+                    "{matrix} with {ranker}"
+                );
+            }
+        }
     }
 
     #[test]
