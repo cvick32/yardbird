@@ -1,0 +1,300 @@
+# Each matrix assigns a single qts_policy_gaps.yaml configuration to one EC2 worker.
+# Garden defaults here use Z3, a source-then-full graph, assumption checks,
+# full-unroll replay, and disabled auxiliary synthesis. Theory ownership defaults to auto.
+global:
+  examples_dir: examples/quantified-transition-systems/generated-vmt
+  timeout_seconds: 500
+  retry_count: 1
+  jobs: 1
+  benchmark_limit: null
+  sample_seed: 20261113
+  require_array_reads_and_writes: false
+  output_format: json
+  include_patterns: ['**/*.vmt']
+  exclude_patterns: []
+
+parameter_matrices:
+
+  # Ordinary abstract search, one winner per group.
+  qts-rankings-bmc-cost-prefer-source:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [prefer-source]
+    candidate_winners_per_group: [1]
+  qts-rankings-bmc-cost-term-cost:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [term-cost]
+    candidate_winners_per_group: [1]
+  qts-rankings-bmc-cost-min-frame-span:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [min-frame-span]
+    candidate_winners_per_group: [1]
+  qts-rankings-bmc-cost-seeded-random:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [seeded-random]
+    candidate_winners_per_group: [1]
+  qts-rankings-ast-size-prefer-source:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [ast-size]
+    instantiation_rankers: [prefer-source]
+    candidate_winners_per_group: [1]
+  qts-rankings-ast-size-term-cost:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [ast-size]
+    instantiation_rankers: [term-cost]
+    candidate_winners_per_group: [1]
+  qts-rankings-ast-size-min-frame-span:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [ast-size]
+    instantiation_rankers: [min-frame-span]
+    candidate_winners_per_group: [1]
+  qts-rankings-ast-size-seeded-random:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [ast-size]
+    instantiation_rankers: [seeded-random]
+    candidate_winners_per_group: [1]
+  qts-rankings-protocol-bmc-prefer-source:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [protocol-bmc]
+    instantiation_rankers: [prefer-source]
+    candidate_winners_per_group: [1]
+  qts-rankings-protocol-bmc-term-cost:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [protocol-bmc]
+    instantiation_rankers: [term-cost]
+    candidate_winners_per_group: [1]
+  qts-rankings-protocol-bmc-min-frame-span:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [protocol-bmc]
+    instantiation_rankers: [min-frame-span]
+    candidate_winners_per_group: [1]
+  qts-rankings-protocol-bmc-seeded-random:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [protocol-bmc]
+    instantiation_rankers: [seeded-random]
+    candidate_winners_per_group: [1]
+  qts-rankings-index-aware-prefer-source:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [index-aware]
+    instantiation_rankers: [prefer-source]
+    candidate_winners_per_group: [1]
+  qts-rankings-index-aware-term-cost:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [index-aware]
+    instantiation_rankers: [term-cost]
+    candidate_winners_per_group: [1]
+  qts-rankings-index-aware-min-frame-span:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [index-aware]
+    instantiation_rankers: [min-frame-span]
+    candidate_winners_per_group: [1]
+  qts-rankings-index-aware-seeded-random:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [index-aware]
+    instantiation_rankers: [seeded-random]
+    candidate_winners_per_group: [1]
+  qts-rankings-prefer-read-prefer-source:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [prefer-read]
+    instantiation_rankers: [prefer-source]
+    candidate_winners_per_group: [1]
+  qts-rankings-prefer-read-term-cost:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [prefer-read]
+    instantiation_rankers: [term-cost]
+    candidate_winners_per_group: [1]
+  qts-rankings-prefer-read-min-frame-span:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [prefer-read]
+    instantiation_rankers: [min-frame-span]
+    candidate_winners_per_group: [1]
+  qts-rankings-prefer-read-seeded-random:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [prefer-read]
+    instantiation_rankers: [seeded-random]
+    candidate_winners_per_group: [1]
+  qts-rankings-prefer-constants-prefer-source:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [prefer-constants]
+    instantiation_rankers: [prefer-source]
+    candidate_winners_per_group: [1]
+  qts-rankings-prefer-constants-term-cost:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [prefer-constants]
+    instantiation_rankers: [term-cost]
+    candidate_winners_per_group: [1]
+  qts-rankings-prefer-constants-min-frame-span:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [prefer-constants]
+    instantiation_rankers: [min-frame-span]
+    candidate_winners_per_group: [1]
+  qts-rankings-prefer-constants-seeded-random:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [prefer-constants]
+    instantiation_rankers: [seeded-random]
+    candidate_winners_per_group: [1]
+
+  # Ordinary abstract search, 20 initial winners per group.
+  qts-instance-ranking-20-prefer-source:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [prefer-source]
+    candidate_winners_per_group: [20]
+  qts-instance-ranking-20-term-cost:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [term-cost]
+    candidate_winners_per_group: [20]
+  qts-instance-ranking-20-min-frame-span:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [min-frame-span]
+    candidate_winners_per_group: [20]
+  qts-instance-ranking-20-seeded-random:
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [seeded-random]
+    candidate_winners_per_group: [20]
+
+  # Countermodel-guided search with source tuple work 0.
+  qts-countermodel-guided-rankings-term-cost:
+    policy: countermodel-guided
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
+    source_tuple_work: 0
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [term-cost]
+    candidate_winners_per_group: [20]
+  qts-countermodel-guided-rankings-min-frame-span:
+    policy: countermodel-guided
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
+    source_tuple_work: 0
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [min-frame-span]
+    candidate_winners_per_group: [20]
+  qts-countermodel-guided-rankings-seeded-random:
+    policy: countermodel-guided
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
+    source_tuple_work: 0
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [seeded-random]
+    candidate_winners_per_group: [20]
+
+  # Source-tuples search with source tuple work 100.
+  qts-source-tuples-rankings-term-cost:
+    policy: source-tuples
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
+    source_tuple_work: 100
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [term-cost]
+    candidate_winners_per_group: [20]
+  qts-source-tuples-rankings-min-frame-span:
+    policy: source-tuples
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
+    source_tuple_work: 100
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [min-frame-span]
+    candidate_winners_per_group: [20]
+  qts-source-tuples-rankings-seeded-random:
+    policy: source-tuples
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
+    source_tuple_work: 100
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [seeded-random]
+    candidate_winners_per_group: [20]
+
+  # Missing December worker with native Z3 input QI.
+  qts-always16384-native-qi:
+    theory: array
+    policy: countermodel-guided
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
+    source_tuple_work: 0
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [prefer-source]
+    candidate_winners_per_group: [20]
+
+  # Source tuples with native Z3 arrays.
+  qts-source-tuples-native-arrays:
+    theory: quantifiers
+    policy: countermodel-guided
+    guidance_schedule: immediate
+    guidance_work: 16384
+    guidance_transition_order: predecessor-first
+    guidance_action_requirements: always
+    source_tuple_work: 100
+    depths: [30]
+    strategies: [abstract]
+    cost_functions: [bmc-cost]
+    instantiation_rankers: [prefer-source]
+    candidate_winners_per_group: [20]
+
+individual_configs: []
+output:
+  include_metadata: true
+  pretty_json: false
+  timestamp_format: "%Y%m%d_%H%M%S"
