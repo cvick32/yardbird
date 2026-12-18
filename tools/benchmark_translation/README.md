@@ -38,6 +38,13 @@ dir=benchmark_results/investigations/qts-structured
 python -m tools.benchmark_translation.smoke --input-dir "$dir" --all-parse --output "$dir-checks"
 ```
 
+To regenerate the structured inputs used by Garden, specify the checked-in
+directory explicitly. Append `--check` to verify the files without writing.
+
+```sh
+python -m tools.benchmark_translation --structured --output-dir examples/quantified-transition-systems/structured/generated-vmt
+```
+
 The default command still produces the original files. Experimental variants
 have their own directories, manifests and input lists under
 `benchmark_results/investigations/`. Use `--output-dir PATH` to choose a
@@ -59,8 +66,11 @@ For example, the mypyvy lock server's `send_lock` step becomes
 frames for the other arrays. The original `forall` may cover several updates
 and guards. The rewrite retains any remaining index-dependent constraints under
 the binder. For MCMT a local assignment can become a store when a matching
-frame covers *every* other index. Partial cases and slice updates keep their
-original constraints. These rewrites use array extensionality.
+frame covers *every* other index. After recovering a write or frame, the
+translator drops the remaining all-other-processes clause only if every
+remaining equation is already unconditional in the same conjunction and
+independent of the quantified index. Partial cases and slice updates keep
+their original constraints. These rewrites use array extensionality.
 
 Two action bodies may hold for one state pair. The choice of a witness is
 exclusive, so either action can still explain the step. Each flag implies its

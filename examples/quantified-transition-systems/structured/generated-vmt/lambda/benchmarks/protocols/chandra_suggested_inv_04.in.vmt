@@ -166,16 +166,7 @@
     (= s_n_next (select s_m yb_arg_0))
     (= s_o_next (select s_b yb_arg_0))
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_7_s_j Proc))
-      (=>
-        (not (= q_7_s_j yb_arg_0))
-        (and
-          (= s_a_next s_a)
-          (= s_g_next s_g)
-          (= s_n_next (select s_m yb_arg_0))
-          (= s_o_next (select s_b yb_arg_0))
-          (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_1
 (define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
 (define-fun action_1 () Bool
@@ -200,11 +191,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_10_s_j Proc))
-      (=>
-        (not (= q_10_s_j yb_arg_2))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_2
 (define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
 (define-fun action_2 () Bool
@@ -229,11 +216,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next true)
-    (forall ((q_13_s_j Proc))
-      (=>
-        (not (= q_13_s_j yb_arg_4))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next true))))))
+    (= s_q_next true)))
 ; action: transition_3
 (define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
 (define-fun action_3 () Bool
@@ -258,16 +241,7 @@
     (= s_n_next (select s_m yb_arg_6))
     (= s_o_next (select s_b yb_arg_6))
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_15_s_j Proc))
-      (=>
-        (not (= q_15_s_j yb_arg_6))
-        (and
-          (= s_a_next s_a)
-          (= s_g_next s_g)
-          (= s_n_next (select s_m yb_arg_6))
-          (= s_o_next (select s_b yb_arg_6))
-          (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_4
 (define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
 (define-fun action_4 () Bool
@@ -292,11 +266,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_17_s_j Proc))
-      (=>
-        (not (= q_17_s_j yb_arg_7))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_5
 (define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
 (define-fun action_5 () Bool
@@ -319,11 +289,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_19_s_j Proc))
-      (=>
-        (not (= q_19_s_j yb_arg_8))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_6
 (define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
 (define-fun action_6 () Bool
@@ -383,11 +349,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_23_s_j Proc))
-      (=>
-        (not (= q_23_s_j yb_arg_10))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_8
 (define-fun .yb_pick_8 () Bool (! yb_pick_8 :action 0))
 (define-fun action_8 () Bool
@@ -411,11 +373,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next (store s_p yb_arg_11 true))
-    (= s_q_next s_q)
-    (forall ((q_26_s_j Proc))
-      (=>
-        (not (= q_26_s_j yb_arg_11))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_9
 (define-fun .yb_pick_9 () Bool (! yb_pick_9 :action 0))
 (define-fun action_9 () Bool
@@ -440,11 +398,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next true)
-    (forall ((q_29_s_j Proc))
-      (=>
-        (not (= q_29_s_j yb_arg_13))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next true))))))
+    (= s_q_next true)))
 ; action: transition_10
 (define-fun .yb_pick_10 () Bool (! yb_pick_10 :action 0))
 (define-fun action_10 () Bool
@@ -468,11 +422,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next (store s_p yb_arg_15 true))
-    (= s_q_next s_q)
-    (forall ((q_31_s_j Proc))
-      (=>
-        (not (= q_31_s_j yb_arg_15))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_11
 (define-fun .yb_pick_11 () Bool (! yb_pick_11 :action 0))
 (define-fun action_11 () Bool
@@ -495,11 +445,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_33_s_j Proc))
-      (=>
-        (not (= q_33_s_j yb_arg_16))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_12
 (define-fun .yb_pick_12 () Bool (! yb_pick_12 :action 0))
 (define-fun action_12 () Bool
@@ -626,11 +572,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next true)
-    (forall ((q_41_s_j Proc))
-      (=>
-        (not (= q_41_s_j yb_arg_20))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next true))))))
+    (= s_q_next true)))
 ; action: transition_15
 (define-fun .yb_pick_15 () Bool (! yb_pick_15 :action 0))
 (define-fun action_15 () Bool
@@ -655,11 +597,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_44_s_j Proc))
-      (=>
-        (not (= q_44_s_j yb_arg_22))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_16
 (define-fun .yb_pick_16 () Bool (! yb_pick_16 :action 0))
 (define-fun action_16 () Bool
@@ -682,11 +620,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_46_s_j Proc))
-      (=>
-        (not (= q_46_s_j yb_arg_24))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_17
 (define-fun .yb_pick_17 () Bool (! yb_pick_17 :action 0))
 (define-fun action_17 () Bool
@@ -710,11 +644,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_49_s_j Proc))
-      (=>
-        (not (= q_49_s_j yb_arg_25))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_18
 (define-fun .yb_pick_18 () Bool (! yb_pick_18 :action 0))
 (define-fun action_18 () Bool
@@ -738,11 +668,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_51_s_j Proc))
-      (=>
-        (not (= q_51_s_j yb_arg_27))
-        (and (= s_a_next 4) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_19
 (define-fun .yb_pick_19 () Bool (! yb_pick_19 :action 0))
 (define-fun action_19 () Bool
@@ -799,11 +725,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_56_s_j Proc))
-      (=>
-        (not (= q_56_s_j yb_arg_29))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_21
 (define-fun .yb_pick_21 () Bool (! yb_pick_21 :action 0))
 (define-fun action_21 () Bool
@@ -828,11 +750,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next true)
-    (forall ((q_59_s_j Proc))
-      (=>
-        (not (= q_59_s_j yb_arg_31))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next true))))))
+    (= s_q_next true)))
 ; action: transition_22
 (define-fun .yb_pick_22 () Bool (! yb_pick_22 :action 0))
 (define-fun action_22 () Bool
@@ -856,11 +774,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_61_s_j Proc))
-      (=>
-        (not (= q_61_s_j yb_arg_33))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_23
 (define-fun .yb_pick_23 () Bool (! yb_pick_23 :action 0))
 (define-fun action_23 () Bool
@@ -883,11 +797,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_63_s_j Proc))
-      (=>
-        (not (= q_63_s_j yb_arg_34))
-        (and (= s_a_next s_a) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_24
 (define-fun .yb_pick_24 () Bool (! yb_pick_24 :action 0))
 (define-fun action_24 () Bool
@@ -943,11 +853,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_67_s_j Proc))
-      (=>
-        (not (= q_67_s_j yb_arg_36))
-        (and (= s_a_next 7) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_26
 (define-fun .yb_pick_26 () Bool (! yb_pick_26 :action 0))
 (define-fun action_26 () Bool
@@ -969,11 +875,7 @@
     (= s_n_next s_n)
     (= s_o_next s_o)
     (= s_p_next s_p)
-    (= s_q_next s_q)
-    (forall ((q_69_s_j Proc))
-      (=>
-        (not (= q_69_s_j yb_arg_37))
-        (and (= s_a_next 7) (= s_g_next s_g) (= s_n_next s_n) (= s_o_next s_o) (= s_q_next s_q))))))
+    (= s_q_next s_q)))
 ; action: transition_27
 (define-fun .yb_pick_27 () Bool (! yb_pick_27 :action 0))
 (define-fun action_27 () Bool

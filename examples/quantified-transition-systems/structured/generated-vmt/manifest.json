@@ -1698,7 +1698,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/german_cub.in.vmt",
-      "output_sha256": "6ef60e4956e37377551fbd4ff1a4afcd95d101a25fa5641409ace1826e454a16",
+      "output_sha256": "97740a3086e2aa3a8677f35e7e27490873fbf3d3baf635f06ea64e71e6bc8103",
       "properties": 1,
       "source": "cubicle/examples/mcmt/german_cub.in",
       "source_sha256": "6ba31fa8c04be0807e8afd4e89e547e98198e42f64fb9358779e3005e7575202",
@@ -1714,7 +1714,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/german_cub_buggy.in.vmt",
-      "output_sha256": "4873189c6f77879ad7c4752aaecf91bc60d8cc93c663db80bafb1c1ef886932a",
+      "output_sha256": "8f5259e3f149b93bd21ce7097373503bca78f5ecb96eadf047f9545a20ed406f",
       "properties": 1,
       "source": "cubicle/examples/mcmt/german_cub_buggy.in",
       "source_sha256": "1708bb712fe69d091683d04ca055e732b8027b05bdfb1c823ddcb532a1f792ff",
@@ -1737,7 +1737,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/german_cub_subtype.in.vmt",
-      "output_sha256": "97da18efd13202342f8a47b6a8ec5601c7b90c995e4f16108075bc3b3fdfe42f",
+      "output_sha256": "78f75eebf23047b4a0f6d42770353943a250a0c64d96df77f8012c3c85eb282c",
       "properties": 1,
       "source": "cubicle/examples/mcmt/german_cub_subtype.in",
       "source_sha256": "baf7b1aa51f9cbd338e852ead4e602edcf3c6850f5c91a88ff4182266176f495",
@@ -1753,7 +1753,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/german_pfs.in.vmt",
-      "output_sha256": "8eca152bc9c547d2af0e1c5e4a899e4508c373772e05ebd511076144f5c53809",
+      "output_sha256": "2fe2f5fbe5c21035130a16743b142627df170160eac75121b92368edfec6113f",
       "properties": 1,
       "source": "cubicle/examples/mcmt/german_pfs.in",
       "source_sha256": "56ec202380f00ad1f296a3adb16ab8d5ad556c922b5a5d787c8c0325712ae514",
@@ -1769,7 +1769,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/german_undip.in.vmt",
-      "output_sha256": "9de9016fcb2dc3cc3c7a42ad8d8aa61402dd06d8c323f4a2bddc12d48142270f",
+      "output_sha256": "57167eeace46a7223c05e55702250a68894cece539f398fc354f08de4d476f02",
       "properties": 1,
       "source": "cubicle/examples/mcmt/german_undip.in",
       "source_sha256": "27babca7b55fa4ce709acf34e72c18f57e22a4ce9df5e1fbbc3376d8491c8656",
@@ -1785,7 +1785,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/germanish.in.vmt",
-      "output_sha256": "108e76b565172fe0e2cb2b54ebd20c7b0cc079d976f4970dab79752008177d9b",
+      "output_sha256": "742373e565b5ca92579c3a7e28a5f08b7a302a137fb81cbfcef7de1455876694",
       "properties": 1,
       "source": "cubicle/examples/mcmt/germanish.in",
       "source_sha256": "0833f0b313014f8da1b2e3e8e0b0978664d121597b396c6fc1e5d1cafb918477",
@@ -1801,7 +1801,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/germanish2.in.vmt",
-      "output_sha256": "a298377ccf3516e1b3b4428af638ef75aff618329effdfe36f454010cb0c67d2",
+      "output_sha256": "37e14ba21fe2dcf8d73f88dfe66602b60534253ad3562f9c3c8407c2689502a5",
       "properties": 1,
       "source": "cubicle/examples/mcmt/germanish2.in",
       "source_sha256": "920b530b2161ee2b89a2592f69b3602e82dc36095587a86f0947ea174a620857",
@@ -1817,7 +1817,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/germanish3.in.vmt",
-      "output_sha256": "ae78e5dcf40348fa97e36df5b2ac8ad6e7ee11b9fb1f60bef4e1edcfe4aa3449",
+      "output_sha256": "c95f02da6c4e9d95051daae30df8b080284d393be85e9fd0f2cb0ddfac9bc11e",
       "properties": 1,
       "source": "cubicle/examples/mcmt/germanish3.in",
       "source_sha256": "8906b87cb689092f70a10e93a5595d8dd1054ecc8ca51b300196bcfe85b600ac",
@@ -1833,7 +1833,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/germanish4.in.vmt",
-      "output_sha256": "e270931c29fd319df9929af13b448d7ff01e34980798eb7bf768bc3be9838c9b",
+      "output_sha256": "6355f7a0be0e2de460438d34bb1e9d066e6b835727aa5e2924f852504254920a",
       "properties": 1,
       "source": "cubicle/examples/mcmt/germanish4.in",
       "source_sha256": "75d1af72fc3f9b21cbb1fb9a6d3bfb68ff799c7cfe2f18299471cd0c35945425",
@@ -1849,7 +1849,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/germanish5.in.vmt",
-      "output_sha256": "8ab612e91359b96904ae7fbfad7092c4120dba5a2d50f24e1935ae66d3efe245",
+      "output_sha256": "1286eef8036afd97937a6b0c8534bf5345dbe3da0682b993fa871c71427ba73a",
       "properties": 1,
       "source": "cubicle/examples/mcmt/germanish5.in",
       "source_sha256": "cc364d44ea661115114d3fda44498ebf31187aeb35daf7d2767cce6bfc138137",
@@ -1865,7 +1865,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "cubicle/examples/mcmt/germanish6.in.vmt",
-      "output_sha256": "88babed5599f0b6c4c888c854b9a79a607eef4442d586bfd70f6ba29f261389e",
+      "output_sha256": "d9d87fb4f606fcb1d50bbd0d35948e767b6b9fcf98124ff0667fcc5b47de1f62",
       "properties": 1,
       "source": "cubicle/examples/mcmt/germanish6.in",
       "source_sha256": "76a0dbd7b3446ca097d4d6084791ed096f0ef13e493682a579d6bcf68249c6e8",
@@ -4839,7 +4839,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/bakery_lamport.in.vmt",
-      "output_sha256": "ff862571695f649aa9d39fd4dacb27be217c9273b99bc345e7c3b7419a326765",
+      "output_sha256": "3f3357c1e7e0d160c5e6c186c89dba1b92a2a8618cb5b8044ab7437c59bbe974",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/bakery_lamport.in",
       "source_sha256": "c653c24febefe5d0b4947df3114a36ce321d21193d7ddce8a3d52f55667a0f5f",
@@ -4871,7 +4871,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/bakery_lamport_nomax.in.vmt",
-      "output_sha256": "375a4d85a95abd94d530094a7d5f75a26e308db06fc1d489ab1b9cf4aa35f14c",
+      "output_sha256": "604b2e14c318332d0d5936d0dba0d8d6bee70b2c2c453390748cd51f33c648a0",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/bakery_lamport_nomax.in",
       "source_sha256": "5d4643b314abb94ec1ae0f019e6999232b4eaef166ea513701cfb716b46f2a3a",
@@ -4935,7 +4935,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_buggy.in.vmt",
-      "output_sha256": "cba9fd31b55291ff38a3f900a14ededac70cabb2ae4a03c102d0d81ababafcec",
+      "output_sha256": "507c6fa593426bac3f755b7801c03fabbeac6ea5daf7e2bd2626475fbcb18af1",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_buggy.in",
       "source_sha256": "527286db5772307e782947defad0fd8fb111bf9bd0c995c2ffbe81a714ea48b0",
@@ -4967,7 +4967,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_suggested_inv_01.in.vmt",
-      "output_sha256": "fa95af4edec0c9e63cd855855c51544ee8ee3f6b20b65f678b22f1e779aad4a9",
+      "output_sha256": "2ef9f4ac770c96d525c9fd0bf18cbaeeff90dc2189a58abf4900b1576ae3fb22",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_suggested_inv_01.in",
       "source_sha256": "0dcb00a23eaf50376924f314877925d548f8992ccfc5eed12b150f9685eca537",
@@ -4999,7 +4999,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_suggested_inv_02.in.vmt",
-      "output_sha256": "d7ba0ff25248102a79fd10c49393083c901d62264e5957f1609c40ed6aaa0c89",
+      "output_sha256": "84b35d3bded616e215fbbf702bfa1eb0c782ea5ad91564300a296843b45500a5",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_suggested_inv_02.in",
       "source_sha256": "827e02613a8a580632f1b873e1c626d45d2b9ee2f1a9fb09818a4cef4803a0ac",
@@ -5031,7 +5031,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_suggested_inv_03.in.vmt",
-      "output_sha256": "aa2674d8f0a763fb3d6008136b3e71bcb872b13f1815903c75762777ac32e356",
+      "output_sha256": "c809eab47202ac22711bb9739f908aae124e4df15e3e65b0200154b8b361216c",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_suggested_inv_03.in",
       "source_sha256": "86a5405a7831c379bfe7c333cbf6099863ea7975084e48a739962f572aa4555b",
@@ -5063,7 +5063,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_suggested_inv_04.in.vmt",
-      "output_sha256": "654266819db80d980c20da59fee1f9ca427b4a52439bd54790154026c5ea447f",
+      "output_sha256": "225ebc45b45e8b18709871b17b90d3c7a055f8a6a22d46856712088d9e9e5e9f",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_suggested_inv_04.in",
       "source_sha256": "4a6c392711ad0f9d41c4b9a16460da607cca4430fcceaf4df710042e450f790d",
@@ -5095,7 +5095,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_suggested_inv_05.in.vmt",
-      "output_sha256": "ada6b202ce1b3f0785ccd61db1879947669f9223fd1f1f665f72f8b2d861d677",
+      "output_sha256": "8da12f4d903e42144dc1e236add49774a07b7082b3e1aa05b0ac370abe70248b",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_suggested_inv_05.in",
       "source_sha256": "8eddaaa01d642384152ec3db6b2ea79fa2b59e99186c24ab5dca050ae580e781",
@@ -5127,7 +5127,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_suggested_inv_06.in.vmt",
-      "output_sha256": "c93af212330f629a161987b7ad983d5355916c599a0333ab6a2f855a4d4f5540",
+      "output_sha256": "195f5a6030e37e8564fa11a9adaefed47d2da14b02be22fa2a59e298f8f4f6a3",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_suggested_inv_06.in",
       "source_sha256": "ee9522812d574ebbc07fb13b787c0c8660455e883c2ec4443e07dc68310487a9",
@@ -5159,7 +5159,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_suggested_inv_07.in.vmt",
-      "output_sha256": "e0ac1bfef4aa3839f84b7ecf128645797d067b0c4d0d96843f9bbbe36bf019a8",
+      "output_sha256": "74e145875e34900a253458e94666a63d91f9c0fb688bf0e6fe7dc188c61c0b47",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_suggested_inv_07.in",
       "source_sha256": "65c677484d74ac644352c4f4c4744c8bbb7d12b9c430eeb64ece491cb5894e14",
@@ -5191,7 +5191,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_u_cnj_01.in.vmt",
-      "output_sha256": "189814d58b4c881c6814e71c48bb01388250bb06954614a488c968379b4c8dcd",
+      "output_sha256": "47338dd98199856b704c50eb3120602ff3c1d10c33b23e7da6d1313a0e8d630e",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_u_cnj_01.in",
       "source_sha256": "cc0874199619cdef18a14fbe4e7af82787cf25351abc994b5edfae0496e51d66",
@@ -5223,7 +5223,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_u_cnj_02.in.vmt",
-      "output_sha256": "ca3785f35bcb3b2be4a8ab720149d4f3887efbceab08bf101a0d40b566aa660c",
+      "output_sha256": "b5852c32dc90e1cf794783608b26b47f20d77b17adcb0f7cefd800df20d78276",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_u_cnj_02.in",
       "source_sha256": "d8e53f286f7b134d378608cd2efc2bd3ea48e31e6074d9d307acf0524fafb550",
@@ -5255,7 +5255,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_u_cnj_03.in.vmt",
-      "output_sha256": "6f2dec390b6708ddd7b6265222fc9c9fc6c2fe8623709f5d07068ef49c2b28b6",
+      "output_sha256": "a046831c421f0e0bdf7196ff8465f27709d280ca84975dbd55ff1bbaceae7f76",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_u_cnj_03.in",
       "source_sha256": "46c4db66a18e114bf3a911385c7720b1d5ca7059d9940da7068c77d9b6606522",
@@ -5287,7 +5287,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_u_cnj_04.in.vmt",
-      "output_sha256": "38afb5503e9fb39b853001f0e8338b22c0369ed47b17e1d8d1e02f72ade9a24d",
+      "output_sha256": "e8dacf4d499ed3ae2e0ed3f346954c953bb71dc7769507eb27178f126011f30d",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_u_cnj_04.in",
       "source_sha256": "7faee976453ff553bfbf96731b4c48aa0dcdd9d0c18d61947c5b0777a66852ae",
@@ -5319,7 +5319,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/chandra_unsafe_01.in.vmt",
-      "output_sha256": "86fd2a031fa1960f35d48b727f62bb82c56c4785cf55c307cf30e5f6b71d5975",
+      "output_sha256": "55ffc7b571b8bbc1b17bdb01c076e76dcd21bc20704d47eaf103bc06babe4072",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/chandra_unsafe_01.in",
       "source_sha256": "11587d83aec0e63b95a86e11d5b1d9c5b70084a943b195b2c56bb48c3d425e52",
@@ -5383,7 +5383,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/flash_eager.in.vmt",
-      "output_sha256": "00b9d00127f2c82010b9eaed7c4e24f29601db1f2569828accfd96ba890fda90",
+      "output_sha256": "210f770428e8183c7f77c82a2f18bdaa0e74e89ab7dea499e4b32e318fee89e1",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/flash_eager.in",
       "source_sha256": "03b21c96e74e72829a2c3a4186196127395de296d18d1cbb30f53a7b86b273e9",
@@ -5415,7 +5415,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/flash_u_cnj_00.in.vmt",
-      "output_sha256": "6471297ccf828c908f919e8339d1bf3856900735f95f587ce57c18888c52c782",
+      "output_sha256": "4ec3dcd96f563fdb11f7694cbb297f7625746fa8cfbb4d402b699241881d5e3d",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/flash_u_cnj_00.in",
       "source_sha256": "53a150ab169b661501acf018348a66607d6517e2af5b9a0e360677e9ad37e554",
@@ -5447,7 +5447,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/flash_u_cnj_01.in.vmt",
-      "output_sha256": "396a86b109cf3ac92e7f938496556ee1d53837a3a6e6d5315b05d0f287c2a1d4",
+      "output_sha256": "dc96d894ec5317dab6fa9f178c4e41540aff9ea78e3e6f4eb43125b5c2936160",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/flash_u_cnj_01.in",
       "source_sha256": "83b5762be81002dbf5465244f07229f76afe22172d61d63d02720563e5dd25c9",
@@ -5479,7 +5479,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/flash_u_cnj_02.in.vmt",
-      "output_sha256": "dfaec0e796b47ff9998f2da1cc493d3b4ea121501fd778983db4bcfe7392c91d",
+      "output_sha256": "e2d2b11eb50ca6911b7920136c25c2ebad4c6aa3f3dd8c2bc9d8640a46c1e14d",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/flash_u_cnj_02.in",
       "source_sha256": "3b4e4bdcacb3ce48e7ab90ebfa7cd8ea2f0c25aebd69f5506303658fe5ec074a",
@@ -5511,7 +5511,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/flash_u_cnj_03.in.vmt",
-      "output_sha256": "cdfb37fe1a8e8489e463728882f1fa11141006e672acdbd7d8d0a3feaf0d04f3",
+      "output_sha256": "230824c2c0df66b08d242973b1ed7a8444f80609242c6f49a6c4681aa4ff3fab",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/flash_u_cnj_03.in",
       "source_sha256": "f1df12e976e6c0392981bf50b562a08df310f68dcc58281d9703b4c9712db43d",
@@ -5543,7 +5543,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/flash_u_cnj_04.in.vmt",
-      "output_sha256": "637bd000621f666b0fdb093fe8d027c243ddd4a2b5a57205b05feb6c89fa3b03",
+      "output_sha256": "2eb08f4f568059fc218f7527ea4397945546d72cd7dda8abed64e956988aa0ce",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/flash_u_cnj_04.in",
       "source_sha256": "50bc00b6533f3a6dff4d0b7ec39c0ee2241ba636c9acf523018beb7d281f74bb",
@@ -5575,7 +5575,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/flash_u_cnj_05.in.vmt",
-      "output_sha256": "bfba59ec46a5c89e0e692ec7bc9a2085437149f144ce4864839691f37d30f8d8",
+      "output_sha256": "c0a0a4389fac65c5b4d62f73ba61e561cd43a545e280472aef3580aacbb16d3f",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/flash_u_cnj_05.in",
       "source_sha256": "27b9db23cf8a7073d933ec09195d5a7b642a6b8000175ec4add5cff41b4512e3",
@@ -5607,7 +5607,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/flash_u_cnj_06.in.vmt",
-      "output_sha256": "37cbe60bd23fd25e1c5407f4bb29b0b92cd06ab7e52bfd9f157616ed87f8304b",
+      "output_sha256": "0256c687555350c5f919a61781c6a4afd490e388cd751a7b68901e2f08047d21",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/flash_u_cnj_06.in",
       "source_sha256": "eb6a0138b4092ca56d1e64a676869458ad21fd2777d5a091e883be88ab0ed939",
@@ -5639,7 +5639,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/flash_u_cnj_07.in.vmt",
-      "output_sha256": "5bd3ae60b855ecc855278d00a47e4f31c65cbfb3e29bef0fe12aef314cf96f9e",
+      "output_sha256": "6dc90e0d6561bc3f95b65d0c786c3cde61a0e8fe514b86a52750142d498fd497",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/flash_u_cnj_07.in",
       "source_sha256": "a6fba733614a3816172e0f5c575555f94846c8b41ae335e628bea65d6010e067",
@@ -5671,7 +5671,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/flash_u_cnj_08.in.vmt",
-      "output_sha256": "ededdebdccd3c8c90c818b95481e8b08c73fee4281d7f382d27cbed3a1905601",
+      "output_sha256": "3f1db13b46000b15844f9c2ab714b19b0bf17192f351901a527d5f3b1cec81fd",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/flash_u_cnj_08.in",
       "source_sha256": "3869cd346606a87165e097563964204a29223bb2121e66bb2837c7b76c9f05c3",
@@ -5703,7 +5703,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/german_baukus.in.vmt",
-      "output_sha256": "9a8e11047d35a325b31312a8e3468699f91b06126d03b5bfd5f869987158a341",
+      "output_sha256": "eaf42a40359841e5a8f9af0a32405adbf3eab4382ad4fbf3180af65c707c9013",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/german_baukus.in",
       "source_sha256": "4312e6bb9070a93a201fe444c3ea2334cb9ef6d9bb464c57e4635c8794678b9f",
@@ -5735,7 +5735,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/german_pfs.in.vmt",
-      "output_sha256": "3581b1d489ea1b83e7e46ac7f4e2f85c26c9a2aa49e02344901a3fcf071283cd",
+      "output_sha256": "6ea5e29e830fde82f6390aecd222ff82f32b76fdd8b6a0739b65d9f2784dfd91",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/german_pfs.in",
       "source_sha256": "8f19b93872b8be7a2a9efcf20a1ad85f10ea30bd9a5b88f2260015baa56856bb",
@@ -5767,7 +5767,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/german_undip.in.vmt",
-      "output_sha256": "a6354dd22933c2750864ca58bce19cae57056c71103b6dd5536867de21f5d465",
+      "output_sha256": "c76bd37063f5b48b2b7d17fe5a6e18e509d52aff7a23fbef5def9ed7567392b8",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/german_undip.in",
       "source_sha256": "a86ed309c5c2e203428f78589b81a1d18cdcb09b4617b98320e0e6ecdd2a85d3",
@@ -5831,7 +5831,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/jml.in.vmt",
-      "output_sha256": "91dd782b8692c0e2dcca40c1ebc325849dab99c1d26c52188f5235593d5e25ba",
+      "output_sha256": "cf294b17abd710e84ea300caa4ee5477d3368bd9bd5fd0bcee40c4181602cf44",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/jml.in",
       "source_sha256": "6bbb1d5c34d5828389e1e6caa635027aea9dfabd4545eb8fddb02dd596055c96",
@@ -5927,7 +5927,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/mutex.in.vmt",
-      "output_sha256": "4b992ab6d8ec962fb304fca038f07b997f02d778af37a17dc669f3af17716bc8",
+      "output_sha256": "fdb6a78853eafd029f86bfd77a4af48213403db7557b74313efa58cc2b413008",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/mutex.in",
       "source_sha256": "c8917eb973ba27f6ac43378988123051e6b2fb64cd25e6112b15f1578361bc7e",
@@ -6039,7 +6039,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/ticket.in.vmt",
-      "output_sha256": "f318255294330c88560be0ebd58fba70b412b22c32b4ff6cffd448f141bd39ab",
+      "output_sha256": "94f4a1472767a1988194713bbd86c2377e4066334b5ecee58728250a2948f10d",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/ticket.in",
       "source_sha256": "631692d80d2231fb213862e4fed7ec8d0b655b38302bbe13688986b81183c75e",
@@ -6071,7 +6071,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/ticket_buggy.in.vmt",
-      "output_sha256": "c04089b722482ee567dd8d85a6124aa7e967962d7fd5b9f1e583d1b5c1187e02",
+      "output_sha256": "28643c9f7d435f6652736d9b01e6adc987a61cdcb1311b3612acd1a70cd4a33a",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/ticket_buggy.in",
       "source_sha256": "3b846a1976db8ec52ca84145a938175ede41d9f5ca82bf3e8cbd3a3eb893d1ef",
@@ -6103,7 +6103,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/ticket_o_param.in.vmt",
-      "output_sha256": "828af1be2ca5e0b634432e0a81dd249c707854b928384263f093323fbecd5ccf",
+      "output_sha256": "a5dc0ea675c7f86186ce9569b59d55ac4444a6bd614c388d3ae7d6d496dcec25",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/ticket_o_param.in",
       "source_sha256": "637c9af52156de6f8d3781174c2fc3c639fefa40915004701e4d4b3e343271cc",
@@ -6135,7 +6135,7 @@
         "First x-case and special y-case are local updates; remaining cases are guarded constraints."
       ],
       "output": "lambda/benchmarks/protocols/xerox.in.vmt",
-      "output_sha256": "3e099fa61584808d76d7cad8304faaa388a1c0793afde881c5145263c344d2f9",
+      "output_sha256": "4dc610445ef80d7287987ea613c375b4a68045fdaccb85e8c0ba72a593776b51",
       "properties": 1,
       "source": "lambda/benchmarks/protocols/xerox.in",
       "source_sha256": "0f11c035392e62d33b1989f3aeb55686e7a6f32a4bf6036b6130f474b54e7887",
@@ -7784,7 +7784,7 @@
     "mypyvy.py": "27aa0001a9e532a4d38d137c696f770746686977a3aaa35b31e452a7e1337f4c",
     "requirements.txt": "07d062a364147a50216336a6397f1b85edc0cc1686618816bcafcff7574556e7",
     "smoke.py": "601811d013381f03f5e92b35737a49013d783ca74cf0b257b88b5cc62622b1f3",
-    "split_updates.py": "1f3e066bc1566b347d50317ca35fdecb5f65b153cbd693467e10daf02b5127fd",
+    "split_updates.py": "4efd82617cdf980b1fa71cf369082a76b39ad92292e0c18b12b236f3d4b8312a",
     "vendor/README.md": "da6adc6200f6818025ae5c1e0f10c5742eb80ca9e9bd509ba257cb1d5de34ced",
     "vendor/mypyvy/LICENSE": "bef68744bea117bd2c1bd95b4ec45c54ae2c33d9a99ce02f18c890a2018a0e69",
     "vendor/mypyvy/parser.py": "1807365c191d79c06d99b7efec79c5ae2d4229e057e72a0fbed1c08e3375e11d",

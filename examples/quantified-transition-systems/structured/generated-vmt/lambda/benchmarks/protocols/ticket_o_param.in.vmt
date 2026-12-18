@@ -57,11 +57,7 @@
     (= s_c_next s_e)
     (= s_d_next s_d)
     (= s_e_next (+ s_e 1))
-    (= s_f_next s_f)
-    (forall ((q_4_s_j Proc))
-      (=>
-        (not (= q_4_s_j yb_arg_0))
-        (and (= s_c_next s_e) (= s_d_next s_d) (= s_e_next (+ s_e 1)) (= s_f_next s_f))))))
+    (= s_f_next s_f)))
 ; action: transition_1
 (define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
 (define-fun action_1 () Bool
@@ -73,11 +69,7 @@
     (= s_c_next s_c)
     (= s_d_next s_d)
     (= s_e_next s_e)
-    (= s_f_next s_f)
-    (forall ((q_6_s_j Proc))
-      (=>
-        (not (= q_6_s_j yb_arg_1))
-        (and (= s_c_next s_c) (= s_d_next s_d) (= s_e_next s_e) (= s_f_next s_f))))))
+    (= s_f_next s_f)))
 ; action: transition_2
 (define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
 (define-fun action_2 () Bool
@@ -88,11 +80,7 @@
     (= s_c_next s_c)
     (= s_d_next s_d)
     (= s_e_next s_e)
-    (= s_f_next (+ s_f 1))
-    (forall ((q_8_s_j Proc))
-      (=>
-        (not (= q_8_s_j yb_arg_2))
-        (and (= s_c_next s_c) (= s_d_next s_d) (= s_e_next s_e) (= s_f_next (+ s_f 1)))))))
+    (= s_f_next (+ s_f 1))))
 ; action: transition_3
 (define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
 (define-fun action_3 () Bool
@@ -103,11 +91,7 @@
     (= s_c_next s_c)
     (= s_d_next s_e)
     (= s_e_next (+ s_e 1))
-    (= s_f_next s_f)
-    (forall ((q_10_s_j Proc))
-      (=>
-        (not (= q_10_s_j yb_arg_3))
-        (and (= s_c_next s_c) (= s_d_next s_e) (= s_e_next (+ s_e 1)) (= s_f_next s_f))))))
+    (= s_f_next s_f)))
 ; action: transition_4
 (define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
 (define-fun action_4 () Bool
@@ -119,11 +103,7 @@
     (= s_c_next s_c)
     (= s_d_next s_d)
     (= s_e_next s_e)
-    (= s_f_next s_f)
-    (forall ((q_12_s_j Proc))
-      (=>
-        (not (= q_12_s_j yb_arg_4))
-        (and (= s_c_next s_c) (= s_d_next s_d) (= s_e_next s_e) (= s_f_next s_f))))))
+    (= s_f_next s_f)))
 ; action: transition_5
 (define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
 (define-fun action_5 () Bool
@@ -134,11 +114,7 @@
     (= s_c_next s_c)
     (= s_d_next s_d)
     (= s_e_next s_e)
-    (= s_f_next (+ s_f 1))
-    (forall ((q_14_s_j Proc))
-      (=>
-        (not (= q_14_s_j yb_arg_5))
-        (and (= s_c_next s_c) (= s_d_next s_d) (= s_e_next s_e) (= s_f_next (+ s_f 1)))))))
+    (= s_f_next (+ s_f 1))))
 (define-fun init () Bool
   (!
     (and

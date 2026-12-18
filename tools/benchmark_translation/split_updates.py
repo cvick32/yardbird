@@ -1,6 +1,6 @@
 """Combine MCMT's local x-case and its exact all-other-processes frame."""
 
-from scripts.encode_distributed_protocols import symbol_key
+from scripts.encode_distributed_protocols import free_vars, symbol_key
 from .core import both, safe
 
 
@@ -47,7 +47,10 @@ def combine_split_updates(parts, arrays):
                         continue
             remaining.append(eq)
         if len(remaining) != len(equations):
-            # A global equation here may be vacuous on a singleton domain.
+            # The other-process guard may be vacuous on a singleton domain.
+            # Drop it only when the same conjunction already enforces every
+            # remaining equation independently of the bound index.
             changed = True
-            flat[i] = ['forall', part[1], ['=>', guard, both(remaining)]] if remaining else None
+            redundant = all(eq in flat and symbol_key(j) not in free_vars(eq) for eq in remaining)
+            flat[i] = None if redundant else ['forall', part[1], ['=>', guard, both(remaining)]]
     return [term for term in flat if term is not None] if changed else parts
