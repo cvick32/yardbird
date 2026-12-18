@@ -1,4 +1,4 @@
-"""Rebuild checked-in VMTs; original inventory and source bytes stay untouched."""
+"""Rebuild checked-in VMTs or generate a separate experimental encoding."""
 
 import argparse
 from collections import Counter
@@ -8,23 +8,86 @@ import sys
 
 from . import cubicle, ivy, ivy_vmt, mcmt, mypyvy
 from .core import Unsupported, sha256
+from .encoding import encode
 
 
-ROOT = Path(__file__).resolve().parents[2] / 'examples' / 'quantified-transition-systems'
+REPO = Path(__file__).resolve().parents[2]
+ROOT = REPO / 'examples' / 'quantified-transition-systems'
+STRUCTURED = dict(array_updates='stores', action_selectors='tagged', lift_action_parameters=True)
 
 
-def main():
+def encoding_options(parser, args):
+    """Use a canonical command and output name for each encoding."""
+    encoding = dict(array_updates=args.array_updates, action_selectors=args.action_selectors,
+                    lift_action_parameters=args.lift_action_parameters)
+    if args.structured and any(encoding.values()):
+        parser.error('use --structured alone or choose the individual encoding options')
+    if args.structured or encoding == STRUCTURED:
+        return STRUCTURED, '--structured', 'structured'
+    options, suffix = [], []
+    for flag, level in [('array-updates', args.array_updates), ('action-selectors', args.action_selectors)]:
+        if level:
+            options.append(f'--{flag} {level}')
+            suffix.append(level)
+    if args.lift_action_parameters:
+        options.append('--lift-action-parameters')
+        suffix.append('lifted')
+    return encoding if options else None, ' '.join(options), '-'.join(suffix)
+
+
+def output_directory(parser, args, encoding, suffix):
+    root = args.root.resolve()
+    baseline = root / 'generated-vmt'
+    if args.output_dir:
+        target = args.output_dir.resolve()
+    elif not encoding:
+        target = baseline
+    elif root == ROOT:
+        target = REPO / 'benchmark_results' / 'investigations' / ('qts-' + suffix)
+    else:
+        target = root / ('generated-vmt-' + suffix)
+    target = target.resolve()
+    if encoding and target.is_relative_to(baseline.resolve()):
+        parser.error('experimental encodings must be written outside generated-vmt')
+    if root.is_relative_to(target):
+        parser.error('the output directory must not contain the source inventory')
+    existing = target / 'manifest.json'
+    if existing.exists() and not args.check:
+        previous = json.loads(existing.read_text())
+        if (previous.get('generator') != 'tools.benchmark_translation'
+                or previous.get('encoding') != encoding):
+            parser.error('destination manifest belongs to another generator or encoding')
+    return target
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--output-dir', type=Path, help='destination for the generated tree')
+    parser.add_argument('--structured', action='store_true',
+                        help='use stores, tagged action selectors and per-step action parameters')
+    parser.add_argument('--array-updates', choices=['frames', 'stores'],
+                        help='collapse unchanged arrays, optionally also recover single-cell writes')
+    parser.add_argument('--action-selectors', choices=['plain', 'tagged'],
+                        help='choose one enabled action with fresh flags, optionally marked :action')
+    parser.add_argument('--lift-action-parameters', action='store_true',
+                        help='expose outer existential action witnesses as per-step inputs')
     parser.add_argument('--check', action='store_true', help='verify regeneration without writing')
     parser.add_argument('--only', help='source path substring for a partial local conversion (no manifest update)')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     root = args.root
+    encoding, options, suffix = encoding_options(parser, args)
+    target = output_directory(parser, args, encoding, suffix)
     inventory = json.loads((root / 'manifest.json').read_text())
-    target = root / 'generated-vmt'
+    if args.output_dir and target.is_relative_to(root.resolve()):
+        source_dirs = {Path(row['path']).parts[0] for row in inventory['benchmarks']}
+        if target.relative_to(root.resolve()).parts[0] in source_dirs:
+            parser.error('the output directory must not be inside a source collection')
     manifest = {'schema_version': 1, 'generator': 'tools.benchmark_translation',
                 'validation': 'SMT-LIB syntax and type checking, not a general equivalence proof',
                 'entries': []}
+    if encoding:
+        manifest['encoding'] = encoding
     package = Path(__file__).parent
     generator_files = sorted([*package.glob('*.py'), package / 'requirements.txt',
                               *[p for p in (package / 'vendor').rglob('*')
@@ -84,8 +147,10 @@ def main():
             model = converter(original.decode('utf-8'))
             if path == 'cubicle/examples/distrib_channels.cub':
                 model.notes.append('Known source issue: init requires Channel_v[z,z1] = 1.0 AND = 0.0; initial state is empty. Preserved for audit, not a meaningful safety success.')
+            if encoding:
+                model = encode(model, **encoding)
             model.validate()
-            data = model.render(path, row['sha256']).encode()
+            data = model.render(path, row['sha256'], options=options).encode()
         except Unsupported as error:
             entry.update(status='unsupported', reason=str(error))
         else:
@@ -105,6 +170,8 @@ def main():
         save('manifest.json', (json.dumps(manifest, indent=2, sort_keys=True) + '\n').encode())
         save('vmt-inputs.txt', ('\n'.join(sorted(generated)) + '\n').encode())
         print(json.dumps(manifest['summary'], sort_keys=True))
+    if options or args.output_dir:
+        print(f'VMT directory: {target}')
     if mismatch:
         print('Regeneration differs: ' + ', '.join(mismatch), file=sys.stderr)
         return 1

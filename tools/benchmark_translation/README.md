@@ -26,6 +26,50 @@ The source suffix is retained: `bakery.cub` becomes `bakery.cub.vmt`. An existin
 action-dialect `lock_server.vmt` becomes `lock_server.vmt.vmt`. These names avoid
 collisions between representations and make the translation input unambiguous.
 
+## Structured transitions for Yardbird
+
+To generate a separate set of inputs with explicit array writes and action
+annotations, use the same Python environment as above.
+
+```sh
+python -m tools.benchmark_translation --structured
+python -m tools.benchmark_translation --structured --check
+dir=benchmark_results/investigations/qts-structured
+python -m tools.benchmark_translation.smoke --input-dir "$dir" --all-parse --output "$dir-checks"
+```
+
+The default command still produces the original files. Experimental variants
+have their own directories, manifests and input lists under
+`benchmark_results/investigations/`. Use `--output-dir PATH` to choose a
+different destination. With a custom `--root`, the default variant directory
+is a sibling of `generated-vmt`. For a matched comparison run both Yardbird and
+the concrete control on the same input list.
+
+`--structured` combines three options, which can also be used independently.
+
+| Option | Effect on action bodies and the transition relation |
+| --- | --- |
+| `--array-updates frames` | Collapse complete pointwise frames such as `∀i. A′[i] = A[i]` to `A′ = A`. |
+| `--array-updates stores` | Include frames and recover single-cell writes, including nested arrays and Boolean insertions or removals. |
+| `--lift-action-parameters` | Give existential witnesses in positive action conjunctions fresh per-step input symbols so the transition index can see the assignments. |
+| `--action-selectors plain` or `tagged` | Require exactly one fresh Boolean selector and require its action to hold. Only `tagged` adds `:action` aliases. |
+
+For example, the mypyvy lock server's `send_lock` step becomes
+`s_lock_5f_msg_next = store(s_lock_5f_msg, yb_arg_0, true)` with equality
+frames for the other arrays. The original `forall` may cover several updates
+and guards. The rewrite retains any remaining index-dependent constraints under
+the binder. For MCMT a local assignment can become a store when a matching
+frame covers *every* other index. Partial cases and slice updates keep their
+original constraints. These rewrites use array extensionality.
+
+Two action bodies may hold for one state pair. The choice of a witness is
+exclusive, so either action can still explain the step. Each flag implies its
+corresponding `action_N` predicate. Both flags and lifted arguments are fresh
+at every step. Existentially hiding those inputs recovers the original choices.
+Initial conditions, state axioms and properties keep their original scope.
+Compare `--array-updates stores --lift-action-parameters --action-selectors plain`
+with `--structured` to isolate the effect of action annotations.
+
 ## Frontends
 
 | Frontend | Generated | Unsupported | Interpretation |

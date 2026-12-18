@@ -10,13 +10,16 @@ import time
 
 def main():
     repo = Path(__file__).resolve().parents[2]
+    sources = repo / 'examples/quantified-transition-systems'
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--binary', type=Path, default=repo / 'target/release/yardbird')
+    parser.add_argument('--input-dir', type=Path, default=sources / 'generated-vmt',
+                        help='generated VMT directory to check')
     parser.add_argument('--output', type=Path, default=repo / 'benchmark_results/investigations/offline-import-smoke')
     parser.add_argument('--all-parse', action='store_true', help='depth zero parser/setup smoke for every output')
     parser.add_argument('--initial-states', action='store_true', help='check nonempty initialization with Z3, 300ms per model')
     args = parser.parse_args()
-    root = repo / 'examples/quantified-transition-systems/generated-vmt'
+    root = args.input_dir
     if args.initial_states:
         import z3
         from . import cubicle, ivy, ivy_vmt, mcmt, mypyvy
@@ -29,7 +32,7 @@ def main():
         for entry in entries:
             if entry['status'] != 'generated':
                 continue
-            original = (root.parent / entry['source']).read_bytes()
+            original = (sources / entry['source']).read_bytes()
             if sha256(original) != entry['source_sha256']:
                 raise RuntimeError('source hash mismatch: ' + entry['source'])
             model = converters[entry['frontend']](original.decode())

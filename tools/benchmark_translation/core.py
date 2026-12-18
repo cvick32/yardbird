@@ -28,6 +28,16 @@ def either(xs):
     return 'false' if not xs else xs[0] if len(xs) == 1 else ['or', *xs]
 
 
+def at_most_one(flags):
+    """Split the flags into disjoint halves instead of emitting every pair."""
+    if len(flags) > 1:
+        mid = len(flags) // 2
+        left, right = flags[:mid], flags[mid:]
+        yield ['not', ['and', either(left), either(right)]]
+        yield from at_most_one(left)
+        yield from at_most_one(right)
+
+
 def neg(t):
     return ['not', t]
 
@@ -85,6 +95,9 @@ class Model:
     properties: list = field(default_factory=list)
     axioms: list = field(default_factory=list)
     notes: list = field(default_factory=list)
+    inputs: dict = field(default_factory=dict)
+    selectors: list = field(default_factory=list)
+    tag_selectors: bool = False
 
     def add(self, name, args, result, rigid=False):
         if name in self.symbols:
@@ -103,12 +116,20 @@ class Model:
     def shift(self, t):
         return subst(t, {safe(n): safe(n) + '_next' for n, s in self.symbols.items() if not s.rigid})
 
-    def formulas(self):
+    def formulas(self, *, named_actions=False):
         if not self.properties:
             raise Unsupported('no safety property (trace-only models are not converted)')
         frozen = [self.frame(n) for n, s in self.symbols.items() if s.rigid]
+        terms = [f'action_{i}' if named_actions else body
+                 for i, (_, body) in enumerate(self.actions)]
+        if self.selectors:
+            # Action predicates can overlap. Only the choice of witness is exclusive.
+            choice = both([*(['=>', flag, term] for flag, term in zip(self.selectors, terms, strict=True)),
+                           either(self.selectors), *at_most_one(self.selectors)])
+        else:
+            choice = either(terms)
         return (both([*self.init, *self.axioms]),
-                both([either([body for _, body in self.actions]), *frozen,
+                both([choice, *frozen,
                       *self.axioms, *[self.shift(a) for a in self.axioms]]),
                 both(self.properties))
 
@@ -117,12 +138,14 @@ class Model:
         for n, s in self.symbols.items():
             out.extend([['declare-fun', safe(n), [], s.sort],
                         ['declare-fun', safe(n) + '_next', [], s.sort]])
+        out.extend(['declare-fun', n, [], sort] for n, sort in self.inputs.items())
+        out.extend(['declare-fun', flag, [], 'Bool'] for flag in self.selectors)
         return out
 
-    def render(self, source, digest):
-        init, trans, prop = self.formulas()
+    def render(self, source, digest, *, options=''):
+        init, trans, prop = self.formulas(named_actions=True)
         out = [f'; Generated offline from {source}', f'; Source SHA-256: {digest}',
-               '; Regenerate: python -m tools.benchmark_translation',
+               f'; Regenerate: python -m tools.benchmark_translation {options}'.rstrip(),
                '; Function/relation state is encoded as nested arrays.']
         out.extend('; ' + n.replace('\n', ' ') for n in self.notes)
         out.extend(map(sexpr, self.declarations()))
@@ -132,15 +155,10 @@ class Model:
                               ['!', safe(n), ':next', safe(n) + '_next']]))
         for i, (name, body) in enumerate(self.actions):
             out.append('; action: ' + name)
+            if self.tag_selectors:
+                flag = self.selectors[i]
+                out.append(sexpr(['define-fun', '.' + flag, [], 'Bool', ['!', flag, ':action', '0']]))
             out.append(pretty(['define-fun', f'action_{i}', [], 'Bool', body]))
-        # Keep action definitions as readable, zero-arity helpers.
-        action_terms = [f'action_{i}' for i in range(len(self.actions))]
-        if self.actions:
-            raw = either([b for _, b in self.actions])
-            if trans == raw:
-                trans = either(action_terms)
-            elif isinstance(trans, list) and trans[0] == 'and' and trans[1] == raw:
-                trans = ['and', either(action_terms), *trans[2:]]
         for name, term, attr in [('init', init, ':init'), ('trans', trans, ':trans'),
                                  ('property', prop, ':invar-property')]:
             out.append(pretty(['define-fun', name, [], 'Bool', ['!', term, attr, '0' if attr == ':invar-property' else 'true']]))
