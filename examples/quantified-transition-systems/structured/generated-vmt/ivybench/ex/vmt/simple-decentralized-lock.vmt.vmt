@@ -1,0 +1,74 @@
+; Generated offline from ivybench/ex/vmt/simple-decentralized-lock.vmt
+; Source SHA-256: 2351866617c82b556570c386c57893f40e09ca25f210b4739947ad4086209892
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Normalized IC3PO :action dialect; omitted state symbols framed per action.
+; Unpaired non-global auxiliaries are unconstrained per-frame inputs.
+; :sort cardinalities are finite-instance hints, not domain axioms.
+(declare-sort s_node 0)
+(declare-fun s__5f__5f_has_5f_lock () (Array s_node Bool))
+(declare-fun s__5f__5f_has_5f_lock_next () (Array s_node Bool))
+(declare-fun s__5f__5f_message () (Array s_node (Array s_node Bool)))
+(declare-fun s__5f__5f_message_next () (Array s_node (Array s_node Bool)))
+(declare-fun s_start_5f_node () s_node)
+(declare-fun s_start_5f_node_next () s_node)
+(declare-fun yb_arg_0 () s_node)
+(declare-fun yb_arg_1 () s_node)
+(declare-fun yb_arg_2 () s_node)
+(declare-fun yb_arg_3 () s_node)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+; source symbol: __has_lock
+(define-fun link_0 () (Array s_node Bool) (! s__5f__5f_has_5f_lock :next s__5f__5f_has_5f_lock_next))
+; source symbol: __message
+(define-fun link_1 () (Array s_node (Array s_node Bool)) (! s__5f__5f_message :next s__5f__5f_message_next))
+; source symbol: start_node
+(define-fun link_2 () s_node (! s_start_5f_node :next s_start_5f_node_next))
+; action: ext:recv
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (=
+      s__5f__5f_message_next
+      (store s__5f__5f_message yb_arg_1 (store (select s__5f__5f_message yb_arg_1) yb_arg_0 false)))
+    (= s__5f__5f_has_5f_lock_next (store s__5f__5f_has_5f_lock yb_arg_0 true))
+    (select (select s__5f__5f_message yb_arg_1) yb_arg_0)))
+; action: ext:send
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (=
+      s__5f__5f_message_next
+      (store s__5f__5f_message yb_arg_3 (store (select s__5f__5f_message yb_arg_3) yb_arg_2 true)))
+    (= s__5f__5f_has_5f_lock_next (store s__5f__5f_has_5f_lock yb_arg_3 false))
+    (select s__5f__5f_has_5f_lock yb_arg_3)))
+(define-fun init () Bool
+  (!
+    (and
+      (and
+        (forall ((q_3_s_V0 s_node) (q_4_s_V1 s_node))
+          (= (select (select s__5f__5f_message q_3_s_V0) q_4_s_V1) false))
+        (forall ((q_5_s_V0 s_node))
+          (= (select s__5f__5f_has_5f_lock q_5_s_V0) (= q_5_s_V0 s_start_5f_node)))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (or yb_pick_0 yb_pick_1)
+        (not (and yb_pick_0 yb_pick_1)))
+      (= s_start_5f_node_next s_start_5f_node))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_1_s_X s_node) (q_2_s_Y s_node))
+        (=>
+          (not (= q_1_s_X q_2_s_Y))
+          (not (and (select s__5f__5f_has_5f_lock q_1_s_X) (select s__5f__5f_has_5f_lock q_2_s_Y))))))
+    :invar-property
+    0))

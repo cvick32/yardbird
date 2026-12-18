@@ -10,6 +10,12 @@ from src.benchmark_parsing import BenchmarkParser, group_benchmark_results
 
 
 class BenchmarkParserTests(unittest.TestCase):
+    def test_nested_toy_examples_is_not_a_config_prefix(self):
+        parser = BenchmarkParser([])
+        name = "examples/quantified-transition-systems/generated-vmt/mypyvy/examples/fbii/toy_examples/dealer_proph.pyv.vmt"
+        self.assertEqual(parser._extract_clean_example_name(name), name)
+        self.assertEqual(parser._extract_clean_example_name("deep_" + name), name)
+
     def test_native_solver_counts_quantifiers_and_array_lemmas(self):
         parser = BenchmarkParser.__new__(BenchmarkParser)
         for strategy in ("concrete", "abstract-with-quantifiers"):

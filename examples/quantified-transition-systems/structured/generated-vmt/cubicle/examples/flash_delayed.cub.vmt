@@ -1,0 +1,212 @@
+; Generated offline from cubicle/examples/flash_delayed.cub
+; Source SHA-256: a954dcbc4b7fe0b8c440c0b289d09899996cca23f098a7226cfdce7d8c31cf75
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Process witnesses form an uninterpreted sort with injective integer rank; stored proc values are integers and may lie outside its image.
+; First-order encoding admits infinite domains; no finiteness axiom is added.
+; Action and unsafe parameters are distinct. Init parameters need not be distinct.
+; Updates are simultaneous; the last case branch is unconditional.
+(declare-sort Proc 0)
+(declare-sort s_state 0)
+(declare-sort s_data 0)
+(declare-fun s_Invalid () s_state)
+(declare-fun s_Invalid_next () s_state)
+(declare-fun s_Shared () s_state)
+(declare-fun s_Shared_next () s_state)
+(declare-fun s_Exclusive () s_state)
+(declare-fun s_Exclusive_next () s_state)
+(declare-fun s_Memory () s_data)
+(declare-fun s_Memory_next () s_data)
+(declare-fun s_CacheState () (Array Proc s_state))
+(declare-fun s_CacheState_next () (Array Proc s_state))
+(declare-fun s_CacheData () (Array Proc s_data))
+(declare-fun s_CacheData_next () (Array Proc s_data))
+(declare-fun s_Register () (Array Proc s_data))
+(declare-fun s_Register_next () (Array Proc s_data))
+(declare-fun yb_arg_0 () Proc)
+(declare-fun yb_arg_1 () Proc)
+(declare-fun yb_arg_2 () Proc)
+(declare-fun yb_arg_3 () Proc)
+(declare-fun yb_arg_4 () Proc)
+(declare-fun yb_arg_5 () Proc)
+(declare-fun yb_arg_6 () Proc)
+(declare-fun yb_arg_7 () Proc)
+(declare-fun yb_arg_8 () Proc)
+(declare-fun yb_arg_9 () Proc)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+; source symbol: Invalid
+(define-fun link_0 () s_state (! s_Invalid :next s_Invalid_next))
+; source symbol: Shared
+(define-fun link_1 () s_state (! s_Shared :next s_Shared_next))
+; source symbol: Exclusive
+(define-fun link_2 () s_state (! s_Exclusive :next s_Exclusive_next))
+; source symbol: Memory
+(define-fun link_3 () s_data (! s_Memory :next s_Memory_next))
+; source symbol: CacheState
+(define-fun link_4 () (Array Proc s_state) (! s_CacheState :next s_CacheState_next))
+; source symbol: CacheData
+(define-fun link_5 () (Array Proc s_data) (! s_CacheData :next s_CacheData_next))
+; source symbol: Register
+(define-fun link_6 () (Array Proc s_data) (! s_Register :next s_Register_next))
+; action: atom_WB
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (= (select s_CacheState yb_arg_0) s_Exclusive)
+    (= s_Memory_next (select s_CacheData yb_arg_0))
+    (= s_CacheState_next (store s_CacheState yb_arg_0 s_Invalid))
+    (= s_CacheData_next s_CacheData)
+    (= s_Register_next s_Register)))
+; action: atom_Invalidate
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (not (= (select s_CacheState yb_arg_1) s_Exclusive))
+    (= s_CacheState_next (store s_CacheState yb_arg_1 s_Invalid))
+    (= s_Memory_next s_Memory)
+    (= s_CacheData_next s_CacheData)
+    (= s_Register_next s_Register)))
+; action: atom_Get_1
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (not (= (select s_CacheState yb_arg_2) s_Exclusive))
+      (forall ((q_10_s_i Proc))
+        (=> (not (= q_10_s_i yb_arg_2)) (not (= (select s_CacheState q_10_s_i) s_Exclusive)))))
+    (= s_CacheState_next (store s_CacheState yb_arg_2 s_Shared))
+    (= s_CacheData_next (store s_CacheData yb_arg_2 s_Memory))
+    (= s_Memory_next s_Memory)
+    (= s_Register_next s_Register)))
+; action: atom_Get_2
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (not (= yb_arg_3 yb_arg_4))
+    (= (select s_CacheState yb_arg_3) s_Exclusive)
+    (= s_Memory_next (select s_CacheData yb_arg_3))
+    (forall ((q_15_s_j Proc))
+      (=
+        (select s_CacheState_next q_15_s_j)
+        (ite
+          (= q_15_s_j yb_arg_3)
+          s_Shared
+          (ite (= q_15_s_j yb_arg_4) s_Shared (select s_CacheState q_15_s_j)))))
+    (= s_CacheData_next (store s_CacheData yb_arg_4 (select s_CacheData yb_arg_3)))
+    (= s_Register_next s_Register)))
+; action: atom_GetX_1
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (not (= (select s_CacheState yb_arg_5) s_Exclusive))
+      (forall ((q_18_s_i Proc))
+        (=> (not (= q_18_s_i yb_arg_5)) (not (= (select s_CacheState q_18_s_i) s_Exclusive)))))
+    (= s_CacheState_next (store s_CacheState yb_arg_5 s_Exclusive))
+    (= s_CacheData_next (store s_CacheData yb_arg_5 s_Memory))
+    (= s_Memory_next s_Memory)
+    (= s_Register_next s_Register)))
+; action: atom_GetX_2
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (not (= yb_arg_6 yb_arg_7))
+    (= (select s_CacheState yb_arg_6) s_Exclusive)
+    (forall ((q_23_s_j Proc))
+      (=
+        (select s_CacheState_next q_23_s_j)
+        (ite
+          (= q_23_s_j yb_arg_6)
+          s_Invalid
+          (ite (= q_23_s_j yb_arg_7) s_Exclusive (select s_CacheState q_23_s_j)))))
+    (= s_CacheData_next (store s_CacheData yb_arg_7 (select s_CacheData yb_arg_6)))
+    (= s_Memory_next s_Memory)
+    (= s_Register_next s_Register)))
+; action: load_Delayed
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (not (= (select s_CacheState yb_arg_8) s_Invalid))
+    (= s_Register_next (store s_Register yb_arg_8 (select s_CacheData yb_arg_8)))
+    (= s_Memory_next s_Memory)
+    (= s_CacheState_next s_CacheState)
+    (= s_CacheData_next s_CacheData)))
+; action: store_Delayed
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (= (select s_CacheState yb_arg_9) s_Exclusive)
+    (= s_Memory_next (select s_Register yb_arg_9))
+    (= s_CacheState_next s_CacheState)
+    (= s_CacheData_next s_CacheData)
+    (= s_Register_next s_Register)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_2_s_p Proc)) (= (select s_CacheState q_2_s_p) s_Invalid))
+      (and
+        (not (= s_Invalid s_Shared))
+        (not (= s_Invalid s_Exclusive))
+        (not (= s_Shared s_Exclusive)))
+      (forall ((q_1_s_enum s_state))
+        (or (= q_1_s_enum s_Invalid) (= q_1_s_enum s_Shared) (= q_1_s_enum s_Exclusive))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (=> yb_pick_6 action_6)
+        (=> yb_pick_7 action_7)
+        (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6 yb_pick_7)
+        (not
+          (and
+            (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3)
+            (or yb_pick_4 yb_pick_5 yb_pick_6 yb_pick_7)))
+        (not (and (or yb_pick_0 yb_pick_1) (or yb_pick_2 yb_pick_3)))
+        (not (and yb_pick_0 yb_pick_1))
+        (not (and yb_pick_2 yb_pick_3))
+        (not (and (or yb_pick_4 yb_pick_5) (or yb_pick_6 yb_pick_7)))
+        (not (and yb_pick_4 yb_pick_5))
+        (not (and yb_pick_6 yb_pick_7)))
+      (= s_Invalid_next s_Invalid)
+      (= s_Shared_next s_Shared)
+      (= s_Exclusive_next s_Exclusive)
+      (and
+        (not (= s_Invalid s_Shared))
+        (not (= s_Invalid s_Exclusive))
+        (not (= s_Shared s_Exclusive)))
+      (forall ((q_1_s_enum s_state))
+        (or (= q_1_s_enum s_Invalid) (= q_1_s_enum s_Shared) (= q_1_s_enum s_Exclusive)))
+      (and
+        (not (= s_Invalid s_Shared))
+        (not (= s_Invalid s_Exclusive))
+        (not (= s_Shared s_Exclusive)))
+      (forall ((q_1_s_enum s_state))
+        (or (= q_1_s_enum s_Invalid) (= q_1_s_enum s_Shared) (= q_1_s_enum s_Exclusive))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_3_s_p1 Proc) (q_4_s_p2 Proc))
+      (=>
+        (not (= q_3_s_p1 q_4_s_p2))
+        (not
+          (and
+            (= (select s_CacheState q_3_s_p1) s_Exclusive)
+            (= (select s_CacheState q_4_s_p2) s_Exclusive)))))
+    :invar-property
+    0))

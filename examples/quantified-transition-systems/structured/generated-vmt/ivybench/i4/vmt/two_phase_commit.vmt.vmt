@@ -1,0 +1,212 @@
+; Generated offline from ivybench/i4/vmt/two_phase_commit.vmt
+; Source SHA-256: 798dd46fdea8b8342adecac97eec751304cb1172d6771d592d48eedda438087b
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Normalized IC3PO :action dialect; omitted state symbols framed per action.
+; Unpaired non-global auxiliaries are unconstrained per-frame inputs.
+; :sort cardinalities are finite-instance hints, not domain axioms.
+(declare-sort s_node 0)
+(declare-fun s__5f__5f_abort_5f_flag () Bool)
+(declare-fun s__5f__5f_abort_5f_flag_next () Bool)
+(declare-fun s__5f__5f_alive () (Array s_node Bool))
+(declare-fun s__5f__5f_alive_next () (Array s_node Bool))
+(declare-fun s__5f__5f_decide_5f_abort () (Array s_node Bool))
+(declare-fun s__5f__5f_decide_5f_abort_next () (Array s_node Bool))
+(declare-fun s__5f__5f_decide_5f_commit () (Array s_node Bool))
+(declare-fun s__5f__5f_decide_5f_commit_next () (Array s_node Bool))
+(declare-fun s__5f__5f_go_5f_abort () (Array s_node Bool))
+(declare-fun s__5f__5f_go_5f_abort_next () (Array s_node Bool))
+(declare-fun s__5f__5f_go_5f_commit () (Array s_node Bool))
+(declare-fun s__5f__5f_go_5f_commit_next () (Array s_node Bool))
+(declare-fun s__5f__5f_vote_5f_no () (Array s_node Bool))
+(declare-fun s__5f__5f_vote_5f_no_next () (Array s_node Bool))
+(declare-fun s__5f__5f_vote_5f_yes () (Array s_node Bool))
+(declare-fun s__5f__5f_vote_5f_yes_next () (Array s_node Bool))
+(declare-fun yb_arg_0 () s_node)
+(declare-fun yb_arg_1 () s_node)
+(declare-fun yb_arg_2 () s_node)
+(declare-fun yb_arg_3 () s_node)
+(declare-fun yb_arg_4 () s_node)
+(declare-fun yb_arg_5 () s_node)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+; source symbol: __abort_flag
+(define-fun link_0 () Bool (! s__5f__5f_abort_5f_flag :next s__5f__5f_abort_5f_flag_next))
+; source symbol: __alive
+(define-fun link_1 () (Array s_node Bool) (! s__5f__5f_alive :next s__5f__5f_alive_next))
+; source symbol: __decide_abort
+(define-fun link_2 () (Array s_node Bool) (! s__5f__5f_decide_5f_abort :next s__5f__5f_decide_5f_abort_next))
+; source symbol: __decide_commit
+(define-fun link_3 () (Array s_node Bool) (! s__5f__5f_decide_5f_commit :next s__5f__5f_decide_5f_commit_next))
+; source symbol: __go_abort
+(define-fun link_4 () (Array s_node Bool) (! s__5f__5f_go_5f_abort :next s__5f__5f_go_5f_abort_next))
+; source symbol: __go_commit
+(define-fun link_5 () (Array s_node Bool) (! s__5f__5f_go_5f_commit :next s__5f__5f_go_5f_commit_next))
+; source symbol: __vote_no
+(define-fun link_6 () (Array s_node Bool) (! s__5f__5f_vote_5f_no :next s__5f__5f_vote_5f_no_next))
+; source symbol: __vote_yes
+(define-fun link_7 () (Array s_node Bool) (! s__5f__5f_vote_5f_yes :next s__5f__5f_vote_5f_yes_next))
+; action: ext:abort
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (= s__5f__5f_decide_5f_abort_next (store s__5f__5f_decide_5f_abort yb_arg_0 true))
+      (select s__5f__5f_alive yb_arg_0)
+      (select s__5f__5f_go_5f_abort yb_arg_0))
+    (= s__5f__5f_abort_5f_flag_next s__5f__5f_abort_5f_flag)
+    (= s__5f__5f_alive_next s__5f__5f_alive)
+    (= s__5f__5f_decide_5f_commit_next s__5f__5f_decide_5f_commit)
+    (= s__5f__5f_go_5f_abort_next s__5f__5f_go_5f_abort)
+    (= s__5f__5f_go_5f_commit_next s__5f__5f_go_5f_commit)
+    (= s__5f__5f_vote_5f_no_next s__5f__5f_vote_5f_no)
+    (= s__5f__5f_vote_5f_yes_next s__5f__5f_vote_5f_yes)))
+; action: ext:commit
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (= s__5f__5f_decide_5f_commit_next (store s__5f__5f_decide_5f_commit yb_arg_1 true))
+      (select s__5f__5f_alive yb_arg_1)
+      (select s__5f__5f_go_5f_commit yb_arg_1))
+    (= s__5f__5f_abort_5f_flag_next s__5f__5f_abort_5f_flag)
+    (= s__5f__5f_alive_next s__5f__5f_alive)
+    (= s__5f__5f_decide_5f_abort_next s__5f__5f_decide_5f_abort)
+    (= s__5f__5f_go_5f_abort_next s__5f__5f_go_5f_abort)
+    (= s__5f__5f_go_5f_commit_next s__5f__5f_go_5f_commit)
+    (= s__5f__5f_vote_5f_no_next s__5f__5f_vote_5f_no)
+    (= s__5f__5f_vote_5f_yes_next s__5f__5f_vote_5f_yes)))
+; action: ext:fail
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (= s__5f__5f_alive_next (store s__5f__5f_alive yb_arg_2 false))
+      (= s__5f__5f_abort_5f_flag_next true)
+      (select s__5f__5f_alive yb_arg_2))
+    (= s__5f__5f_decide_5f_abort_next s__5f__5f_decide_5f_abort)
+    (= s__5f__5f_decide_5f_commit_next s__5f__5f_decide_5f_commit)
+    (= s__5f__5f_go_5f_abort_next s__5f__5f_go_5f_abort)
+    (= s__5f__5f_go_5f_commit_next s__5f__5f_go_5f_commit)
+    (= s__5f__5f_vote_5f_no_next s__5f__5f_vote_5f_no)
+    (= s__5f__5f_vote_5f_yes_next s__5f__5f_vote_5f_yes)))
+; action: ext:go1
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and
+      (and
+        (forall ((q_19_s_V0 s_node)) (= (select s__5f__5f_go_5f_commit_next q_19_s_V0) true))
+        (forall ((q_20_s_N s_node)) (not (select s__5f__5f_go_5f_commit q_20_s_N)))
+        (forall ((q_21_s_N s_node)) (not (select s__5f__5f_go_5f_abort q_21_s_N)))
+        (forall ((q_22_s_N s_node)) (select s__5f__5f_vote_5f_yes q_22_s_N))))
+    (= s__5f__5f_abort_5f_flag_next s__5f__5f_abort_5f_flag)
+    (= s__5f__5f_alive_next s__5f__5f_alive)
+    (= s__5f__5f_decide_5f_abort_next s__5f__5f_decide_5f_abort)
+    (= s__5f__5f_decide_5f_commit_next s__5f__5f_decide_5f_commit)
+    (= s__5f__5f_go_5f_abort_next s__5f__5f_go_5f_abort)
+    (= s__5f__5f_vote_5f_no_next s__5f__5f_vote_5f_no)
+    (= s__5f__5f_vote_5f_yes_next s__5f__5f_vote_5f_yes)))
+; action: ext:go2
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (and
+        (forall ((q_24_s_V0 s_node)) (= (select s__5f__5f_go_5f_abort_next q_24_s_V0) true))
+        (forall ((q_25_s_N s_node)) (not (select s__5f__5f_go_5f_commit q_25_s_N)))
+        (forall ((q_26_s_N s_node)) (not (select s__5f__5f_go_5f_abort q_26_s_N)))
+        (or (select s__5f__5f_vote_5f_no yb_arg_3) (not (select s__5f__5f_alive yb_arg_3)))))
+    (= s__5f__5f_abort_5f_flag_next s__5f__5f_abort_5f_flag)
+    (= s__5f__5f_alive_next s__5f__5f_alive)
+    (= s__5f__5f_decide_5f_abort_next s__5f__5f_decide_5f_abort)
+    (= s__5f__5f_decide_5f_commit_next s__5f__5f_decide_5f_commit)
+    (= s__5f__5f_go_5f_commit_next s__5f__5f_go_5f_commit)
+    (= s__5f__5f_vote_5f_no_next s__5f__5f_vote_5f_no)
+    (= s__5f__5f_vote_5f_yes_next s__5f__5f_vote_5f_yes)))
+; action: ext:vote1
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (and
+      (= s__5f__5f_vote_5f_yes_next (store s__5f__5f_vote_5f_yes yb_arg_4 true))
+      (select s__5f__5f_alive yb_arg_4)
+      (not (select s__5f__5f_vote_5f_no yb_arg_4))
+      (not (select s__5f__5f_decide_5f_commit yb_arg_4))
+      (not (select s__5f__5f_decide_5f_abort yb_arg_4)))
+    (= s__5f__5f_abort_5f_flag_next s__5f__5f_abort_5f_flag)
+    (= s__5f__5f_alive_next s__5f__5f_alive)
+    (= s__5f__5f_decide_5f_abort_next s__5f__5f_decide_5f_abort)
+    (= s__5f__5f_decide_5f_commit_next s__5f__5f_decide_5f_commit)
+    (= s__5f__5f_go_5f_abort_next s__5f__5f_go_5f_abort)
+    (= s__5f__5f_go_5f_commit_next s__5f__5f_go_5f_commit)
+    (= s__5f__5f_vote_5f_no_next s__5f__5f_vote_5f_no)))
+; action: ext:vote2
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (and
+      (= s__5f__5f_vote_5f_no_next (store s__5f__5f_vote_5f_no yb_arg_5 true))
+      (= s__5f__5f_abort_5f_flag_next true)
+      (= s__5f__5f_decide_5f_abort_next (store s__5f__5f_decide_5f_abort yb_arg_5 true))
+      (select s__5f__5f_alive yb_arg_5)
+      (not (select s__5f__5f_vote_5f_yes yb_arg_5))
+      (not (select s__5f__5f_decide_5f_commit yb_arg_5))
+      (not (select s__5f__5f_decide_5f_abort yb_arg_5)))
+    (= s__5f__5f_alive_next s__5f__5f_alive)
+    (= s__5f__5f_decide_5f_commit_next s__5f__5f_decide_5f_commit)
+    (= s__5f__5f_go_5f_abort_next s__5f__5f_go_5f_abort)
+    (= s__5f__5f_go_5f_commit_next s__5f__5f_go_5f_commit)
+    (= s__5f__5f_vote_5f_yes_next s__5f__5f_vote_5f_yes)))
+(define-fun init () Bool
+  (!
+    (and
+      (and
+        (forall ((q_6_s_V0 s_node)) (= (select s__5f__5f_vote_5f_yes q_6_s_V0) false))
+        (forall ((q_7_s_V0 s_node)) (= (select s__5f__5f_vote_5f_no q_7_s_V0) false))
+        (forall ((q_8_s_V0 s_node)) (= (select s__5f__5f_alive q_8_s_V0) true))
+        (forall ((q_9_s_V0 s_node)) (= (select s__5f__5f_go_5f_commit q_9_s_V0) false))
+        (forall ((q_10_s_V0 s_node)) (= (select s__5f__5f_go_5f_abort q_10_s_V0) false))
+        (forall ((q_11_s_V0 s_node)) (= (select s__5f__5f_decide_5f_commit q_11_s_V0) false))
+        (forall ((q_12_s_V0 s_node)) (= (select s__5f__5f_decide_5f_abort q_12_s_V0) false))
+        (= s__5f__5f_abort_5f_flag false)))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (=> yb_pick_0 action_0)
+      (=> yb_pick_1 action_1)
+      (=> yb_pick_2 action_2)
+      (=> yb_pick_3 action_3)
+      (=> yb_pick_4 action_4)
+      (=> yb_pick_5 action_5)
+      (=> yb_pick_6 action_6)
+      (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)
+      (not (and (or yb_pick_0 yb_pick_1 yb_pick_2) (or yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)))
+      (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+      (not (and yb_pick_1 yb_pick_2))
+      (not (and (or yb_pick_3 yb_pick_4) (or yb_pick_5 yb_pick_6)))
+      (not (and yb_pick_3 yb_pick_4))
+      (not (and yb_pick_5 yb_pick_6)))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (and
+        (forall ((q_1_s_N s_node) (q_2_s_N2 s_node))
+          (=>
+            (select s__5f__5f_decide_5f_commit q_1_s_N)
+            (not (select s__5f__5f_decide_5f_abort q_2_s_N2))))
+        (forall ((q_3_s_N s_node) (q_4_s_N2 s_node))
+          (=> (select s__5f__5f_decide_5f_commit q_3_s_N) (select s__5f__5f_vote_5f_yes q_4_s_N2)))
+        (forall ((q_5_s_N s_node))
+          (=> (select s__5f__5f_decide_5f_abort q_5_s_N) s__5f__5f_abort_5f_flag))))
+    :invar-property
+    0))

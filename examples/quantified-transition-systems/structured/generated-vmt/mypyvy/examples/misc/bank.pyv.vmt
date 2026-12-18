@@ -1,0 +1,42 @@
+; Generated offline from mypyvy/examples/misc/bank.pyv
+; Source SHA-256: 3377228d8e23af7ea80f827e0d2570a46a258224e6ef0c77e9c59d4a2dfb7c16
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_account 0)
+(declare-fun s_balance () (Array s_account Int))
+(declare-fun s_balance_next () (Array s_account Int))
+(declare-fun yb_arg_0 () s_account)
+(declare-fun yb_arg_1 () Int)
+(declare-fun yb_arg_2 () s_account)
+(declare-fun yb_arg_3 () Int)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+; source symbol: balance
+(define-fun link_0 () (Array s_account Int) (! s_balance :next s_balance_next))
+; action: deposit
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (>= yb_arg_1 0)
+    (= s_balance_next (store s_balance yb_arg_0 (+ (select s_balance yb_arg_0) yb_arg_1)))))
+; action: withdraw
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (>= yb_arg_3 0)
+    (<= yb_arg_3 (select s_balance yb_arg_2))
+    (= s_balance_next (store s_balance yb_arg_2 (- (select s_balance yb_arg_2) yb_arg_3)))))
+(define-fun init () Bool
+  (! (forall ((q_1_s_A s_account)) (= (select s_balance q_1_s_A) 0)) :init true))
+(define-fun trans () Bool
+  (!
+    (and
+      (=> yb_pick_0 action_0)
+      (=> yb_pick_1 action_1)
+      (or yb_pick_0 yb_pick_1)
+      (not (and yb_pick_0 yb_pick_1)))
+    :trans
+    true))
+(define-fun property () Bool
+  (! (forall ((q_8_s_A s_account)) (>= (select s_balance q_8_s_A) 0)) :invar-property 0))

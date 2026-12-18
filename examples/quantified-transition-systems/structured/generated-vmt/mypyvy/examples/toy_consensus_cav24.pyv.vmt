@@ -1,0 +1,89 @@
+; Generated offline from mypyvy/examples/toy_consensus_cav24.pyv
+; Source SHA-256: 90a8b08842e167f6cb6f0c1c9705c66230977c9ad025589f8b0637a736de4c50
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_node 0)
+(declare-sort s_value 0)
+(declare-sort s_quorum 0)
+(declare-fun s_member () (Array s_node (Array s_quorum Bool)))
+(declare-fun s_member_next () (Array s_node (Array s_quorum Bool)))
+(declare-fun s_v () (Array s_node (Array s_value Bool)))
+(declare-fun s_v_next () (Array s_node (Array s_value Bool)))
+(declare-fun s_b () (Array s_node Bool))
+(declare-fun s_b_next () (Array s_node Bool))
+(declare-fun s_d () (Array s_value Bool))
+(declare-fun s_d_next () (Array s_value Bool))
+(declare-fun yb_arg_0 () s_node)
+(declare-fun yb_arg_1 () s_value)
+(declare-fun yb_arg_2 () s_value)
+(declare-fun yb_arg_3 () s_quorum)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+; source symbol: member
+(define-fun link_0 () (Array s_node (Array s_quorum Bool)) (! s_member :next s_member_next))
+; source symbol: v
+(define-fun link_1 () (Array s_node (Array s_value Bool)) (! s_v :next s_v_next))
+; source symbol: b
+(define-fun link_2 () (Array s_node Bool) (! s_b :next s_b_next))
+; source symbol: d
+(define-fun link_3 () (Array s_value Bool) (! s_d :next s_d_next))
+; action: vote
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (not (select s_b yb_arg_0))
+      (= s_v_next (store s_v yb_arg_0 (store (select s_v yb_arg_0) yb_arg_1 true)))
+      (= s_b_next (store s_b yb_arg_0 true)))
+    (= s_d_next s_d)))
+; action: decide
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (forall ((q_16_s_N s_node))
+        (=> (select (select s_member q_16_s_N) yb_arg_3) (select (select s_v q_16_s_N) yb_arg_2)))
+      (= s_d_next (store s_d yb_arg_2 true)))
+    (= s_v_next s_v)
+    (= s_b_next s_b)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_N s_node) (q_2_s_V s_value)) (not (select (select s_v q_1_s_N) q_2_s_V)))
+      (forall ((q_3_s_N s_node)) (not (select s_b q_3_s_N)))
+      (forall ((q_4_s_V s_value)) (not (select s_d q_4_s_V)))
+      (forall ((q_5_s_Q1 s_quorum) (q_6_s_Q2 s_quorum))
+        (exists ((q_7_s_N s_node))
+          (and
+            (select (select s_member q_7_s_N) q_5_s_Q1)
+            (select (select s_member q_7_s_N) q_6_s_Q2)))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (or yb_pick_0 yb_pick_1)
+        (not (and yb_pick_0 yb_pick_1)))
+      (= s_member_next s_member)
+      (forall ((q_5_s_Q1 s_quorum) (q_6_s_Q2 s_quorum))
+        (exists ((q_7_s_N s_node))
+          (and
+            (select (select s_member q_7_s_N) q_5_s_Q1)
+            (select (select s_member q_7_s_N) q_6_s_Q2))))
+      (forall ((q_5_s_Q1 s_quorum) (q_6_s_Q2 s_quorum))
+        (exists ((q_7_s_N s_node))
+          (and
+            (select (select s_member q_7_s_N) q_5_s_Q1)
+            (select (select s_member q_7_s_N) q_6_s_Q2)))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_21_s_X s_value) (q_22_s_Y s_value))
+      (=> (and (select s_d q_21_s_X) (select s_d q_22_s_Y)) (= q_21_s_X q_22_s_Y)))
+    :invar-property
+    0))

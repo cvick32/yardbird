@@ -1,0 +1,577 @@
+; Generated offline from cubicle/examples/german_pfs2.cub
+; Source SHA-256: 65814e951a2dd557b3445c5b97ee13636d96ec6d3bab1bf05aaba2837de15cf8
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Process witnesses form an uninterpreted sort with injective integer rank; stored proc values are integers and may lie outside its image.
+; First-order encoding admits infinite domains; no finiteness axiom is added.
+; Action and unsafe parameters are distinct. Init parameters need not be distinct.
+; Updates are simultaneous; the last case branch is unconditional.
+(declare-sort Proc 0)
+(declare-sort s_state 0)
+(declare-sort s_msg1 0)
+(declare-sort s_msg2 0)
+(declare-sort s_msg3 0)
+(declare-fun s_Invalid () s_state)
+(declare-fun s_Invalid_next () s_state)
+(declare-fun s_Shared () s_state)
+(declare-fun s_Shared_next () s_state)
+(declare-fun s_Exclusive () s_state)
+(declare-fun s_Exclusive_next () s_state)
+(declare-fun s_Empty1 () s_msg1)
+(declare-fun s_Empty1_next () s_msg1)
+(declare-fun s_Reqs () s_msg1)
+(declare-fun s_Reqs_next () s_msg1)
+(declare-fun s_Reqe () s_msg1)
+(declare-fun s_Reqe_next () s_msg1)
+(declare-fun s_Empty2 () s_msg2)
+(declare-fun s_Empty2_next () s_msg2)
+(declare-fun s_Inv () s_msg2)
+(declare-fun s_Inv_next () s_msg2)
+(declare-fun s_Gnts () s_msg2)
+(declare-fun s_Gnts_next () s_msg2)
+(declare-fun s_Gnte () s_msg2)
+(declare-fun s_Gnte_next () s_msg2)
+(declare-fun s_Empty3 () s_msg3)
+(declare-fun s_Empty3_next () s_msg3)
+(declare-fun s_Invack () s_msg3)
+(declare-fun s_Invack_next () s_msg3)
+(declare-fun s_Exgntd () Bool)
+(declare-fun s_Exgntd_next () Bool)
+(declare-fun s_Curcmd () s_msg1)
+(declare-fun s_Curcmd_next () s_msg1)
+(declare-fun s_Flag () Bool)
+(declare-fun s_Flag_next () Bool)
+(declare-fun s_Cache () (Array Proc s_state))
+(declare-fun s_Cache_next () (Array Proc s_state))
+(declare-fun s_Chan1 () (Array Proc s_msg1))
+(declare-fun s_Chan1_next () (Array Proc s_msg1))
+(declare-fun s_Chan2 () (Array Proc s_msg2))
+(declare-fun s_Chan2_next () (Array Proc s_msg2))
+(declare-fun s_Chan3 () (Array Proc s_msg3))
+(declare-fun s_Chan3_next () (Array Proc s_msg3))
+(declare-fun s_Curptr () (Array Proc Bool))
+(declare-fun s_Curptr_next () (Array Proc Bool))
+(declare-fun s_Shrset () (Array Proc Bool))
+(declare-fun s_Shrset_next () (Array Proc Bool))
+(declare-fun s_Invset () (Array Proc Bool))
+(declare-fun s_Invset_next () (Array Proc Bool))
+(declare-fun yb_arg_0 () Proc)
+(declare-fun yb_arg_1 () Proc)
+(declare-fun yb_arg_2 () Proc)
+(declare-fun yb_arg_3 () Proc)
+(declare-fun yb_arg_4 () Proc)
+(declare-fun yb_arg_5 () Proc)
+(declare-fun yb_arg_6 () Proc)
+(declare-fun yb_arg_7 () Proc)
+(declare-fun yb_arg_8 () Proc)
+(declare-fun yb_arg_9 () Proc)
+(declare-fun yb_arg_10 () Proc)
+(declare-fun yb_arg_11 () Proc)
+(declare-fun yb_arg_12 () Proc)
+(declare-fun yb_arg_13 () Proc)
+(declare-fun yb_arg_14 () Proc)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+(declare-fun yb_pick_8 () Bool)
+(declare-fun yb_pick_9 () Bool)
+(declare-fun yb_pick_10 () Bool)
+(declare-fun yb_pick_11 () Bool)
+(declare-fun yb_pick_12 () Bool)
+(declare-fun yb_pick_13 () Bool)
+(declare-fun yb_pick_14 () Bool)
+; source symbol: Invalid
+(define-fun link_0 () s_state (! s_Invalid :next s_Invalid_next))
+; source symbol: Shared
+(define-fun link_1 () s_state (! s_Shared :next s_Shared_next))
+; source symbol: Exclusive
+(define-fun link_2 () s_state (! s_Exclusive :next s_Exclusive_next))
+; source symbol: Empty1
+(define-fun link_3 () s_msg1 (! s_Empty1 :next s_Empty1_next))
+; source symbol: Reqs
+(define-fun link_4 () s_msg1 (! s_Reqs :next s_Reqs_next))
+; source symbol: Reqe
+(define-fun link_5 () s_msg1 (! s_Reqe :next s_Reqe_next))
+; source symbol: Empty2
+(define-fun link_6 () s_msg2 (! s_Empty2 :next s_Empty2_next))
+; source symbol: Inv
+(define-fun link_7 () s_msg2 (! s_Inv :next s_Inv_next))
+; source symbol: Gnts
+(define-fun link_8 () s_msg2 (! s_Gnts :next s_Gnts_next))
+; source symbol: Gnte
+(define-fun link_9 () s_msg2 (! s_Gnte :next s_Gnte_next))
+; source symbol: Empty3
+(define-fun link_10 () s_msg3 (! s_Empty3 :next s_Empty3_next))
+; source symbol: Invack
+(define-fun link_11 () s_msg3 (! s_Invack :next s_Invack_next))
+; source symbol: Exgntd
+(define-fun link_12 () Bool (! s_Exgntd :next s_Exgntd_next))
+; source symbol: Curcmd
+(define-fun link_13 () s_msg1 (! s_Curcmd :next s_Curcmd_next))
+; source symbol: Flag
+(define-fun link_14 () Bool (! s_Flag :next s_Flag_next))
+; source symbol: Cache
+(define-fun link_15 () (Array Proc s_state) (! s_Cache :next s_Cache_next))
+; source symbol: Chan1
+(define-fun link_16 () (Array Proc s_msg1) (! s_Chan1 :next s_Chan1_next))
+; source symbol: Chan2
+(define-fun link_17 () (Array Proc s_msg2) (! s_Chan2 :next s_Chan2_next))
+; source symbol: Chan3
+(define-fun link_18 () (Array Proc s_msg3) (! s_Chan3 :next s_Chan3_next))
+; source symbol: Curptr
+(define-fun link_19 () (Array Proc Bool) (! s_Curptr :next s_Curptr_next))
+; source symbol: Shrset
+(define-fun link_20 () (Array Proc Bool) (! s_Shrset :next s_Shrset_next))
+; source symbol: Invset
+(define-fun link_21 () (Array Proc Bool) (! s_Invset :next s_Invset_next))
+; action: t1
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (= s_Curcmd s_Reqs)
+      (and
+        (= s_Exgntd false)
+        (and
+          (= (select s_Chan2 yb_arg_0) s_Empty2)
+          (and (= (select s_Curptr yb_arg_0) true) (= s_Flag false)))))
+    (= s_Curcmd_next s_Empty1)
+    (= s_Chan2_next (store s_Chan2 yb_arg_0 s_Gnts))
+    (= s_Shrset_next (store s_Shrset yb_arg_0 true))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Flag_next s_Flag)
+    (= s_Cache_next s_Cache)
+    (= s_Chan1_next s_Chan1)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Invset_next s_Invset)))
+; action: t2
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (= (select s_Shrset yb_arg_1) false)
+      (and
+        (= s_Curcmd s_Reqe)
+        (and
+          (= (select s_Chan2 yb_arg_1) s_Empty2)
+          (and
+            (= (select s_Curptr yb_arg_1) true)
+            (and
+              (= s_Flag false)
+              (forall ((q_12_s_j Proc))
+                (=> (not (= q_12_s_j yb_arg_1)) (= (select s_Shrset q_12_s_j) false))))))))
+    (= s_Curcmd_next s_Empty1)
+    (= s_Exgntd_next true)
+    (= s_Chan2_next (store s_Chan2 yb_arg_1 s_Gnte))
+    (= s_Shrset_next (store s_Shrset yb_arg_1 true))
+    (= s_Flag_next s_Flag)
+    (= s_Cache_next s_Cache)
+    (= s_Chan1_next s_Chan1)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Invset_next s_Invset)))
+; action: t3
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and (= s_Curcmd s_Empty1) (and (= (select s_Chan1 yb_arg_2) s_Reqs) (= s_Flag false)))
+    (= s_Flag_next true)
+    (forall ((q_16_s_j Proc)) (= (select s_Invset_next q_16_s_j) (select s_Shrset q_16_s_j)))
+    (= s_Curcmd_next s_Reqs)
+    (= s_Chan1_next (store s_Chan1 yb_arg_2 s_Empty1))
+    (forall ((q_18_s_j Proc))
+      (= (select s_Curptr_next q_18_s_j) (ite (= q_18_s_j yb_arg_2) true false)))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Cache_next s_Cache)
+    (= s_Chan2_next s_Chan2)
+    (= s_Chan3_next s_Chan3)
+    (= s_Shrset_next s_Shrset)))
+; action: t3bis
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and (= s_Curcmd s_Empty1) (and (= (select s_Chan1 yb_arg_3) s_Reqe) (= s_Flag false)))
+    (= s_Flag_next true)
+    (forall ((q_20_s_j Proc)) (= (select s_Invset_next q_20_s_j) (select s_Shrset q_20_s_j)))
+    (= s_Curcmd_next s_Reqe)
+    (= s_Chan1_next (store s_Chan1 yb_arg_3 s_Empty1))
+    (forall ((q_22_s_j Proc))
+      (= (select s_Curptr_next q_22_s_j) (ite (= q_22_s_j yb_arg_3) true false)))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Cache_next s_Cache)
+    (= s_Chan2_next s_Chan2)
+    (= s_Chan3_next s_Chan3)
+    (= s_Shrset_next s_Shrset)))
+; action: t4
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and (= s_Flag true) (= (select s_Shrset yb_arg_4) false))
+    (= s_Invset_next (store s_Invset yb_arg_4 false))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Flag_next s_Flag)
+    (= s_Cache_next s_Cache)
+    (= s_Chan1_next s_Chan1)
+    (= s_Chan2_next s_Chan2)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Shrset_next s_Shrset)))
+; action: t5
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (and (= s_Flag true) (= (select s_Shrset yb_arg_5) true))
+    (= s_Invset_next (store s_Invset yb_arg_5 true))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Flag_next s_Flag)
+    (= s_Cache_next s_Cache)
+    (= s_Chan1_next s_Chan1)
+    (= s_Chan2_next s_Chan2)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Shrset_next s_Shrset)))
+; action: t6
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (and
+      (= s_Flag true)
+      (and
+        (= (select s_Invset yb_arg_6) (select s_Shrset yb_arg_6))
+        (forall ((q_28_s_j Proc))
+          (=> (not (= q_28_s_j yb_arg_6)) (= (select s_Invset q_28_s_j) (select s_Shrset q_28_s_j))))))
+    (= s_Flag_next false)
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Cache_next s_Cache)
+    (= s_Chan1_next s_Chan1)
+    (= s_Chan2_next s_Chan2)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Shrset_next s_Shrset)
+    (= s_Invset_next s_Invset)))
+; action: t7
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (and
+      (= s_Curcmd s_Reqs)
+      (and
+        (= s_Exgntd true)
+        (and
+          (= (select s_Invset yb_arg_7) true)
+          (and (= (select s_Chan2 yb_arg_7) s_Empty2) (= s_Flag false)))))
+    (= s_Chan2_next (store s_Chan2 yb_arg_7 s_Inv))
+    (= s_Invset_next (store s_Invset yb_arg_7 false))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Flag_next s_Flag)
+    (= s_Cache_next s_Cache)
+    (= s_Chan1_next s_Chan1)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Shrset_next s_Shrset)))
+; action: t8
+(define-fun .yb_pick_8 () Bool (! yb_pick_8 :action 0))
+(define-fun action_8 () Bool
+  (and
+    (and
+      (= s_Curcmd s_Reqe)
+      (and
+        (= (select s_Invset yb_arg_8) true)
+        (and (= (select s_Chan2 yb_arg_8) s_Empty2) (= s_Flag false))))
+    (= s_Chan2_next (store s_Chan2 yb_arg_8 s_Inv))
+    (= s_Invset_next (store s_Invset yb_arg_8 false))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Flag_next s_Flag)
+    (= s_Cache_next s_Cache)
+    (= s_Chan1_next s_Chan1)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Shrset_next s_Shrset)))
+; action: t9
+(define-fun .yb_pick_9 () Bool (! yb_pick_9 :action 0))
+(define-fun action_9 () Bool
+  (and
+    (and (not (= s_Curcmd s_Empty1)) (and (= (select s_Chan3 yb_arg_9) s_Invack) (= s_Flag false)))
+    (= s_Exgntd_next false)
+    (= s_Chan3_next (store s_Chan3 yb_arg_9 s_Empty3))
+    (= s_Shrset_next (store s_Shrset yb_arg_9 false))
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Flag_next s_Flag)
+    (= s_Cache_next s_Cache)
+    (= s_Chan1_next s_Chan1)
+    (= s_Chan2_next s_Chan2)
+    (= s_Curptr_next s_Curptr)
+    (= s_Invset_next s_Invset)))
+; action: t10
+(define-fun .yb_pick_10 () Bool (! yb_pick_10 :action 0))
+(define-fun action_10 () Bool
+  (and
+    (and
+      (= (select s_Cache yb_arg_10) s_Invalid)
+      (and (= (select s_Chan1 yb_arg_10) s_Empty1) (= s_Flag false)))
+    (= s_Cache_next (store s_Cache yb_arg_10 s_Invalid))
+    (= s_Chan1_next (store s_Chan1 yb_arg_10 s_Reqs))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Flag_next s_Flag)
+    (= s_Chan2_next s_Chan2)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Shrset_next s_Shrset)
+    (= s_Invset_next s_Invset)))
+; action: t11
+(define-fun .yb_pick_11 () Bool (! yb_pick_11 :action 0))
+(define-fun action_11 () Bool
+  (and
+    (and
+      (not (= (select s_Cache yb_arg_11) s_Exclusive))
+      (and (= (select s_Chan1 yb_arg_11) s_Empty1) (= s_Flag false)))
+    (= s_Chan1_next (store s_Chan1 yb_arg_11 s_Reqe))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Flag_next s_Flag)
+    (= s_Cache_next s_Cache)
+    (= s_Chan2_next s_Chan2)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Shrset_next s_Shrset)
+    (= s_Invset_next s_Invset)))
+; action: t12
+(define-fun .yb_pick_12 () Bool (! yb_pick_12 :action 0))
+(define-fun action_12 () Bool
+  (and
+    (and
+      (= (select s_Chan2 yb_arg_12) s_Inv)
+      (and (= (select s_Chan3 yb_arg_12) s_Empty3) (= s_Flag false)))
+    (= s_Cache_next (store s_Cache yb_arg_12 s_Invalid))
+    (= s_Chan2_next (store s_Chan2 yb_arg_12 s_Empty2))
+    (= s_Chan3_next (store s_Chan3 yb_arg_12 s_Invack))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Flag_next s_Flag)
+    (= s_Chan1_next s_Chan1)
+    (= s_Curptr_next s_Curptr)
+    (= s_Shrset_next s_Shrset)
+    (= s_Invset_next s_Invset)))
+; action: t13
+(define-fun .yb_pick_13 () Bool (! yb_pick_13 :action 0))
+(define-fun action_13 () Bool
+  (and
+    (and (= (select s_Chan2 yb_arg_13) s_Gnts) (= s_Flag false))
+    (= s_Cache_next (store s_Cache yb_arg_13 s_Shared))
+    (= s_Chan2_next (store s_Chan2 yb_arg_13 s_Empty2))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Flag_next s_Flag)
+    (= s_Chan1_next s_Chan1)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Shrset_next s_Shrset)
+    (= s_Invset_next s_Invset)))
+; action: t14
+(define-fun .yb_pick_14 () Bool (! yb_pick_14 :action 0))
+(define-fun action_14 () Bool
+  (and
+    (and (= (select s_Chan2 yb_arg_14) s_Gnte) (= s_Flag false))
+    (= s_Cache_next (store s_Cache yb_arg_14 s_Exclusive))
+    (= s_Chan2_next (store s_Chan2 yb_arg_14 s_Empty2))
+    (= s_Exgntd_next s_Exgntd)
+    (= s_Curcmd_next s_Curcmd)
+    (= s_Flag_next s_Flag)
+    (= s_Chan1_next s_Chan1)
+    (= s_Chan3_next s_Chan3)
+    (= s_Curptr_next s_Curptr)
+    (= s_Shrset_next s_Shrset)
+    (= s_Invset_next s_Invset)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_5_s_z Proc))
+        (and
+          (= (select s_Cache q_5_s_z) s_Invalid)
+          (and
+            (= (select s_Chan1 q_5_s_z) s_Empty1)
+            (and
+              (= (select s_Chan2 q_5_s_z) s_Empty2)
+              (and
+                (= (select s_Chan3 q_5_s_z) s_Empty3)
+                (and
+                  (= (select s_Curptr q_5_s_z) false)
+                  (and
+                    (= (select s_Shrset q_5_s_z) false)
+                    (and
+                      (= (select s_Invset q_5_s_z) false)
+                      (and (= s_Exgntd false) (and (= s_Curcmd s_Empty1) (= s_Flag false)))))))))))
+      (and
+        (not (= s_Invalid s_Shared))
+        (not (= s_Invalid s_Exclusive))
+        (not (= s_Shared s_Exclusive)))
+      (forall ((q_1_s_enum s_state))
+        (or (= q_1_s_enum s_Invalid) (= q_1_s_enum s_Shared) (= q_1_s_enum s_Exclusive)))
+      (and (not (= s_Empty1 s_Reqs)) (not (= s_Empty1 s_Reqe)) (not (= s_Reqs s_Reqe)))
+      (forall ((q_2_s_enum s_msg1))
+        (or (= q_2_s_enum s_Empty1) (= q_2_s_enum s_Reqs) (= q_2_s_enum s_Reqe)))
+      (and
+        (not (= s_Empty2 s_Inv))
+        (not (= s_Empty2 s_Gnts))
+        (not (= s_Empty2 s_Gnte))
+        (not (= s_Inv s_Gnts))
+        (not (= s_Inv s_Gnte))
+        (not (= s_Gnts s_Gnte)))
+      (forall ((q_3_s_enum s_msg2))
+        (or
+          (= q_3_s_enum s_Empty2)
+          (= q_3_s_enum s_Inv)
+          (= q_3_s_enum s_Gnts)
+          (= q_3_s_enum s_Gnte)))
+      (not (= s_Empty3 s_Invack))
+      (forall ((q_4_s_enum s_msg3)) (or (= q_4_s_enum s_Empty3) (= q_4_s_enum s_Invack))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (=> yb_pick_6 action_6)
+        (=> yb_pick_7 action_7)
+        (=> yb_pick_8 action_8)
+        (=> yb_pick_9 action_9)
+        (=> yb_pick_10 action_10)
+        (=> yb_pick_11 action_11)
+        (=> yb_pick_12 action_12)
+        (=> yb_pick_13 action_13)
+        (=> yb_pick_14 action_14)
+        (or
+          yb_pick_0
+          yb_pick_1
+          yb_pick_2
+          yb_pick_3
+          yb_pick_4
+          yb_pick_5
+          yb_pick_6
+          yb_pick_7
+          yb_pick_8
+          yb_pick_9
+          yb_pick_10
+          yb_pick_11
+          yb_pick_12
+          yb_pick_13
+          yb_pick_14)
+        (not
+          (and
+            (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)
+            (or
+              yb_pick_7
+              yb_pick_8
+              yb_pick_9
+              yb_pick_10
+              yb_pick_11
+              yb_pick_12
+              yb_pick_13
+              yb_pick_14)))
+        (not (and (or yb_pick_0 yb_pick_1 yb_pick_2) (or yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)))
+        (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+        (not (and yb_pick_1 yb_pick_2))
+        (not (and (or yb_pick_3 yb_pick_4) (or yb_pick_5 yb_pick_6)))
+        (not (and yb_pick_3 yb_pick_4))
+        (not (and yb_pick_5 yb_pick_6))
+        (not
+          (and
+            (or yb_pick_7 yb_pick_8 yb_pick_9 yb_pick_10)
+            (or yb_pick_11 yb_pick_12 yb_pick_13 yb_pick_14)))
+        (not (and (or yb_pick_7 yb_pick_8) (or yb_pick_9 yb_pick_10)))
+        (not (and yb_pick_7 yb_pick_8))
+        (not (and yb_pick_9 yb_pick_10))
+        (not (and (or yb_pick_11 yb_pick_12) (or yb_pick_13 yb_pick_14)))
+        (not (and yb_pick_11 yb_pick_12))
+        (not (and yb_pick_13 yb_pick_14)))
+      (= s_Invalid_next s_Invalid)
+      (= s_Shared_next s_Shared)
+      (= s_Exclusive_next s_Exclusive)
+      (= s_Empty1_next s_Empty1)
+      (= s_Reqs_next s_Reqs)
+      (= s_Reqe_next s_Reqe)
+      (= s_Empty2_next s_Empty2)
+      (= s_Inv_next s_Inv)
+      (= s_Gnts_next s_Gnts)
+      (= s_Gnte_next s_Gnte)
+      (= s_Empty3_next s_Empty3)
+      (= s_Invack_next s_Invack)
+      (and
+        (not (= s_Invalid s_Shared))
+        (not (= s_Invalid s_Exclusive))
+        (not (= s_Shared s_Exclusive)))
+      (forall ((q_1_s_enum s_state))
+        (or (= q_1_s_enum s_Invalid) (= q_1_s_enum s_Shared) (= q_1_s_enum s_Exclusive)))
+      (and (not (= s_Empty1 s_Reqs)) (not (= s_Empty1 s_Reqe)) (not (= s_Reqs s_Reqe)))
+      (forall ((q_2_s_enum s_msg1))
+        (or (= q_2_s_enum s_Empty1) (= q_2_s_enum s_Reqs) (= q_2_s_enum s_Reqe)))
+      (and
+        (not (= s_Empty2 s_Inv))
+        (not (= s_Empty2 s_Gnts))
+        (not (= s_Empty2 s_Gnte))
+        (not (= s_Inv s_Gnts))
+        (not (= s_Inv s_Gnte))
+        (not (= s_Gnts s_Gnte)))
+      (forall ((q_3_s_enum s_msg2))
+        (or
+          (= q_3_s_enum s_Empty2)
+          (= q_3_s_enum s_Inv)
+          (= q_3_s_enum s_Gnts)
+          (= q_3_s_enum s_Gnte)))
+      (not (= s_Empty3 s_Invack))
+      (forall ((q_4_s_enum s_msg3)) (or (= q_4_s_enum s_Empty3) (= q_4_s_enum s_Invack)))
+      (and
+        (not (= s_Invalid s_Shared))
+        (not (= s_Invalid s_Exclusive))
+        (not (= s_Shared s_Exclusive)))
+      (forall ((q_1_s_enum s_state))
+        (or (= q_1_s_enum s_Invalid) (= q_1_s_enum s_Shared) (= q_1_s_enum s_Exclusive)))
+      (and (not (= s_Empty1 s_Reqs)) (not (= s_Empty1 s_Reqe)) (not (= s_Reqs s_Reqe)))
+      (forall ((q_2_s_enum s_msg1))
+        (or (= q_2_s_enum s_Empty1) (= q_2_s_enum s_Reqs) (= q_2_s_enum s_Reqe)))
+      (and
+        (not (= s_Empty2 s_Inv))
+        (not (= s_Empty2 s_Gnts))
+        (not (= s_Empty2 s_Gnte))
+        (not (= s_Inv s_Gnts))
+        (not (= s_Inv s_Gnte))
+        (not (= s_Gnts s_Gnte)))
+      (forall ((q_3_s_enum s_msg2))
+        (or
+          (= q_3_s_enum s_Empty2)
+          (= q_3_s_enum s_Inv)
+          (= q_3_s_enum s_Gnts)
+          (= q_3_s_enum s_Gnte)))
+      (not (= s_Empty3 s_Invack))
+      (forall ((q_4_s_enum s_msg3)) (or (= q_4_s_enum s_Empty3) (= q_4_s_enum s_Invack))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_6_s_z1 Proc) (q_7_s_z2 Proc))
+      (=>
+        (not (= q_6_s_z1 q_7_s_z2))
+        (not
+          (and
+            (= (select s_Cache q_6_s_z1) s_Exclusive)
+            (not (= (select s_Cache q_7_s_z2) s_Invalid))))))
+    :invar-property
+    0))

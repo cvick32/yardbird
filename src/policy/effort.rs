@@ -43,6 +43,8 @@ pub enum GuidanceTransitionOrder {
 pub enum BinderTupleVocabulary {
     Property,
     Source,
+    /// Source constants plus a bounded layer of binder witnesses.
+    Witnesses,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]

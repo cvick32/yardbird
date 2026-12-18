@@ -1,0 +1,580 @@
+; Generated offline from mypyvy/examples/stoppable_paxos_forall.pyv
+; Source SHA-256: c931b2e03c77a8d3ffd9cb794ea6030d3de25b85b566aea7b77f54bafaff06ca
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_inst 0)
+(declare-sort s_votemap 0)
+(declare-sort s_round 0)
+(declare-sort s_value 0)
+(declare-sort s_quorum 0)
+(declare-sort s_node 0)
+(declare-fun s_none () s_round)
+(declare-fun s_none_next () s_round)
+(declare-fun s_le () (Array s_round (Array s_round Bool)))
+(declare-fun s_le_next () (Array s_round (Array s_round Bool)))
+(declare-fun s_inst_5f_le () (Array s_inst (Array s_inst Bool)))
+(declare-fun s_inst_5f_le_next () (Array s_inst (Array s_inst Bool)))
+(declare-fun s_stop () s_value)
+(declare-fun s_stop_next () s_value)
+(declare-fun s_member () (Array s_node (Array s_quorum Bool)))
+(declare-fun s_member_next () (Array s_node (Array s_quorum Bool)))
+(declare-fun s_maxr () (Array s_votemap (Array s_inst s_round)))
+(declare-fun s_maxr_next () (Array s_votemap (Array s_inst s_round)))
+(declare-fun s_maxv () (Array s_votemap (Array s_inst s_value)))
+(declare-fun s_maxv_next () (Array s_votemap (Array s_inst s_value)))
+(declare-fun s_one_5f_a () (Array s_round Bool))
+(declare-fun s_one_5f_a_next () (Array s_round Bool))
+(declare-fun s_one_5f_b_5f_msg () (Array s_node (Array s_round (Array s_votemap Bool))))
+(declare-fun s_one_5f_b_5f_msg_next () (Array s_node (Array s_round (Array s_votemap Bool))))
+(declare-fun s_left_5f_round () (Array s_node (Array s_round Bool)))
+(declare-fun s_left_5f_round_next () (Array s_node (Array s_round Bool)))
+(declare-fun s_joined_5f_round () (Array s_node (Array s_round Bool)))
+(declare-fun s_joined_5f_round_next () (Array s_node (Array s_round Bool)))
+(declare-fun s_proposal () (Array s_inst (Array s_round (Array s_value Bool))))
+(declare-fun s_proposal_next () (Array s_inst (Array s_round (Array s_value Bool))))
+(declare-fun s_active () (Array s_round Bool))
+(declare-fun s_active_next () (Array s_round Bool))
+(declare-fun s_vote () (Array s_node (Array s_inst (Array s_round (Array s_value Bool)))))
+(declare-fun s_vote_next () (Array s_node (Array s_inst (Array s_round (Array s_value Bool)))))
+(declare-fun s_decision () (Array s_node (Array s_inst (Array s_round (Array s_value Bool)))))
+(declare-fun s_decision_next () (Array s_node (Array s_inst (Array s_round (Array s_value Bool)))))
+(declare-fun s_decision_5f_quorum () (Array s_inst (Array s_round (Array s_value s_quorum))))
+(declare-fun s_decision_5f_quorum_next () (Array s_inst (Array s_round (Array s_value s_quorum))))
+(declare-fun s_choosable_5f_node () (Array s_inst (Array s_round (Array s_value (Array s_quorum s_node)))))
+(declare-fun s_choosable_5f_node_next () (Array s_inst (Array s_round (Array s_value (Array s_quorum s_node)))))
+(declare-fun yb_arg_0 () s_round)
+(declare-fun yb_arg_1 () s_node)
+(declare-fun yb_arg_2 () s_round)
+(declare-fun yb_arg_3 () s_votemap)
+(declare-fun yb_arg_4 () s_round)
+(declare-fun yb_arg_5 () s_quorum)
+(declare-fun yb_arg_6 () s_votemap)
+(declare-fun yb_arg_7 () s_inst)
+(declare-fun yb_arg_8 () s_round)
+(declare-fun yb_arg_9 () s_inst)
+(declare-fun yb_arg_10 () s_value)
+(declare-fun yb_arg_11 () s_node)
+(declare-fun yb_arg_12 () s_value)
+(declare-fun yb_arg_13 () s_round)
+(declare-fun yb_arg_14 () s_inst)
+(declare-fun yb_arg_15 () s_node)
+(declare-fun yb_arg_16 () s_round)
+(declare-fun yb_arg_17 () s_value)
+(declare-fun yb_arg_18 () s_quorum)
+(declare-fun yb_arg_19 () s_inst)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+; source symbol: none
+(define-fun link_0 () s_round (! s_none :next s_none_next))
+; source symbol: le
+(define-fun link_1 () (Array s_round (Array s_round Bool)) (! s_le :next s_le_next))
+; source symbol: inst_le
+(define-fun link_2 () (Array s_inst (Array s_inst Bool)) (! s_inst_5f_le :next s_inst_5f_le_next))
+; source symbol: stop
+(define-fun link_3 () s_value (! s_stop :next s_stop_next))
+; source symbol: member
+(define-fun link_4 () (Array s_node (Array s_quorum Bool)) (! s_member :next s_member_next))
+; source symbol: maxr
+(define-fun link_5 () (Array s_votemap (Array s_inst s_round)) (! s_maxr :next s_maxr_next))
+; source symbol: maxv
+(define-fun link_6 () (Array s_votemap (Array s_inst s_value)) (! s_maxv :next s_maxv_next))
+; source symbol: one_a
+(define-fun link_7 () (Array s_round Bool) (! s_one_5f_a :next s_one_5f_a_next))
+; source symbol: one_b_msg
+(define-fun link_8 () (Array s_node (Array s_round (Array s_votemap Bool))) (! s_one_5f_b_5f_msg :next s_one_5f_b_5f_msg_next))
+; source symbol: left_round
+(define-fun link_9 () (Array s_node (Array s_round Bool)) (! s_left_5f_round :next s_left_5f_round_next))
+; source symbol: joined_round
+(define-fun link_10 () (Array s_node (Array s_round Bool)) (! s_joined_5f_round :next s_joined_5f_round_next))
+; source symbol: proposal
+(define-fun link_11 () (Array s_inst (Array s_round (Array s_value Bool))) (! s_proposal :next s_proposal_next))
+; source symbol: active
+(define-fun link_12 () (Array s_round Bool) (! s_active :next s_active_next))
+; source symbol: vote
+(define-fun link_13 () (Array s_node (Array s_inst (Array s_round (Array s_value Bool)))) (! s_vote :next s_vote_next))
+; source symbol: decision
+(define-fun link_14 () (Array s_node (Array s_inst (Array s_round (Array s_value Bool)))) (! s_decision :next s_decision_next))
+; source symbol: decision_quorum
+(define-fun link_15 () (Array s_inst (Array s_round (Array s_value s_quorum))) (! s_decision_5f_quorum :next s_decision_5f_quorum_next))
+; source symbol: choosable_node
+(define-fun link_16 () (Array s_inst (Array s_round (Array s_value (Array s_quorum s_node)))) (! s_choosable_5f_node :next s_choosable_5f_node_next))
+; action: send_1a
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and (not (= yb_arg_0 s_none)) (= s_one_5f_a_next (store s_one_5f_a yb_arg_0 true)))
+    (= s_one_5f_b_5f_msg_next s_one_5f_b_5f_msg)
+    (= s_left_5f_round_next s_left_5f_round)
+    (= s_joined_5f_round_next s_joined_5f_round)
+    (= s_proposal_next s_proposal)
+    (= s_active_next s_active)
+    (= s_vote_next s_vote)
+    (= s_decision_next s_decision)
+    (= s_decision_5f_quorum_next s_decision_5f_quorum)
+    (= s_choosable_5f_node_next s_choosable_5f_node)))
+; action: join_round
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (not (= yb_arg_2 s_none))
+      (select s_one_5f_a yb_arg_2)
+      (not (select (select s_left_5f_round yb_arg_1) yb_arg_2))
+      (forall ((q_71_s_I s_inst))
+        (or
+          (and
+            (= (select (select s_maxr yb_arg_3) q_71_s_I) s_none)
+            (forall ((q_72_s_R s_round) (q_73_s_V s_value))
+              (not
+                (and
+                  (select (select (select (select s_vote yb_arg_1) q_71_s_I) q_72_s_R) q_73_s_V)
+                  (not (select (select s_le yb_arg_2) q_72_s_R))))))
+          (and
+            (select
+              (select
+                (select (select s_vote yb_arg_1) q_71_s_I)
+                (select (select s_maxr yb_arg_3) q_71_s_I))
+              (select (select s_maxv yb_arg_3) q_71_s_I))
+            (not (select (select s_le yb_arg_2) (select (select s_maxr yb_arg_3) q_71_s_I)))
+            (forall ((q_74_s_R s_round) (q_75_s_V s_value))
+              (=>
+                (and
+                  (select (select (select (select s_vote yb_arg_1) q_71_s_I) q_74_s_R) q_75_s_V)
+                  (not (select (select s_le yb_arg_2) q_74_s_R)))
+                (select (select s_le q_74_s_R) (select (select s_maxr yb_arg_3) q_71_s_I)))))))
+      (=
+        s_one_5f_b_5f_msg_next
+        (store
+          s_one_5f_b_5f_msg
+          yb_arg_1
+          (store
+            (select s_one_5f_b_5f_msg yb_arg_1)
+            yb_arg_2
+            (store (select (select s_one_5f_b_5f_msg yb_arg_1) yb_arg_2) yb_arg_3 true))))
+      (forall ((q_79_s_N s_node) (q_80_s_R s_round))
+        (=
+          (select (select s_left_5f_round_next q_79_s_N) q_80_s_R)
+          (or
+            (select (select s_left_5f_round q_79_s_N) q_80_s_R)
+            (and (= q_79_s_N yb_arg_1) (not (select (select s_le yb_arg_2) q_80_s_R))))))
+      (=
+        s_joined_5f_round_next
+        (store s_joined_5f_round yb_arg_1 (store (select s_joined_5f_round yb_arg_1) yb_arg_2 true)))
+      (forall ((q_83_s_I s_inst) (q_84_s_R s_round) (q_85_s_V s_value) (q_86_s_Q s_quorum))
+        (=>
+          (and
+            (select (select s_member yb_arg_1) q_86_s_Q)
+            (not (select (select s_le yb_arg_2) q_84_s_R))
+            (not (select (select (select (select s_vote yb_arg_1) q_83_s_I) q_84_s_R) q_85_s_V)))
+          (=
+            (select
+              (select (select (select s_choosable_5f_node_next q_83_s_I) q_84_s_R) q_85_s_V)
+              q_86_s_Q)
+            yb_arg_1)))
+      (forall ((q_87_s_I s_inst) (q_88_s_R s_round) (q_89_s_V s_value) (q_90_s_Q s_quorum))
+        (=>
+          (not
+            (and
+              (select (select s_member yb_arg_1) q_90_s_Q)
+              (not (select (select s_le yb_arg_2) q_88_s_R))
+              (not (select (select (select (select s_vote yb_arg_1) q_87_s_I) q_88_s_R) q_89_s_V))))
+          (=
+            (select
+              (select (select (select s_choosable_5f_node_next q_87_s_I) q_88_s_R) q_89_s_V)
+              q_90_s_Q)
+            (select
+              (select (select (select s_choosable_5f_node q_87_s_I) q_88_s_R) q_89_s_V)
+              q_90_s_Q)))))
+    (= s_one_5f_a_next s_one_5f_a)
+    (= s_proposal_next s_proposal)
+    (= s_active_next s_active)
+    (= s_vote_next s_vote)
+    (= s_decision_next s_decision)
+    (= s_decision_5f_quorum_next s_decision_5f_quorum)))
+; action: receive_join_acks
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (not (= yb_arg_4 s_none))
+      (not (select s_active yb_arg_4))
+      (forall ((q_111_s_N s_node))
+        (=>
+          (select (select s_member q_111_s_N) yb_arg_5)
+          (select (select s_joined_5f_round q_111_s_N) yb_arg_4)))
+      (forall ((q_112_s_I s_inst))
+        (or
+          (and
+            (= (select (select s_maxr yb_arg_6) q_112_s_I) s_none)
+            (forall ((q_113_s_N s_node) (q_114_s_R s_round) (q_115_s_V s_value))
+              (not
+                (and
+                  (select (select s_member q_113_s_N) yb_arg_5)
+                  (not (select (select s_le yb_arg_4) q_114_s_R))
+                  (select (select (select (select s_vote q_113_s_N) q_112_s_I) q_114_s_R) q_115_s_V)))))
+          (and
+            (exists ((q_116_s_N s_node) (q_117_s_R s_round) (q_118_s_V s_value))
+              (and
+                (select (select s_member q_116_s_N) yb_arg_5)
+                (not (select (select s_le yb_arg_4) q_117_s_R))
+                (select (select (select (select s_vote q_116_s_N) q_112_s_I) q_117_s_R) q_118_s_V)
+                (= q_117_s_R (select (select s_maxr yb_arg_6) q_112_s_I))
+                (= q_118_s_V (select (select s_maxv yb_arg_6) q_112_s_I))))
+            (forall ((q_119_s_N s_node) (q_120_s_R s_round) (q_121_s_V s_value))
+              (=>
+                (and
+                  (select (select s_member q_119_s_N) yb_arg_5)
+                  (not (select (select s_le yb_arg_4) q_120_s_R))
+                  (select (select (select (select s_vote q_119_s_N) q_112_s_I) q_120_s_R) q_121_s_V))
+                (select (select s_le q_120_s_R) (select (select s_maxr yb_arg_6) q_112_s_I)))))))
+      (= s_active_next (store s_active yb_arg_4 true))
+      (ite
+        (forall ((q_123_s_I s_inst))
+          (not
+            (and
+              (not (= (select (select s_maxr yb_arg_6) q_123_s_I) s_none))
+              (= (select (select s_maxv yb_arg_6) q_123_s_I) s_stop))))
+        (forall ((q_124_s_I s_inst) (q_125_s_R s_round) (q_126_s_V s_value))
+          (=
+            (select (select (select s_proposal_next q_124_s_I) q_125_s_R) q_126_s_V)
+            (or
+              (select (select (select s_proposal q_124_s_I) q_125_s_R) q_126_s_V)
+              (and
+                (= q_125_s_R yb_arg_4)
+                (not (= (select (select s_maxr yb_arg_6) q_124_s_I) s_none))
+                (= q_126_s_V (select (select s_maxv yb_arg_6) q_124_s_I))))))
+        (and
+          (not (= (select (select s_maxr yb_arg_6) yb_arg_7) s_none))
+          (= (select (select s_maxv yb_arg_6) yb_arg_7) s_stop)
+          (forall ((q_127_s_I s_inst))
+            (=>
+              (and
+                (not (= (select (select s_maxr yb_arg_6) q_127_s_I) s_none))
+                (= (select (select s_maxv yb_arg_6) q_127_s_I) s_stop))
+              (select
+                (select s_le (select (select s_maxr yb_arg_6) q_127_s_I))
+                (select (select s_maxr yb_arg_6) yb_arg_7))))
+          (ite
+            (exists ((q_128_s_I s_inst))
+              (and
+                (not (select (select s_inst_5f_le q_128_s_I) yb_arg_7))
+                (not (= (select (select s_maxr yb_arg_6) q_128_s_I) s_none))
+                (not
+                  (select
+                    (select s_le (select (select s_maxr yb_arg_6) q_128_s_I))
+                    (select (select s_maxr yb_arg_6) yb_arg_7)))))
+            (forall ((q_129_s_I s_inst) (q_130_s_R s_round) (q_131_s_V s_value))
+              (=
+                (select (select (select s_proposal_next q_129_s_I) q_130_s_R) q_131_s_V)
+                (or
+                  (select (select (select s_proposal q_129_s_I) q_130_s_R) q_131_s_V)
+                  (and
+                    (= q_130_s_R yb_arg_4)
+                    (not (= (select (select s_maxr yb_arg_6) q_129_s_I) s_none))
+                    (= q_131_s_V (select (select s_maxv yb_arg_6) q_129_s_I))
+                    (not
+                      (or
+                        (= (select (select s_maxv yb_arg_6) q_129_s_I) s_stop)
+                        (and
+                          (not (select (select s_inst_5f_le q_129_s_I) yb_arg_7))
+                          (not
+                            (select
+                              (select s_le (select (select s_maxr yb_arg_6) yb_arg_7))
+                              (select (select s_maxr yb_arg_6) q_129_s_I))))))))))
+            (forall ((q_132_s_I s_inst) (q_133_s_R s_round) (q_134_s_V s_value))
+              (=
+                (select (select (select s_proposal_next q_132_s_I) q_133_s_R) q_134_s_V)
+                (or
+                  (select (select (select s_proposal q_132_s_I) q_133_s_R) q_134_s_V)
+                  (and
+                    (= q_133_s_R yb_arg_4)
+                    (not (= (select (select s_maxr yb_arg_6) q_132_s_I) s_none))
+                    (= q_134_s_V (select (select s_maxv yb_arg_6) q_132_s_I))
+                    (not
+                      (or
+                        (and
+                          (not (= q_132_s_I yb_arg_7))
+                          (= (select (select s_maxv yb_arg_6) q_132_s_I) s_stop))
+                        (not (select (select s_inst_5f_le q_132_s_I) yb_arg_7))))))))))))
+    (= s_one_5f_a_next s_one_5f_a)
+    (= s_one_5f_b_5f_msg_next s_one_5f_b_5f_msg)
+    (= s_left_5f_round_next s_left_5f_round)
+    (= s_joined_5f_round_next s_joined_5f_round)
+    (= s_vote_next s_vote)
+    (= s_decision_next s_decision)
+    (= s_decision_5f_quorum_next s_decision_5f_quorum)
+    (= s_choosable_5f_node_next s_choosable_5f_node)))
+; action: propose
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (forall ((q_161_s_V s_value) (q_162_s_I s_inst))
+      (and
+        (not (= yb_arg_8 s_none))
+        (select s_active yb_arg_8)
+        (not (select (select (select s_proposal yb_arg_9) yb_arg_8) q_161_s_V))
+        (not
+          (and
+            (not (select (select s_inst_5f_le yb_arg_9) q_162_s_I))
+            (select (select (select s_proposal q_162_s_I) yb_arg_8) s_stop)))
+        (not
+          (and
+            (not (select (select s_inst_5f_le q_162_s_I) yb_arg_9))
+            (select (select (select s_proposal q_162_s_I) yb_arg_8) q_161_s_V)
+            (= yb_arg_10 s_stop)))
+        (forall ((q_163_s_I s_inst) (q_164_s_R s_round) (q_165_s_V s_value))
+          (=
+            (select (select (select s_proposal_next q_163_s_I) q_164_s_R) q_165_s_V)
+            (or
+              (select (select (select s_proposal q_163_s_I) q_164_s_R) q_165_s_V)
+              (and (= q_163_s_I yb_arg_9) (= q_164_s_R yb_arg_8) (= q_165_s_V yb_arg_10)))))))
+    (= s_one_5f_a_next s_one_5f_a)
+    (= s_one_5f_b_5f_msg_next s_one_5f_b_5f_msg)
+    (= s_left_5f_round_next s_left_5f_round)
+    (= s_joined_5f_round_next s_joined_5f_round)
+    (= s_active_next s_active)
+    (= s_vote_next s_vote)
+    (= s_decision_next s_decision)
+    (= s_decision_5f_quorum_next s_decision_5f_quorum)
+    (= s_choosable_5f_node_next s_choosable_5f_node)))
+; action: cast_vote
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (not (= yb_arg_13 s_none))
+      (not (select (select s_left_5f_round yb_arg_11) yb_arg_13))
+      (select (select (select s_proposal yb_arg_14) yb_arg_13) yb_arg_12)
+      (=
+        s_vote_next
+        (store
+          s_vote
+          yb_arg_11
+          (store
+            (select s_vote yb_arg_11)
+            yb_arg_14
+            (store
+              (select (select s_vote yb_arg_11) yb_arg_14)
+              yb_arg_13
+              (store (select (select (select s_vote yb_arg_11) yb_arg_14) yb_arg_13) yb_arg_12 true))))))
+    (= s_one_5f_a_next s_one_5f_a)
+    (= s_one_5f_b_5f_msg_next s_one_5f_b_5f_msg)
+    (= s_left_5f_round_next s_left_5f_round)
+    (= s_joined_5f_round_next s_joined_5f_round)
+    (= s_proposal_next s_proposal)
+    (= s_active_next s_active)
+    (= s_decision_next s_decision)
+    (= s_decision_5f_quorum_next s_decision_5f_quorum)
+    (= s_choosable_5f_node_next s_choosable_5f_node)))
+; action: decide
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (forall ((q_226_s_N s_node))
+      (and
+        (not (= yb_arg_16 s_none))
+        (=>
+          (select (select s_member q_226_s_N) yb_arg_18)
+          (select (select (select (select s_vote q_226_s_N) yb_arg_19) yb_arg_16) yb_arg_17))
+        (forall ((q_227_s_N s_node) (q_228_s_I s_inst) (q_229_s_R s_round) (q_230_s_V s_value))
+          (=
+            (select
+              (select (select (select s_decision_next q_227_s_N) q_228_s_I) q_229_s_R)
+              q_230_s_V)
+            (or
+              (select (select (select (select s_decision q_227_s_N) q_228_s_I) q_229_s_R) q_230_s_V)
+              (and
+                (= q_227_s_N yb_arg_15)
+                (= q_228_s_I yb_arg_19)
+                (= q_229_s_R yb_arg_16)
+                (= q_230_s_V yb_arg_17)))))
+        (forall ((q_231_s_I s_inst) (q_232_s_R s_round) (q_233_s_V s_value))
+          (=>
+            (not (and (= q_231_s_I yb_arg_19) (= q_232_s_R yb_arg_16) (= q_233_s_V yb_arg_17)))
+            (=
+              (select (select (select s_decision_5f_quorum_next q_231_s_I) q_232_s_R) q_233_s_V)
+              (select (select (select s_decision_5f_quorum q_231_s_I) q_232_s_R) q_233_s_V))))
+        (=
+          (select (select (select s_decision_5f_quorum_next yb_arg_19) yb_arg_16) yb_arg_17)
+          yb_arg_18)))
+    (= s_one_5f_a_next s_one_5f_a)
+    (= s_one_5f_b_5f_msg_next s_one_5f_b_5f_msg)
+    (= s_left_5f_round_next s_left_5f_round)
+    (= s_joined_5f_round_next s_joined_5f_round)
+    (= s_proposal_next s_proposal)
+    (= s_active_next s_active)
+    (= s_vote_next s_vote)
+    (= s_choosable_5f_node_next s_choosable_5f_node)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_R s_round)) (not (select s_one_5f_a q_1_s_R)))
+      (forall ((q_2_s_N s_node) (q_3_s_R1 s_round) (q_4_s_M s_votemap))
+        (not (select (select (select s_one_5f_b_5f_msg q_2_s_N) q_3_s_R1) q_4_s_M)))
+      (forall ((q_5_s_N s_node) (q_6_s_R s_round))
+        (not (select (select s_left_5f_round q_5_s_N) q_6_s_R)))
+      (forall ((q_7_s_N s_node) (q_8_s_R s_round))
+        (not (select (select s_joined_5f_round q_7_s_N) q_8_s_R)))
+      (forall ((q_9_s_I s_inst) (q_10_s_R s_round) (q_11_s_V s_value))
+        (not (select (select (select s_proposal q_9_s_I) q_10_s_R) q_11_s_V)))
+      (forall ((q_12_s_R s_round)) (not (select s_active q_12_s_R)))
+      (forall ((q_13_s_N s_node) (q_14_s_I s_inst) (q_15_s_R s_round) (q_16_s_V s_value))
+        (not (select (select (select (select s_vote q_13_s_N) q_14_s_I) q_15_s_R) q_16_s_V)))
+      (forall ((q_17_s_N s_node) (q_18_s_I s_inst) (q_19_s_R s_round) (q_20_s_V s_value))
+        (not (select (select (select (select s_decision q_17_s_N) q_18_s_I) q_19_s_R) q_20_s_V)))
+      (forall ((q_21_s_X s_round)) (select (select s_le q_21_s_X) q_21_s_X))
+      (forall ((q_22_s_X s_round) (q_23_s_Y s_round) (q_24_s_Z s_round))
+        (=>
+          (and (select (select s_le q_22_s_X) q_23_s_Y) (select (select s_le q_23_s_Y) q_24_s_Z))
+          (select (select s_le q_22_s_X) q_24_s_Z)))
+      (forall ((q_25_s_X s_round) (q_26_s_Y s_round))
+        (=>
+          (and (select (select s_le q_25_s_X) q_26_s_Y) (select (select s_le q_26_s_Y) q_25_s_X))
+          (= q_25_s_X q_26_s_Y)))
+      (forall ((q_27_s_X s_round) (q_28_s_Y s_round))
+        (or (select (select s_le q_27_s_X) q_28_s_Y) (select (select s_le q_28_s_Y) q_27_s_X)))
+      (forall ((q_29_s_X s_inst)) (select (select s_inst_5f_le q_29_s_X) q_29_s_X))
+      (forall ((q_30_s_X s_inst) (q_31_s_Y s_inst) (q_32_s_Z s_inst))
+        (=>
+          (and
+            (select (select s_inst_5f_le q_30_s_X) q_31_s_Y)
+            (select (select s_inst_5f_le q_31_s_Y) q_32_s_Z))
+          (select (select s_inst_5f_le q_30_s_X) q_32_s_Z)))
+      (forall ((q_33_s_X s_inst) (q_34_s_Y s_inst))
+        (=>
+          (and
+            (select (select s_inst_5f_le q_33_s_X) q_34_s_Y)
+            (select (select s_inst_5f_le q_34_s_Y) q_33_s_X))
+          (= q_33_s_X q_34_s_Y)))
+      (forall ((q_35_s_X s_inst) (q_36_s_Y s_inst))
+        (or
+          (select (select s_inst_5f_le q_35_s_X) q_36_s_Y)
+          (select (select s_inst_5f_le q_36_s_Y) q_35_s_X)))
+      (forall ((q_37_s_Q1 s_quorum) (q_38_s_Q2 s_quorum))
+        (exists ((q_39_s_N s_node))
+          (and
+            (select (select s_member q_39_s_N) q_37_s_Q1)
+            (select (select s_member q_39_s_N) q_38_s_Q2)))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4 yb_pick_5)
+        (not (and (or yb_pick_0 yb_pick_1 yb_pick_2) (or yb_pick_3 yb_pick_4 yb_pick_5)))
+        (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+        (not (and yb_pick_1 yb_pick_2))
+        (not (and yb_pick_3 (or yb_pick_4 yb_pick_5)))
+        (not (and yb_pick_4 yb_pick_5)))
+      (= s_none_next s_none)
+      (= s_le_next s_le)
+      (= s_inst_5f_le_next s_inst_5f_le)
+      (= s_stop_next s_stop)
+      (= s_member_next s_member)
+      (= s_maxr_next s_maxr)
+      (= s_maxv_next s_maxv)
+      (forall ((q_21_s_X s_round)) (select (select s_le q_21_s_X) q_21_s_X))
+      (forall ((q_22_s_X s_round) (q_23_s_Y s_round) (q_24_s_Z s_round))
+        (=>
+          (and (select (select s_le q_22_s_X) q_23_s_Y) (select (select s_le q_23_s_Y) q_24_s_Z))
+          (select (select s_le q_22_s_X) q_24_s_Z)))
+      (forall ((q_25_s_X s_round) (q_26_s_Y s_round))
+        (=>
+          (and (select (select s_le q_25_s_X) q_26_s_Y) (select (select s_le q_26_s_Y) q_25_s_X))
+          (= q_25_s_X q_26_s_Y)))
+      (forall ((q_27_s_X s_round) (q_28_s_Y s_round))
+        (or (select (select s_le q_27_s_X) q_28_s_Y) (select (select s_le q_28_s_Y) q_27_s_X)))
+      (forall ((q_29_s_X s_inst)) (select (select s_inst_5f_le q_29_s_X) q_29_s_X))
+      (forall ((q_30_s_X s_inst) (q_31_s_Y s_inst) (q_32_s_Z s_inst))
+        (=>
+          (and
+            (select (select s_inst_5f_le q_30_s_X) q_31_s_Y)
+            (select (select s_inst_5f_le q_31_s_Y) q_32_s_Z))
+          (select (select s_inst_5f_le q_30_s_X) q_32_s_Z)))
+      (forall ((q_33_s_X s_inst) (q_34_s_Y s_inst))
+        (=>
+          (and
+            (select (select s_inst_5f_le q_33_s_X) q_34_s_Y)
+            (select (select s_inst_5f_le q_34_s_Y) q_33_s_X))
+          (= q_33_s_X q_34_s_Y)))
+      (forall ((q_35_s_X s_inst) (q_36_s_Y s_inst))
+        (or
+          (select (select s_inst_5f_le q_35_s_X) q_36_s_Y)
+          (select (select s_inst_5f_le q_36_s_Y) q_35_s_X)))
+      (forall ((q_37_s_Q1 s_quorum) (q_38_s_Q2 s_quorum))
+        (exists ((q_39_s_N s_node))
+          (and
+            (select (select s_member q_39_s_N) q_37_s_Q1)
+            (select (select s_member q_39_s_N) q_38_s_Q2))))
+      (forall ((q_21_s_X s_round)) (select (select s_le q_21_s_X) q_21_s_X))
+      (forall ((q_22_s_X s_round) (q_23_s_Y s_round) (q_24_s_Z s_round))
+        (=>
+          (and (select (select s_le q_22_s_X) q_23_s_Y) (select (select s_le q_23_s_Y) q_24_s_Z))
+          (select (select s_le q_22_s_X) q_24_s_Z)))
+      (forall ((q_25_s_X s_round) (q_26_s_Y s_round))
+        (=>
+          (and (select (select s_le q_25_s_X) q_26_s_Y) (select (select s_le q_26_s_Y) q_25_s_X))
+          (= q_25_s_X q_26_s_Y)))
+      (forall ((q_27_s_X s_round) (q_28_s_Y s_round))
+        (or (select (select s_le q_27_s_X) q_28_s_Y) (select (select s_le q_28_s_Y) q_27_s_X)))
+      (forall ((q_29_s_X s_inst)) (select (select s_inst_5f_le q_29_s_X) q_29_s_X))
+      (forall ((q_30_s_X s_inst) (q_31_s_Y s_inst) (q_32_s_Z s_inst))
+        (=>
+          (and
+            (select (select s_inst_5f_le q_30_s_X) q_31_s_Y)
+            (select (select s_inst_5f_le q_31_s_Y) q_32_s_Z))
+          (select (select s_inst_5f_le q_30_s_X) q_32_s_Z)))
+      (forall ((q_33_s_X s_inst) (q_34_s_Y s_inst))
+        (=>
+          (and
+            (select (select s_inst_5f_le q_33_s_X) q_34_s_Y)
+            (select (select s_inst_5f_le q_34_s_Y) q_33_s_X))
+          (= q_33_s_X q_34_s_Y)))
+      (forall ((q_35_s_X s_inst) (q_36_s_Y s_inst))
+        (or
+          (select (select s_inst_5f_le q_35_s_X) q_36_s_Y)
+          (select (select s_inst_5f_le q_36_s_Y) q_35_s_X)))
+      (forall ((q_37_s_Q1 s_quorum) (q_38_s_Q2 s_quorum))
+        (exists ((q_39_s_N s_node))
+          (and
+            (select (select s_member q_39_s_N) q_37_s_Q1)
+            (select (select s_member q_39_s_N) q_38_s_Q2)))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_254_s_N1 s_node) (q_255_s_N2 s_node) (q_256_s_I s_inst) (q_257_s_R1 s_round) (q_258_s_R2 s_round) (q_259_s_V1 s_value) (q_260_s_V2 s_value))
+        (=>
+          (and
+            (select
+              (select (select (select s_decision q_254_s_N1) q_256_s_I) q_257_s_R1)
+              q_259_s_V1)
+            (select
+              (select (select (select s_decision q_255_s_N2) q_256_s_I) q_258_s_R2)
+              q_260_s_V2))
+          (= q_259_s_V1 q_260_s_V2)))
+      (forall ((q_261_s_V s_value))
+        (forall ((q_262_s_N1 s_node) (q_263_s_N2 s_node) (q_264_s_I1 s_inst) (q_265_s_I2 s_inst) (q_266_s_R1 s_round) (q_267_s_R2 s_round))
+          (=>
+            (and
+              (select (select (select (select s_decision q_262_s_N1) q_264_s_I1) q_266_s_R1) s_stop)
+              (not (select (select s_inst_5f_le q_265_s_I2) q_264_s_I1)))
+            (not
+              (select
+                (select (select (select s_decision q_263_s_N2) q_265_s_I2) q_267_s_R2)
+                q_261_s_V))))))
+    :invar-property
+    0))

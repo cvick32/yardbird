@@ -1,0 +1,228 @@
+; Generated offline from mypyvy/examples/misc/indigo_tournament.pyv
+; Source SHA-256: e6ce99909b6e6d5ab2c2d26835fdc9ff1ddfe064e7a4f103e56e6491779f5349
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; No safety annotation; checking all declared invariants as properties.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_player 0)
+(declare-sort s_tournament 0)
+(declare-fun s_capacity () Int)
+(declare-fun s_capacity_next () Int)
+(declare-fun s_enrolled () (Array s_player (Array s_tournament Bool)))
+(declare-fun s_enrolled_next () (Array s_player (Array s_tournament Bool)))
+(declare-fun s_isPlayer () (Array s_player Bool))
+(declare-fun s_isPlayer_next () (Array s_player Bool))
+(declare-fun s_isTournament () (Array s_tournament Bool))
+(declare-fun s_isTournament_next () (Array s_tournament Bool))
+(declare-fun s_active () (Array s_tournament Bool))
+(declare-fun s_active_next () (Array s_tournament Bool))
+(declare-fun s_participant () (Array s_player (Array s_tournament Bool)))
+(declare-fun s_participant_next () (Array s_player (Array s_tournament Bool)))
+(declare-fun s_budget () (Array s_player Int))
+(declare-fun s_budget_next () (Array s_player Int))
+(declare-fun s_nrPlayers () (Array s_tournament Int))
+(declare-fun s_nrPlayers_next () (Array s_tournament Int))
+(declare-fun yb_arg_0 () s_player)
+(declare-fun yb_arg_1 () s_player)
+(declare-fun yb_arg_2 () s_tournament)
+(declare-fun yb_arg_3 () s_tournament)
+(declare-fun yb_arg_4 () s_player)
+(declare-fun yb_arg_5 () s_tournament)
+(declare-fun yb_arg_6 () s_tournament)
+(declare-fun yb_arg_7 () s_tournament)
+(declare-fun yb_arg_8 () s_player)
+(declare-fun yb_arg_9 () Int)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+; source symbol: capacity
+(define-fun link_0 () Int (! s_capacity :next s_capacity_next))
+; source symbol: enrolled
+(define-fun link_1 () (Array s_player (Array s_tournament Bool)) (! s_enrolled :next s_enrolled_next))
+; source symbol: isPlayer
+(define-fun link_2 () (Array s_player Bool) (! s_isPlayer :next s_isPlayer_next))
+; source symbol: isTournament
+(define-fun link_3 () (Array s_tournament Bool) (! s_isTournament :next s_isTournament_next))
+; source symbol: active
+(define-fun link_4 () (Array s_tournament Bool) (! s_active :next s_active_next))
+; source symbol: participant
+(define-fun link_5 () (Array s_player (Array s_tournament Bool)) (! s_participant :next s_participant_next))
+; source symbol: budget
+(define-fun link_6 () (Array s_player Int) (! s_budget :next s_budget_next))
+; source symbol: nrPlayers
+(define-fun link_7 () (Array s_tournament Int) (! s_nrPlayers :next s_nrPlayers_next))
+; action: addPlayer
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (= s_isPlayer_next (store s_isPlayer yb_arg_0 true))
+    (= s_enrolled_next s_enrolled)
+    (= s_isTournament_next s_isTournament)
+    (= s_active_next s_active)
+    (= s_participant_next s_participant)
+    (= s_budget_next s_budget)
+    (= s_nrPlayers_next s_nrPlayers)))
+; action: removePlayer
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (forall ((q_21_s_T s_tournament)) (not (select (select s_enrolled yb_arg_1) q_21_s_T)))
+      (= s_isPlayer_next (store s_isPlayer yb_arg_1 false)))
+    (= s_enrolled_next s_enrolled)
+    (= s_isTournament_next s_isTournament)
+    (= s_active_next s_active)
+    (= s_participant_next s_participant)
+    (= s_budget_next s_budget)
+    (= s_nrPlayers_next s_nrPlayers)))
+; action: addTournament
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (= s_isTournament_next (store s_isTournament yb_arg_2 true))
+    (= s_enrolled_next s_enrolled)
+    (= s_isPlayer_next s_isPlayer)
+    (= s_active_next s_active)
+    (= s_participant_next s_participant)
+    (= s_budget_next s_budget)
+    (= s_nrPlayers_next s_nrPlayers)))
+; action: removeTournament
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and
+      (forall ((q_42_s_P s_player)) (not (select (select s_enrolled q_42_s_P) yb_arg_3)))
+      (= s_isTournament_next (store s_isTournament yb_arg_3 false)))
+    (= s_enrolled_next s_enrolled)
+    (= s_isPlayer_next s_isPlayer)
+    (= s_active_next s_active)
+    (= s_participant_next s_participant)
+    (= s_budget_next s_budget)
+    (= s_nrPlayers_next s_nrPlayers)))
+; action: enrollTournament
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (> (select s_budget yb_arg_4) 0)
+      (select s_isPlayer yb_arg_4)
+      (select s_isTournament yb_arg_5)
+      (< (+ (select s_nrPlayers yb_arg_5) 1) s_capacity)
+      (not (select s_active yb_arg_5))
+      (=
+        s_enrolled_next
+        (store s_enrolled yb_arg_4 (store (select s_enrolled yb_arg_4) yb_arg_5 true)))
+      (=
+        s_participant_next
+        (store s_participant yb_arg_4 (store (select s_participant yb_arg_4) yb_arg_5 false)))
+      (= s_nrPlayers_next (store s_nrPlayers yb_arg_5 (+ (select s_nrPlayers yb_arg_5) 1)))
+      (= s_budget_next (store s_budget yb_arg_4 (- (select s_budget yb_arg_4) 1))))
+    (= s_isPlayer_next s_isPlayer)
+    (= s_isTournament_next s_isTournament)
+    (= s_active_next s_active)))
+; action: beginTournament
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (and
+      (>= (select s_nrPlayers yb_arg_6) 1)
+      (= s_active_next (store s_active yb_arg_6 true))
+      (forall ((q_65_s_P s_player) (q_66_s_T s_tournament))
+        (=
+          (select (select s_participant_next q_65_s_P) q_66_s_T)
+          (or (select (select s_participant q_65_s_P) q_66_s_T) (= q_66_s_T yb_arg_6)))))
+    (= s_enrolled_next s_enrolled)
+    (= s_isPlayer_next s_isPlayer)
+    (= s_isTournament_next s_isTournament)
+    (= s_budget_next s_budget)
+    (= s_nrPlayers_next s_nrPlayers)))
+; action: endTournament
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (= s_active_next (store s_active yb_arg_7 false))
+    (= s_enrolled_next s_enrolled)
+    (= s_isPlayer_next s_isPlayer)
+    (= s_isTournament_next s_isTournament)
+    (= s_participant_next s_participant)
+    (= s_budget_next s_budget)
+    (= s_nrPlayers_next s_nrPlayers)))
+; action: addFunds
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (and
+      (>= yb_arg_9 0)
+      (= s_budget_next (store s_budget yb_arg_8 (+ (select s_budget yb_arg_8) yb_arg_9))))
+    (= s_enrolled_next s_enrolled)
+    (= s_isPlayer_next s_isPlayer)
+    (= s_isTournament_next s_isTournament)
+    (= s_active_next s_active)
+    (= s_participant_next s_participant)
+    (= s_nrPlayers_next s_nrPlayers)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_P s_player) (q_2_s_T s_tournament))
+        (not (select (select s_enrolled q_1_s_P) q_2_s_T)))
+      (forall ((q_3_s_P s_player)) (not (select s_isPlayer q_3_s_P)))
+      (forall ((q_4_s_T s_tournament)) (not (select s_isTournament q_4_s_T)))
+      (forall ((q_5_s_T s_tournament)) (not (select s_active q_5_s_T)))
+      (forall ((q_6_s_P s_player) (q_7_s_T s_tournament))
+        (not (select (select s_participant q_6_s_P) q_7_s_T)))
+      (forall ((q_8_s_P s_player)) (= (select s_budget q_8_s_P) 0))
+      (forall ((q_9_s_T s_tournament)) (= (select s_nrPlayers q_9_s_T) 0))
+      (> s_capacity 0))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (=> yb_pick_6 action_6)
+        (=> yb_pick_7 action_7)
+        (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6 yb_pick_7)
+        (not
+          (and
+            (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3)
+            (or yb_pick_4 yb_pick_5 yb_pick_6 yb_pick_7)))
+        (not (and (or yb_pick_0 yb_pick_1) (or yb_pick_2 yb_pick_3)))
+        (not (and yb_pick_0 yb_pick_1))
+        (not (and yb_pick_2 yb_pick_3))
+        (not (and (or yb_pick_4 yb_pick_5) (or yb_pick_6 yb_pick_7)))
+        (not (and yb_pick_4 yb_pick_5))
+        (not (and yb_pick_6 yb_pick_7)))
+      (= s_capacity_next s_capacity)
+      (> s_capacity 0)
+      (> s_capacity 0))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_94_s_P s_player) (q_95_s_T s_tournament))
+        (=>
+          (select (select s_enrolled q_94_s_P) q_95_s_T)
+          (and (select s_isPlayer q_94_s_P) (select s_isTournament q_95_s_T))))
+      (forall ((q_96_s_P s_player)) (>= (select s_budget q_96_s_P) 0))
+      (forall ((q_97_s_T s_tournament)) (<= (select s_nrPlayers q_97_s_T) s_capacity))
+      (forall ((q_98_s_T s_tournament))
+        (=> (select s_active q_98_s_T) (>= (select s_nrPlayers q_98_s_T) 1)))
+      (forall ((q_99_s_T s_tournament) (q_100_s_P s_player))
+        (=>
+          (and (select s_active q_99_s_T) (select (select s_enrolled q_100_s_P) q_99_s_T))
+          (select (select s_participant q_100_s_P) q_99_s_T)))
+      (forall ((q_101_s_T s_tournament)) (>= (select s_nrPlayers q_101_s_T) 0)))
+    :invar-property
+    0))

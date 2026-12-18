@@ -1,0 +1,725 @@
+; Generated offline from cubicle/examples/challenges/crash3_mcmt.cub
+; Source SHA-256: bbfe1c24519047a77feb886b8889fd6624fb0fcb32919629c5ef7a1f67f10510
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Process witnesses form an uninterpreted sort with injective integer rank; stored proc values are integers and may lie outside its image.
+; First-order encoding admits infinite domains; no finiteness axiom is added.
+; Action and unsafe parameters are distinct. Init parameters need not be distinct.
+; Updates are simultaneous; the last case branch is unconditional.
+(declare-sort Proc 0)
+(declare-fun s_Round () Int)
+(declare-fun s_Round_next () Int)
+(declare-fun s_Estimate () (Array Proc Bool))
+(declare-fun s_Estimate_next () (Array Proc Bool))
+(declare-fun s_State () (Array Proc Bool))
+(declare-fun s_State_next () (Array Proc Bool))
+(declare-fun s_Coord () (Array Proc Bool))
+(declare-fun s_Coord_next () (Array Proc Bool))
+(declare-fun s_ACoord () (Array Proc Bool))
+(declare-fun s_ACoord_next () (Array Proc Bool))
+(declare-fun s_Done () (Array Proc Bool))
+(declare-fun s_Done_next () (Array Proc Bool))
+(declare-fun s_Request () Bool)
+(declare-fun s_Request_next () Bool)
+(declare-fun s_DecisionValue () (Array Proc Bool))
+(declare-fun s_DecisionValue_next () (Array Proc Bool))
+(declare-fun s_Faulty () (Array Proc Bool))
+(declare-fun s_Faulty_next () (Array Proc Bool))
+(declare-fun s_Received () (Array Proc Bool))
+(declare-fun s_Received_next () (Array Proc Bool))
+(declare-fun s_Nack () (Array Proc Bool))
+(declare-fun s_Nack_next () (Array Proc Bool))
+(declare-fun yb_arg_0 () Proc)
+(declare-fun yb_arg_1 () Proc)
+(declare-fun yb_arg_2 () Proc)
+(declare-fun yb_arg_3 () Proc)
+(declare-fun yb_arg_4 () Proc)
+(declare-fun yb_arg_5 () Proc)
+(declare-fun yb_arg_6 () Proc)
+(declare-fun yb_arg_7 () Proc)
+(declare-fun yb_arg_8 () Proc)
+(declare-fun yb_arg_9 () Proc)
+(declare-fun yb_arg_10 () Proc)
+(declare-fun yb_arg_11 () Proc)
+(declare-fun yb_arg_12 () Proc)
+(declare-fun yb_arg_13 () Proc)
+(declare-fun yb_arg_14 () Proc)
+(declare-fun yb_arg_15 () Proc)
+(declare-fun yb_arg_16 () Proc)
+(declare-fun yb_arg_17 () Proc)
+(declare-fun yb_arg_18 () Proc)
+(declare-fun yb_arg_19 () Proc)
+(declare-fun yb_arg_20 () Proc)
+(declare-fun yb_arg_21 () Proc)
+(declare-fun yb_arg_22 () Proc)
+(declare-fun yb_arg_23 () Proc)
+(declare-fun yb_arg_24 () Proc)
+(declare-fun yb_arg_25 () Proc)
+(declare-fun yb_arg_26 () Proc)
+(declare-fun yb_arg_27 () Proc)
+(declare-fun yb_arg_28 () Proc)
+(declare-fun yb_arg_29 () Proc)
+(declare-fun yb_arg_30 () Proc)
+(declare-fun yb_arg_31 () Proc)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+(declare-fun yb_pick_8 () Bool)
+(declare-fun yb_pick_9 () Bool)
+(declare-fun yb_pick_10 () Bool)
+(declare-fun yb_pick_11 () Bool)
+(declare-fun yb_pick_12 () Bool)
+(declare-fun yb_pick_13 () Bool)
+(declare-fun yb_pick_14 () Bool)
+(declare-fun yb_pick_15 () Bool)
+(declare-fun yb_pick_16 () Bool)
+(declare-fun yb_pick_17 () Bool)
+(declare-fun yb_pick_18 () Bool)
+(declare-fun yb_pick_19 () Bool)
+(declare-fun yb_pick_20 () Bool)
+(declare-fun yb_pick_21 () Bool)
+; source symbol: Round
+(define-fun link_0 () Int (! s_Round :next s_Round_next))
+; source symbol: Estimate
+(define-fun link_1 () (Array Proc Bool) (! s_Estimate :next s_Estimate_next))
+; source symbol: State
+(define-fun link_2 () (Array Proc Bool) (! s_State :next s_State_next))
+; source symbol: Coord
+(define-fun link_3 () (Array Proc Bool) (! s_Coord :next s_Coord_next))
+; source symbol: ACoord
+(define-fun link_4 () (Array Proc Bool) (! s_ACoord :next s_ACoord_next))
+; source symbol: Done
+(define-fun link_5 () (Array Proc Bool) (! s_Done :next s_Done_next))
+; source symbol: Request
+(define-fun link_6 () Bool (! s_Request :next s_Request_next))
+; source symbol: DecisionValue
+(define-fun link_7 () (Array Proc Bool) (! s_DecisionValue :next s_DecisionValue_next))
+; source symbol: Faulty
+(define-fun link_8 () (Array Proc Bool) (! s_Faulty :next s_Faulty_next))
+; source symbol: Received
+(define-fun link_9 () (Array Proc Bool) (! s_Received :next s_Received_next))
+; source symbol: Nack
+(define-fun link_10 () (Array Proc Bool) (! s_Nack :next s_Nack_next))
+; action: t1
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (not (= yb_arg_0 yb_arg_1))
+    (and
+      (= s_Round 1)
+      (and
+        (= (select s_Done yb_arg_0) false)
+        (and (= (select s_State yb_arg_0) false) (= (select s_Coord yb_arg_1) true))))
+    (= s_Request_next true)
+    (= s_Done_next (store s_Done yb_arg_0 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t2
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (not (= yb_arg_2 yb_arg_3))
+    (and
+      (= s_Round 1)
+      (and
+        (= (select s_Done yb_arg_2) false)
+        (and (= (select s_State yb_arg_2) false) (= (select s_Coord yb_arg_3) true))))
+    (= s_Faulty_next (store s_Faulty yb_arg_2 true))
+    (= s_Done_next (store s_Done yb_arg_2 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t3
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (= s_Round 1)
+      (and
+        (= (select s_Done yb_arg_4) false)
+        (and (= (select s_State yb_arg_4) false) (= (select s_Coord yb_arg_4) true))))
+    (= s_Request_next true)
+    (= s_Done_next (store s_Done yb_arg_4 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t4
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and
+      (= s_Round 1)
+      (and
+        (= s_Request true)
+        (and
+          (= (select s_Done yb_arg_5) true)
+          (and
+            (= (select s_Coord yb_arg_5) true)
+            (forall ((q_14_s_j Proc))
+              (=> (not (= q_14_s_j yb_arg_5)) (= (select s_Done q_14_s_j) true)))))))
+    (= s_Round_next 2)
+    (forall ((q_15_s_j Proc)) (= (select s_Done_next q_15_s_j) false))
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t5
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (= s_Round 1)
+      (and
+        (= s_Request false)
+        (and
+          (= (select s_Done yb_arg_6) true)
+          (and
+            (= (select s_Coord yb_arg_6) true)
+            (forall ((q_17_s_j Proc))
+              (=> (not (= q_17_s_j yb_arg_6)) (= (select s_Done q_17_s_j) true)))))))
+    (= s_Coord_next (store s_Coord yb_arg_6 false))
+    (= s_ACoord_next (store s_ACoord yb_arg_6 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Done_next s_Done)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t6
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (not (= yb_arg_7 yb_arg_8))
+    (and
+      (= s_Round 2)
+      (and
+        (= (select s_Done yb_arg_7) false)
+        (and (= (select s_State yb_arg_7) false) (= (select s_Coord yb_arg_8) true))))
+    (= s_Estimate_next (store s_Estimate yb_arg_7 (select s_Estimate yb_arg_8)))
+    (= s_Done_next (store s_Done yb_arg_7 true))
+    (= s_Received_next (store s_Received yb_arg_7 true))
+    (= s_Round_next s_Round)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Nack_next s_Nack)))
+; action: t7
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (not (= yb_arg_9 yb_arg_10))
+    (and
+      (= s_Round 2)
+      (and
+        (= (select s_Done yb_arg_9) false)
+        (and (= (select s_State yb_arg_9) false) (= (select s_Coord yb_arg_10) true))))
+    (= s_Done_next (store s_Done yb_arg_9 true))
+    (= s_Faulty_next (store s_Faulty yb_arg_10 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t8
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (and
+      (= s_Round 2)
+      (and
+        (= (select s_Done yb_arg_11) false)
+        (and (= (select s_State yb_arg_11) false) (= (select s_Coord yb_arg_11) true))))
+    (= s_Done_next (store s_Done yb_arg_11 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t9
+(define-fun .yb_pick_8 () Bool (! yb_pick_8 :action 0))
+(define-fun action_8 () Bool
+  (and
+    (and
+      (= s_Round 2)
+      (and
+        (= (select s_Done yb_arg_12) true)
+        (and
+          (= (select s_Coord yb_arg_12) true)
+          (forall ((q_32_s_j Proc))
+            (=> (not (= q_32_s_j yb_arg_12)) (= (select s_Done q_32_s_j) true))))))
+    (= s_Round_next 3)
+    (forall ((q_33_s_j Proc)) (= (select s_Done_next q_33_s_j) false))
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t10
+(define-fun .yb_pick_9 () Bool (! yb_pick_9 :action 0))
+(define-fun action_9 () Bool
+  (and
+    (not (= yb_arg_13 yb_arg_14))
+    (and
+      (= s_Round 3)
+      (and
+        (= (select s_State yb_arg_13) false)
+        (and
+          (= (select s_Done yb_arg_13) false)
+          (and (= (select s_Received yb_arg_13) false) (= (select s_Coord yb_arg_14) true)))))
+    (= s_Done_next (store s_Done yb_arg_13 true))
+    (= s_Nack_next (store s_Nack yb_arg_14 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)))
+; action: t11
+(define-fun .yb_pick_10 () Bool (! yb_pick_10 :action 0))
+(define-fun action_10 () Bool
+  (and
+    (not (= yb_arg_15 yb_arg_16))
+    (and
+      (= s_Round 3)
+      (and
+        (= (select s_State yb_arg_15) false)
+        (and
+          (= (select s_Done yb_arg_15) false)
+          (and (= (select s_Received yb_arg_15) false) (= (select s_Coord yb_arg_16) true)))))
+    (= s_Faulty_next (store s_Faulty yb_arg_15 true))
+    (= s_Done_next (store s_Done yb_arg_15 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t12
+(define-fun .yb_pick_11 () Bool (! yb_pick_11 :action 0))
+(define-fun action_11 () Bool
+  (and
+    (not (= yb_arg_17 yb_arg_18))
+    (and
+      (= s_Round 3)
+      (and
+        (= (select s_State yb_arg_17) false)
+        (and
+          (= (select s_Done yb_arg_17) false)
+          (and (= (select s_Received yb_arg_17) true) (= (select s_Coord yb_arg_18) true)))))
+    (= s_Done_next (store s_Done yb_arg_17 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t13
+(define-fun .yb_pick_12 () Bool (! yb_pick_12 :action 0))
+(define-fun action_12 () Bool
+  (and
+    (and
+      (= s_Round 3)
+      (and
+        (= (select s_State yb_arg_19) false)
+        (and (= (select s_Done yb_arg_19) false) (= (select s_Coord yb_arg_19) true))))
+    (= s_Done_next (store s_Done yb_arg_19 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t14
+(define-fun .yb_pick_13 () Bool (! yb_pick_13 :action 0))
+(define-fun action_13 () Bool
+  (and
+    (and
+      (= s_Round 3)
+      (and
+        (= (select s_Done yb_arg_20) true)
+        (and
+          (= (select s_Coord yb_arg_20) true)
+          (forall ((q_48_s_j Proc))
+            (=> (not (= q_48_s_j yb_arg_20)) (= (select s_Done q_48_s_j) true))))))
+    (= s_Round_next 4)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Done_next s_Done)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t15
+(define-fun .yb_pick_14 () Bool (! yb_pick_14 :action 0))
+(define-fun action_14 () Bool
+  (and
+    (and
+      (= s_Round 4)
+      (and
+        (= (select s_Coord yb_arg_21) false)
+        (forall ((q_50_s_j Proc))
+          (=> (not (= q_50_s_j yb_arg_21)) (= (select s_Nack q_50_s_j) false)))))
+    (= s_Round_next 5)
+    (forall ((q_51_s_j Proc)) (= (select s_Done_next q_51_s_j) false))
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t16
+(define-fun .yb_pick_15 () Bool (! yb_pick_15 :action 0))
+(define-fun action_15 () Bool
+  (and
+    (not (= yb_arg_22 yb_arg_23))
+    (and
+      (= s_Round 5)
+      (and
+        (= (select s_Done yb_arg_22) false)
+        (and (= (select s_State yb_arg_22) false) (= (select s_Coord yb_arg_23) true))))
+    (= s_State_next (store s_State yb_arg_22 true))
+    (= s_Done_next (store s_Done yb_arg_22 true))
+    (= s_DecisionValue_next (store s_DecisionValue yb_arg_22 (select s_Estimate yb_arg_22)))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t17
+(define-fun .yb_pick_16 () Bool (! yb_pick_16 :action 0))
+(define-fun action_16 () Bool
+  (and
+    (not (= yb_arg_24 yb_arg_25))
+    (and
+      (= s_Round 5)
+      (and
+        (= (select s_Done yb_arg_24) false)
+        (and (= (select s_State yb_arg_24) false) (= (select s_Coord yb_arg_25) true))))
+    (= s_Done_next (store s_Done yb_arg_24 true))
+    (= s_Faulty_next (store s_Faulty yb_arg_25 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t18
+(define-fun .yb_pick_17 () Bool (! yb_pick_17 :action 0))
+(define-fun action_17 () Bool
+  (and
+    (and
+      (= s_Round 5)
+      (and
+        (= (select s_Done yb_arg_26) false)
+        (and (= (select s_State yb_arg_26) false) (= (select s_Coord yb_arg_26) true))))
+    (= s_State_next (store s_State yb_arg_26 true))
+    (= s_Done_next (store s_Done yb_arg_26 true))
+    (= s_DecisionValue_next (store s_DecisionValue yb_arg_26 (select s_Estimate yb_arg_26)))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t19
+(define-fun .yb_pick_18 () Bool (! yb_pick_18 :action 0))
+(define-fun action_18 () Bool
+  (and
+    (and
+      (= s_Round 5)
+      (and
+        (= (select s_Done yb_arg_27) true)
+        (and
+          (= (select s_Coord yb_arg_27) true)
+          (forall ((q_66_s_j Proc))
+            (=> (not (= q_66_s_j yb_arg_27)) (= (select s_Done q_66_s_j) true))))))
+    (= s_Round_next 6)
+    (forall ((q_67_s_j Proc)) (= (select s_Done_next q_67_s_j) false))
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+; action: t20
+(define-fun .yb_pick_19 () Bool (! yb_pick_19 :action 0))
+(define-fun action_19 () Bool
+  (and
+    (not (= yb_arg_28 yb_arg_29))
+    (and
+      (= s_Round 6)
+      (and
+        (= (select s_Coord yb_arg_28) true)
+        (and (= (select s_Coord yb_arg_29) false) (= (select s_ACoord yb_arg_29) false))))
+    (= s_Round_next 1)
+    (forall ((q_70_s_j Proc))
+      (=
+        (select s_Coord_next q_70_s_j)
+        (ite
+          (= q_70_s_j yb_arg_28)
+          false
+          (ite (= q_70_s_j yb_arg_29) true (select s_Coord q_70_s_j)))))
+    (= s_ACoord_next (store s_ACoord yb_arg_28 true))
+    (forall ((q_72_s_j Proc)) (= (select s_Received_next q_72_s_j) false))
+    (= s_Request_next false)
+    (forall ((q_73_s_j Proc)) (= (select s_Done_next q_73_s_j) false))
+    (forall ((q_74_s_j Proc)) (= (select s_Nack_next q_74_s_j) false))
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)))
+; action: t21
+(define-fun .yb_pick_20 () Bool (! yb_pick_20 :action 0))
+(define-fun action_20 () Bool
+  (and
+    (and
+      (= (select s_Coord yb_arg_30) false)
+      (and
+        (= (select s_ACoord yb_arg_30) false)
+        (forall ((q_76_s_j Proc))
+          (=> (not (= q_76_s_j yb_arg_30)) (= (select s_Coord q_76_s_j) false)))))
+    (= s_Round_next 1)
+    (= s_Coord_next (store s_Coord yb_arg_30 true))
+    (forall ((q_78_s_j Proc)) (= (select s_Done_next q_78_s_j) false))
+    (= s_Request_next false)
+    (forall ((q_79_s_j Proc)) (= (select s_Received_next q_79_s_j) false))
+    (forall ((q_80_s_j Proc)) (= (select s_Nack_next q_80_s_j) false))
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_ACoord_next s_ACoord)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)))
+; action: t22
+(define-fun .yb_pick_21 () Bool (! yb_pick_21 :action 0))
+(define-fun action_21 () Bool
+  (and
+    (and (= (select s_State yb_arg_31) true) (= (select s_Done yb_arg_31) false))
+    (= s_Done_next (store s_Done yb_arg_31 true))
+    (= s_Round_next s_Round)
+    (= s_Estimate_next s_Estimate)
+    (= s_State_next s_State)
+    (= s_Coord_next s_Coord)
+    (= s_ACoord_next s_ACoord)
+    (= s_Request_next s_Request)
+    (= s_DecisionValue_next s_DecisionValue)
+    (= s_Faulty_next s_Faulty)
+    (= s_Received_next s_Received)
+    (= s_Nack_next s_Nack)))
+(define-fun init () Bool
+  (!
+    (forall ((q_1_s_x Proc))
+      (and
+        (= s_Round 1)
+        (and
+          (= (select s_State q_1_s_x) false)
+          (and
+            (= (select s_Coord q_1_s_x) false)
+            (and
+              (= (select s_ACoord q_1_s_x) false)
+              (and
+                (= (select s_Done q_1_s_x) false)
+                (and
+                  (= s_Request false)
+                  (and
+                    (= (select s_Faulty q_1_s_x) false)
+                    (and (= (select s_Received q_1_s_x) false) (= (select s_Nack q_1_s_x) false))))))))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (=> yb_pick_0 action_0)
+      (=> yb_pick_1 action_1)
+      (=> yb_pick_2 action_2)
+      (=> yb_pick_3 action_3)
+      (=> yb_pick_4 action_4)
+      (=> yb_pick_5 action_5)
+      (=> yb_pick_6 action_6)
+      (=> yb_pick_7 action_7)
+      (=> yb_pick_8 action_8)
+      (=> yb_pick_9 action_9)
+      (=> yb_pick_10 action_10)
+      (=> yb_pick_11 action_11)
+      (=> yb_pick_12 action_12)
+      (=> yb_pick_13 action_13)
+      (=> yb_pick_14 action_14)
+      (=> yb_pick_15 action_15)
+      (=> yb_pick_16 action_16)
+      (=> yb_pick_17 action_17)
+      (=> yb_pick_18 action_18)
+      (=> yb_pick_19 action_19)
+      (=> yb_pick_20 action_20)
+      (=> yb_pick_21 action_21)
+      (or
+        yb_pick_0
+        yb_pick_1
+        yb_pick_2
+        yb_pick_3
+        yb_pick_4
+        yb_pick_5
+        yb_pick_6
+        yb_pick_7
+        yb_pick_8
+        yb_pick_9
+        yb_pick_10
+        yb_pick_11
+        yb_pick_12
+        yb_pick_13
+        yb_pick_14
+        yb_pick_15
+        yb_pick_16
+        yb_pick_17
+        yb_pick_18
+        yb_pick_19
+        yb_pick_20
+        yb_pick_21)
+      (not
+        (and
+          (or
+            yb_pick_0
+            yb_pick_1
+            yb_pick_2
+            yb_pick_3
+            yb_pick_4
+            yb_pick_5
+            yb_pick_6
+            yb_pick_7
+            yb_pick_8
+            yb_pick_9
+            yb_pick_10)
+          (or
+            yb_pick_11
+            yb_pick_12
+            yb_pick_13
+            yb_pick_14
+            yb_pick_15
+            yb_pick_16
+            yb_pick_17
+            yb_pick_18
+            yb_pick_19
+            yb_pick_20
+            yb_pick_21)))
+      (not
+        (and
+          (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4)
+          (or yb_pick_5 yb_pick_6 yb_pick_7 yb_pick_8 yb_pick_9 yb_pick_10)))
+      (not (and (or yb_pick_0 yb_pick_1) (or yb_pick_2 yb_pick_3 yb_pick_4)))
+      (not (and yb_pick_0 yb_pick_1))
+      (not (and yb_pick_2 (or yb_pick_3 yb_pick_4)))
+      (not (and yb_pick_3 yb_pick_4))
+      (not (and (or yb_pick_5 yb_pick_6 yb_pick_7) (or yb_pick_8 yb_pick_9 yb_pick_10)))
+      (not (and yb_pick_5 (or yb_pick_6 yb_pick_7)))
+      (not (and yb_pick_6 yb_pick_7))
+      (not (and yb_pick_8 (or yb_pick_9 yb_pick_10)))
+      (not (and yb_pick_9 yb_pick_10))
+      (not
+        (and
+          (or yb_pick_11 yb_pick_12 yb_pick_13 yb_pick_14 yb_pick_15)
+          (or yb_pick_16 yb_pick_17 yb_pick_18 yb_pick_19 yb_pick_20 yb_pick_21)))
+      (not (and (or yb_pick_11 yb_pick_12) (or yb_pick_13 yb_pick_14 yb_pick_15)))
+      (not (and yb_pick_11 yb_pick_12))
+      (not (and yb_pick_13 (or yb_pick_14 yb_pick_15)))
+      (not (and yb_pick_14 yb_pick_15))
+      (not (and (or yb_pick_16 yb_pick_17 yb_pick_18) (or yb_pick_19 yb_pick_20 yb_pick_21)))
+      (not (and yb_pick_16 (or yb_pick_17 yb_pick_18)))
+      (not (and yb_pick_17 yb_pick_18))
+      (not (and yb_pick_19 (or yb_pick_20 yb_pick_21)))
+      (not (and yb_pick_20 yb_pick_21)))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_2_s_x Proc) (q_3_s_y Proc))
+      (=>
+        (not (= q_2_s_x q_3_s_y))
+        (not
+          (and
+            (= (select s_State q_2_s_x) true)
+            (and
+              (= (select s_Faulty q_2_s_x) false)
+              (and
+                (= (select s_State q_3_s_y) true)
+                (and
+                  (= (select s_Faulty q_3_s_y) false)
+                  (not (= (select s_DecisionValue q_2_s_x) (select s_DecisionValue q_3_s_y))))))))))
+    :invar-property
+    0))

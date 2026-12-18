@@ -1,0 +1,77 @@
+; Generated offline from mypyvy/examples/fbii/toy_examples/dealer_two_players.pyv
+; Source SHA-256: 71eb18892b0e609fd90fca3fbb2fd4f1f377bbad3846c0f28d4f248c8d694017
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_T 0)
+(declare-fun s_a () (Array s_T Bool))
+(declare-fun s_a_next () (Array s_T Bool))
+(declare-fun s_d () (Array s_T Bool))
+(declare-fun s_d_next () (Array s_T Bool))
+(declare-fun s_p1 () (Array s_T Bool))
+(declare-fun s_p1_next () (Array s_T Bool))
+(declare-fun s_p2 () (Array s_T Bool))
+(declare-fun s_p2_next () (Array s_T Bool))
+(declare-fun yb_arg_0 () s_T)
+(declare-fun yb_arg_1 () s_T)
+(declare-fun yb_arg_2 () s_T)
+(declare-fun yb_arg_3 () s_T)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+; source symbol: a
+(define-fun link_0 () (Array s_T Bool) (! s_a :next s_a_next))
+; source symbol: d
+(define-fun link_1 () (Array s_T Bool) (! s_d :next s_d_next))
+; source symbol: p1
+(define-fun link_2 () (Array s_T Bool) (! s_p1 :next s_p1_next))
+; source symbol: p2
+(define-fun link_3 () (Array s_T Bool) (! s_p2 :next s_p2_next))
+; action: active_pass
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (select s_a yb_arg_0)
+      (select s_d yb_arg_0)
+      (= s_d_next (store s_d yb_arg_0 false))
+      (= s_p1_next (store s_p1 yb_arg_1 true)))
+    (= s_p2_next s_p2)))
+; action: player_pass
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (select s_p1 yb_arg_2)
+      (= s_p1_next (store s_p1 yb_arg_2 false))
+      (= s_p2_next (store s_p2 yb_arg_2 true)))
+    (= s_d_next s_d)))
+; action: inactive_deal
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and (not (select s_a yb_arg_3)) (= s_d_next (store s_d yb_arg_3 true)))
+    (= s_p1_next s_p1)
+    (= s_p2_next s_p2)))
+(define-fun init () Bool (! (forall ((q_1_s_X s_T)) (not (select s_p2 q_1_s_X))) :init true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (or yb_pick_0 yb_pick_1 yb_pick_2)
+        (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+        (not (and yb_pick_1 yb_pick_2)))
+      (= s_a_next s_a))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (exists ((q_15_s_X s_T))
+      (=>
+        (select s_d q_15_s_X)
+        (forall ((q_16_s_Y s_T)) (or (not (select s_p1 q_16_s_Y)) (not (select s_p2 q_16_s_Y))))))
+    :invar-property
+    0))

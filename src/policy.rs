@@ -204,7 +204,11 @@ fn countermodel_guided_policy(
             effort::WorkAllowance {
                 winners: 20,
                 binder_page_size: preset.source_tuple_work(run),
-                binder_tuple_vocabulary: Some(effort::BinderTupleVocabulary::Property),
+                binder_tuple_vocabulary: Some(if run.source_tuple_witnesses {
+                    effort::BinderTupleVocabulary::Witnesses
+                } else {
+                    effort::BinderTupleVocabulary::Property
+                }),
                 ..Default::default()
             },
         ))

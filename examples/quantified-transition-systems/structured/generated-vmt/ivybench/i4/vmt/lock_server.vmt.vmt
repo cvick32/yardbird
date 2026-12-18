@@ -1,0 +1,70 @@
+; Generated offline from ivybench/i4/vmt/lock_server.vmt
+; Source SHA-256: 8426cf04820dddc2ca95bc6aafee2557b4d6653b812ae17221ea89d6b4801b86
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Normalized IC3PO :action dialect; omitted state symbols framed per action.
+; Unpaired non-global auxiliaries are unconstrained per-frame inputs.
+; :sort cardinalities are finite-instance hints, not domain axioms.
+(declare-sort s_client 0)
+(declare-sort s_server 0)
+(declare-fun s__5f__5f_link () (Array s_client (Array s_server Bool)))
+(declare-fun s__5f__5f_link_next () (Array s_client (Array s_server Bool)))
+(declare-fun s__5f__5f_semaphore () (Array s_server Bool))
+(declare-fun s__5f__5f_semaphore_next () (Array s_server Bool))
+(declare-fun yb_arg_0 () s_client)
+(declare-fun yb_arg_1 () s_server)
+(declare-fun yb_arg_2 () s_client)
+(declare-fun yb_arg_3 () s_server)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+; source symbol: __link
+(define-fun link_0 () (Array s_client (Array s_server Bool)) (! s__5f__5f_link :next s__5f__5f_link_next))
+; source symbol: __semaphore
+(define-fun link_1 () (Array s_server Bool) (! s__5f__5f_semaphore :next s__5f__5f_semaphore_next))
+; action: ext:connect
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (=
+      s__5f__5f_link_next
+      (store s__5f__5f_link yb_arg_0 (store (select s__5f__5f_link yb_arg_0) yb_arg_1 true)))
+    (= s__5f__5f_semaphore_next (store s__5f__5f_semaphore yb_arg_1 false))
+    (select s__5f__5f_semaphore yb_arg_1)))
+; action: ext:disconnect
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (=
+      s__5f__5f_link_next
+      (store s__5f__5f_link yb_arg_2 (store (select s__5f__5f_link yb_arg_2) yb_arg_3 false)))
+    (= s__5f__5f_semaphore_next (store s__5f__5f_semaphore yb_arg_3 true))
+    (select (select s__5f__5f_link yb_arg_2) yb_arg_3)))
+(define-fun init () Bool
+  (!
+    (and
+      (and
+        (forall ((q_4_s_V0 s_server)) (= (select s__5f__5f_semaphore q_4_s_V0) true))
+        (forall ((q_5_s_V0 s_client) (q_6_s_V1 s_server))
+          (= (select (select s__5f__5f_link q_5_s_V0) q_6_s_V1) false))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (=> yb_pick_0 action_0)
+      (=> yb_pick_1 action_1)
+      (or yb_pick_0 yb_pick_1)
+      (not (and yb_pick_0 yb_pick_1)))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_1_s_C1 s_client) (q_2_s_C2 s_client) (q_3_s_S s_server))
+        (=>
+          (and
+            (select (select s__5f__5f_link q_1_s_C1) q_3_s_S)
+            (select (select s__5f__5f_link q_2_s_C2) q_3_s_S))
+          (= q_1_s_C1 q_2_s_C2))))
+    :invar-property
+    0))

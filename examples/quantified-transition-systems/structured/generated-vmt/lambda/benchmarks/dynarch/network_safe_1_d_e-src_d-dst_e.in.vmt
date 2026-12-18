@@ -1,0 +1,1185 @@
+; Generated offline from lambda/benchmarks/dynarch/network_safe_1_d_e-src_d-dst_e.in
+; Source SHA-256: 85d19d4486ea010f93f724a0ce8a15a7e6d2d0d593eee0e5d31e238ba4a7cdd3
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Semantics profile: pinned CADE 2021 Lambda MCMT frontend and its index-sort proof export.
+; nat/subrange data use Int, matching Lambda; source range bounds are not additional axioms.
+; Process indices use an injective integer embedding; infinite process domains are admitted.
+; First x-case and special y-case are local updates; remaining cases are guarded constraints.
+(declare-sort Proc 0)
+(declare-fun s__5f__5f_index_5f_rank () (Array Proc Int))
+(declare-fun s__5f__5f_index_5f_rank_next () (Array Proc Int))
+(declare-fun s__5f_C0 () (Array Proc Bool))
+(declare-fun s__5f_C0_next () (Array Proc Bool))
+(declare-fun s__5f_S () (Array Proc Bool))
+(declare-fun s__5f_S_next () (Array Proc Bool))
+(declare-fun s__5f_trustedClients0 () (Array Proc Bool))
+(declare-fun s__5f_trustedClients0_next () (Array Proc Bool))
+(declare-fun s__5f_connectedTo0 () (Array Proc Int))
+(declare-fun s__5f_connectedTo0_next () (Array Proc Int))
+(declare-fun s__5f_trustedServers () (Array Proc Bool))
+(declare-fun s__5f_trustedServers_next () (Array Proc Bool))
+(declare-fun s__5f_protected () Bool)
+(declare-fun s__5f_protected_next () Bool)
+(declare-fun s__5f_d_5f_token () Bool)
+(declare-fun s__5f_d_5f_token_next () Bool)
+(declare-fun s__5f_servers_5f_token () (Array Proc Bool))
+(declare-fun s__5f_servers_5f_token_next () (Array Proc Bool))
+(declare-fun s__5f_clients0_5f_token () (Array Proc Bool))
+(declare-fun s__5f_clients0_5f_token_next () (Array Proc Bool))
+(declare-fun s__5f_e_5f_token () Bool)
+(declare-fun s__5f_e_5f_token_next () Bool)
+(declare-fun yb_arg_0 () Proc)
+(declare-fun yb_arg_1 () Proc)
+(declare-fun yb_arg_2 () Proc)
+(declare-fun yb_arg_3 () Proc)
+(declare-fun yb_arg_4 () Proc)
+(declare-fun yb_arg_5 () Proc)
+(declare-fun yb_arg_6 () Proc)
+(declare-fun yb_arg_7 () Proc)
+(declare-fun yb_arg_8 () Proc)
+(declare-fun yb_arg_9 () Proc)
+(declare-fun yb_arg_10 () Proc)
+(declare-fun yb_arg_11 () Proc)
+(declare-fun yb_arg_12 () Proc)
+(declare-fun yb_arg_13 () Proc)
+(declare-fun yb_arg_14 () Proc)
+(declare-fun yb_arg_15 () Proc)
+(declare-fun yb_arg_16 () Proc)
+(declare-fun yb_arg_17 () Proc)
+(declare-fun yb_arg_18 () Proc)
+(declare-fun yb_arg_19 () Proc)
+(declare-fun yb_arg_20 () Proc)
+(declare-fun yb_arg_21 () Proc)
+(declare-fun yb_arg_22 () Proc)
+(declare-fun yb_arg_23 () Proc)
+(declare-fun yb_arg_24 () Proc)
+(declare-fun yb_arg_25 () Proc)
+(declare-fun yb_arg_26 () Proc)
+(declare-fun yb_arg_27 () Proc)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+(declare-fun yb_pick_8 () Bool)
+(declare-fun yb_pick_9 () Bool)
+(declare-fun yb_pick_10 () Bool)
+(declare-fun yb_pick_11 () Bool)
+(declare-fun yb_pick_12 () Bool)
+(declare-fun yb_pick_13 () Bool)
+(declare-fun yb_pick_14 () Bool)
+(declare-fun yb_pick_15 () Bool)
+(declare-fun yb_pick_16 () Bool)
+(declare-fun yb_pick_17 () Bool)
+(declare-fun yb_pick_18 () Bool)
+(declare-fun yb_pick_19 () Bool)
+(declare-fun yb_pick_20 () Bool)
+; source symbol: __index_rank
+(define-fun link_0 () (Array Proc Int) (! s__5f__5f_index_5f_rank :next s__5f__5f_index_5f_rank_next))
+; source symbol: _C0
+(define-fun link_1 () (Array Proc Bool) (! s__5f_C0 :next s__5f_C0_next))
+; source symbol: _S
+(define-fun link_2 () (Array Proc Bool) (! s__5f_S :next s__5f_S_next))
+; source symbol: _trustedClients0
+(define-fun link_3 () (Array Proc Bool) (! s__5f_trustedClients0 :next s__5f_trustedClients0_next))
+; source symbol: _connectedTo0
+(define-fun link_4 () (Array Proc Int) (! s__5f_connectedTo0 :next s__5f_connectedTo0_next))
+; source symbol: _trustedServers
+(define-fun link_5 () (Array Proc Bool) (! s__5f_trustedServers :next s__5f_trustedServers_next))
+; source symbol: _protected
+(define-fun link_6 () Bool (! s__5f_protected :next s__5f_protected_next))
+; source symbol: _d_token
+(define-fun link_7 () Bool (! s__5f_d_5f_token :next s__5f_d_5f_token_next))
+; source symbol: _servers_token
+(define-fun link_8 () (Array Proc Bool) (! s__5f_servers_5f_token :next s__5f_servers_5f_token_next))
+; source symbol: _clients0_token
+(define-fun link_9 () (Array Proc Bool) (! s__5f_clients0_5f_token :next s__5f_clients0_5f_token_next))
+; source symbol: _e_token
+(define-fun link_10 () Bool (! s__5f_e_5f_token :next s__5f_e_5f_token_next))
+; action: transition_0
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (= s__5f_protected true)
+      (= (select s__5f_trustedServers yb_arg_0) true)
+      (= s__5f_d_5f_token true)
+      (= (select s__5f_S yb_arg_0) true))
+    (and
+      (= (select s__5f_C0_next yb_arg_0) (select s__5f_C0 yb_arg_0))
+      (= (select s__5f_S_next yb_arg_0) (select s__5f_S yb_arg_0))
+      (= (select s__5f_trustedClients0_next yb_arg_0) (select s__5f_trustedClients0 yb_arg_0))
+      (= (select s__5f_connectedTo0_next yb_arg_0) (select s__5f_connectedTo0 yb_arg_0))
+      (= (select s__5f_trustedServers_next yb_arg_0) (select s__5f_trustedServers yb_arg_0))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next s__5f_d_5f_token)
+      (= (select s__5f_servers_5f_token_next yb_arg_0) true)
+      (= (select s__5f_clients0_5f_token_next yb_arg_0) (select s__5f_clients0_5f_token yb_arg_0))
+      (= s__5f_e_5f_token_next s__5f_e_5f_token))
+    (forall ((q_5_s_j Proc))
+      (=>
+        (and (not (= q_5_s_j yb_arg_0)) (not (= q_5_s_j yb_arg_0)))
+        (and
+          (= (select s__5f_C0_next q_5_s_j) (select s__5f_C0 q_5_s_j))
+          (= (select s__5f_S_next q_5_s_j) (select s__5f_S q_5_s_j))
+          (= (select s__5f_trustedClients0_next q_5_s_j) (select s__5f_trustedClients0 q_5_s_j))
+          (= (select s__5f_connectedTo0_next q_5_s_j) (select s__5f_connectedTo0 q_5_s_j))
+          (= (select s__5f_trustedServers_next q_5_s_j) (select s__5f_trustedServers q_5_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next s__5f_d_5f_token)
+          (= (select s__5f_servers_5f_token_next q_5_s_j) (select s__5f_servers_5f_token q_5_s_j))
+          (= (select s__5f_clients0_5f_token_next q_5_s_j) (select s__5f_clients0_5f_token q_5_s_j))
+          (= s__5f_e_5f_token_next s__5f_e_5f_token))))))
+; action: transition_1
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (= (select s__5f__5f_index_5f_rank yb_arg_1) (select s__5f_connectedTo0 yb_arg_1))
+      (= (select s__5f_S yb_arg_1) true)
+      (= (select s__5f_servers_5f_token yb_arg_1) true)
+      (= (select s__5f_C0 yb_arg_1) true))
+    (and
+      (= (select s__5f_C0_next yb_arg_1) (select s__5f_C0 yb_arg_1))
+      (= (select s__5f_S_next yb_arg_1) (select s__5f_S yb_arg_1))
+      (= (select s__5f_trustedClients0_next yb_arg_1) (select s__5f_trustedClients0 yb_arg_1))
+      (= (select s__5f_connectedTo0_next yb_arg_1) (select s__5f_connectedTo0 yb_arg_1))
+      (= (select s__5f_trustedServers_next yb_arg_1) (select s__5f_trustedServers yb_arg_1))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next s__5f_d_5f_token)
+      (= (select s__5f_servers_5f_token_next yb_arg_1) (select s__5f_servers_5f_token yb_arg_1))
+      (= (select s__5f_clients0_5f_token_next yb_arg_1) true)
+      (= s__5f_e_5f_token_next s__5f_e_5f_token))
+    (forall ((q_7_s_j Proc))
+      (=>
+        (and (not (= q_7_s_j yb_arg_1)) (not (= q_7_s_j yb_arg_1)))
+        (and
+          (= (select s__5f_C0_next q_7_s_j) (select s__5f_C0 q_7_s_j))
+          (= (select s__5f_S_next q_7_s_j) (select s__5f_S q_7_s_j))
+          (= (select s__5f_trustedClients0_next q_7_s_j) (select s__5f_trustedClients0 q_7_s_j))
+          (= (select s__5f_connectedTo0_next q_7_s_j) (select s__5f_connectedTo0 q_7_s_j))
+          (= (select s__5f_trustedServers_next q_7_s_j) (select s__5f_trustedServers q_7_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next s__5f_d_5f_token)
+          (= (select s__5f_servers_5f_token_next q_7_s_j) (select s__5f_servers_5f_token q_7_s_j))
+          (= (select s__5f_clients0_5f_token_next q_7_s_j) (select s__5f_clients0_5f_token q_7_s_j))
+          (= s__5f_e_5f_token_next s__5f_e_5f_token))))))
+; action: transition_2
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (= (select s__5f__5f_index_5f_rank yb_arg_2) (select s__5f_connectedTo0 yb_arg_3))
+      (= (select s__5f_S yb_arg_2) true)
+      (= (select s__5f_servers_5f_token yb_arg_2) true)
+      (= (select s__5f_C0 yb_arg_3) true))
+    (and
+      (= (select s__5f_C0_next yb_arg_2) (select s__5f_C0 yb_arg_2))
+      (= (select s__5f_S_next yb_arg_2) (select s__5f_S yb_arg_2))
+      (= (select s__5f_trustedClients0_next yb_arg_2) (select s__5f_trustedClients0 yb_arg_2))
+      (= (select s__5f_connectedTo0_next yb_arg_2) (select s__5f_connectedTo0 yb_arg_2))
+      (= (select s__5f_trustedServers_next yb_arg_2) (select s__5f_trustedServers yb_arg_2))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next s__5f_d_5f_token)
+      (= (select s__5f_servers_5f_token_next yb_arg_2) (select s__5f_servers_5f_token yb_arg_2))
+      (= (select s__5f_clients0_5f_token_next yb_arg_2) (select s__5f_clients0_5f_token yb_arg_2))
+      (= s__5f_e_5f_token_next s__5f_e_5f_token))
+    (forall ((q_10_s_j Proc))
+      (=>
+        (and (not (= q_10_s_j yb_arg_2)) (= q_10_s_j yb_arg_3) (not (= q_10_s_j yb_arg_2)))
+        (and
+          (= (select s__5f_C0_next q_10_s_j) (select s__5f_C0 q_10_s_j))
+          (= (select s__5f_S_next q_10_s_j) (select s__5f_S q_10_s_j))
+          (= (select s__5f_trustedClients0_next q_10_s_j) (select s__5f_trustedClients0 q_10_s_j))
+          (= (select s__5f_connectedTo0_next q_10_s_j) (select s__5f_connectedTo0 q_10_s_j))
+          (= (select s__5f_trustedServers_next q_10_s_j) (select s__5f_trustedServers q_10_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next s__5f_d_5f_token)
+          (= (select s__5f_servers_5f_token_next q_10_s_j) (select s__5f_servers_5f_token q_10_s_j))
+          (= (select s__5f_clients0_5f_token_next q_10_s_j) true)
+          (= s__5f_e_5f_token_next s__5f_e_5f_token))))
+    (forall ((q_10_s_j Proc))
+      (=>
+        (and (not (= q_10_s_j yb_arg_2)) (not (= q_10_s_j yb_arg_3)) (not (= q_10_s_j yb_arg_2)))
+        (and
+          (= (select s__5f_C0_next q_10_s_j) (select s__5f_C0 q_10_s_j))
+          (= (select s__5f_S_next q_10_s_j) (select s__5f_S q_10_s_j))
+          (= (select s__5f_trustedClients0_next q_10_s_j) (select s__5f_trustedClients0 q_10_s_j))
+          (= (select s__5f_connectedTo0_next q_10_s_j) (select s__5f_connectedTo0 q_10_s_j))
+          (= (select s__5f_trustedServers_next q_10_s_j) (select s__5f_trustedServers q_10_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next s__5f_d_5f_token)
+          (= (select s__5f_servers_5f_token_next q_10_s_j) (select s__5f_servers_5f_token q_10_s_j))
+          (=
+            (select s__5f_clients0_5f_token_next q_10_s_j)
+            (select s__5f_clients0_5f_token q_10_s_j))
+          (= s__5f_e_5f_token_next s__5f_e_5f_token))))))
+; action: transition_3
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and
+      (= (select s__5f_trustedClients0 yb_arg_4) false)
+      (= (select s__5f_C0 yb_arg_4) true)
+      (= (select s__5f_clients0_5f_token yb_arg_4) true)
+      (= (select s__5f_C0 yb_arg_4) true))
+    (and
+      (= (select s__5f_C0_next yb_arg_4) (select s__5f_C0 yb_arg_4))
+      (= (select s__5f_S_next yb_arg_4) (select s__5f_S yb_arg_4))
+      (= (select s__5f_trustedClients0_next yb_arg_4) (select s__5f_trustedClients0 yb_arg_4))
+      (= (select s__5f_connectedTo0_next yb_arg_4) (select s__5f_connectedTo0 yb_arg_4))
+      (= (select s__5f_trustedServers_next yb_arg_4) (select s__5f_trustedServers yb_arg_4))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next s__5f_d_5f_token)
+      (= (select s__5f_servers_5f_token_next yb_arg_4) (select s__5f_servers_5f_token yb_arg_4))
+      (= (select s__5f_clients0_5f_token_next yb_arg_4) true)
+      (= s__5f_e_5f_token_next s__5f_e_5f_token))
+    (forall ((q_12_s_j Proc))
+      (=>
+        (and (not (= q_12_s_j yb_arg_4)) (not (= q_12_s_j yb_arg_4)))
+        (and
+          (= (select s__5f_C0_next q_12_s_j) (select s__5f_C0 q_12_s_j))
+          (= (select s__5f_S_next q_12_s_j) (select s__5f_S q_12_s_j))
+          (= (select s__5f_trustedClients0_next q_12_s_j) (select s__5f_trustedClients0 q_12_s_j))
+          (= (select s__5f_connectedTo0_next q_12_s_j) (select s__5f_connectedTo0 q_12_s_j))
+          (= (select s__5f_trustedServers_next q_12_s_j) (select s__5f_trustedServers q_12_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next s__5f_d_5f_token)
+          (= (select s__5f_servers_5f_token_next q_12_s_j) (select s__5f_servers_5f_token q_12_s_j))
+          (=
+            (select s__5f_clients0_5f_token_next q_12_s_j)
+            (select s__5f_clients0_5f_token q_12_s_j))
+          (= s__5f_e_5f_token_next s__5f_e_5f_token))))))
+; action: transition_4
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (= (select s__5f_trustedClients0 yb_arg_5) false)
+      (= (select s__5f_C0 yb_arg_5) true)
+      (= (select s__5f_clients0_5f_token yb_arg_5) true)
+      (= (select s__5f_C0 yb_arg_6) true))
+    (and
+      (= (select s__5f_C0_next yb_arg_5) (select s__5f_C0 yb_arg_5))
+      (= (select s__5f_S_next yb_arg_5) (select s__5f_S yb_arg_5))
+      (= (select s__5f_trustedClients0_next yb_arg_5) (select s__5f_trustedClients0 yb_arg_5))
+      (= (select s__5f_connectedTo0_next yb_arg_5) (select s__5f_connectedTo0 yb_arg_5))
+      (= (select s__5f_trustedServers_next yb_arg_5) (select s__5f_trustedServers yb_arg_5))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next s__5f_d_5f_token)
+      (= (select s__5f_servers_5f_token_next yb_arg_5) (select s__5f_servers_5f_token yb_arg_5))
+      (= (select s__5f_clients0_5f_token_next yb_arg_5) (select s__5f_clients0_5f_token yb_arg_5))
+      (= s__5f_e_5f_token_next s__5f_e_5f_token))
+    (forall ((q_15_s_j Proc))
+      (=>
+        (and (not (= q_15_s_j yb_arg_5)) (= q_15_s_j yb_arg_6) (not (= q_15_s_j yb_arg_5)))
+        (and
+          (= (select s__5f_C0_next q_15_s_j) (select s__5f_C0 q_15_s_j))
+          (= (select s__5f_S_next q_15_s_j) (select s__5f_S q_15_s_j))
+          (= (select s__5f_trustedClients0_next q_15_s_j) (select s__5f_trustedClients0 q_15_s_j))
+          (= (select s__5f_connectedTo0_next q_15_s_j) (select s__5f_connectedTo0 q_15_s_j))
+          (= (select s__5f_trustedServers_next q_15_s_j) (select s__5f_trustedServers q_15_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next s__5f_d_5f_token)
+          (= (select s__5f_servers_5f_token_next q_15_s_j) (select s__5f_servers_5f_token q_15_s_j))
+          (= (select s__5f_clients0_5f_token_next q_15_s_j) true)
+          (= s__5f_e_5f_token_next s__5f_e_5f_token))))
+    (forall ((q_15_s_j Proc))
+      (=>
+        (and (not (= q_15_s_j yb_arg_5)) (not (= q_15_s_j yb_arg_6)) (not (= q_15_s_j yb_arg_5)))
+        (and
+          (= (select s__5f_C0_next q_15_s_j) (select s__5f_C0 q_15_s_j))
+          (= (select s__5f_S_next q_15_s_j) (select s__5f_S q_15_s_j))
+          (= (select s__5f_trustedClients0_next q_15_s_j) (select s__5f_trustedClients0 q_15_s_j))
+          (= (select s__5f_connectedTo0_next q_15_s_j) (select s__5f_connectedTo0 q_15_s_j))
+          (= (select s__5f_trustedServers_next q_15_s_j) (select s__5f_trustedServers q_15_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next s__5f_d_5f_token)
+          (= (select s__5f_servers_5f_token_next q_15_s_j) (select s__5f_servers_5f_token q_15_s_j))
+          (=
+            (select s__5f_clients0_5f_token_next q_15_s_j)
+            (select s__5f_clients0_5f_token q_15_s_j))
+          (= s__5f_e_5f_token_next s__5f_e_5f_token))))))
+; action: transition_5
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (and
+      (= (select s__5f_trustedClients0 yb_arg_7) false)
+      (= (select s__5f_C0 yb_arg_7) true)
+      (= (select s__5f_clients0_5f_token yb_arg_7) true))
+    (and
+      (= (select s__5f_C0_next yb_arg_7) (select s__5f_C0 yb_arg_7))
+      (= (select s__5f_S_next yb_arg_7) (select s__5f_S yb_arg_7))
+      (= (select s__5f_trustedClients0_next yb_arg_7) (select s__5f_trustedClients0 yb_arg_7))
+      (= (select s__5f_connectedTo0_next yb_arg_7) (select s__5f_connectedTo0 yb_arg_7))
+      (= (select s__5f_trustedServers_next yb_arg_7) (select s__5f_trustedServers yb_arg_7))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next s__5f_d_5f_token)
+      (= (select s__5f_servers_5f_token_next yb_arg_7) (select s__5f_servers_5f_token yb_arg_7))
+      (= (select s__5f_clients0_5f_token_next yb_arg_7) (select s__5f_clients0_5f_token yb_arg_7))
+      (= s__5f_e_5f_token_next true))
+    (forall ((q_17_s_j Proc))
+      (=>
+        (and (not (= q_17_s_j yb_arg_7)) (not (= q_17_s_j yb_arg_7)))
+        (and
+          (= (select s__5f_C0_next q_17_s_j) (select s__5f_C0 q_17_s_j))
+          (= (select s__5f_S_next q_17_s_j) (select s__5f_S q_17_s_j))
+          (= (select s__5f_trustedClients0_next q_17_s_j) (select s__5f_trustedClients0 q_17_s_j))
+          (= (select s__5f_connectedTo0_next q_17_s_j) (select s__5f_connectedTo0 q_17_s_j))
+          (= (select s__5f_trustedServers_next q_17_s_j) (select s__5f_trustedServers q_17_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next s__5f_d_5f_token)
+          (= (select s__5f_servers_5f_token_next q_17_s_j) (select s__5f_servers_5f_token q_17_s_j))
+          (=
+            (select s__5f_clients0_5f_token_next q_17_s_j)
+            (select s__5f_clients0_5f_token q_17_s_j))
+          (= s__5f_e_5f_token_next true))))))
+; action: transition_6
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (forall ((q_18_s_j Proc))
+    (=>
+      true
+      (and
+        (= (select s__5f_C0_next q_18_s_j) (select s__5f_C0 q_18_s_j))
+        (= (select s__5f_S_next q_18_s_j) (select s__5f_S q_18_s_j))
+        (= (select s__5f_trustedClients0_next q_18_s_j) (select s__5f_trustedClients0 q_18_s_j))
+        (= (select s__5f_connectedTo0_next q_18_s_j) (select s__5f_connectedTo0 q_18_s_j))
+        (= (select s__5f_trustedServers_next q_18_s_j) (select s__5f_trustedServers q_18_s_j))
+        (= s__5f_protected_next true)
+        (= s__5f_d_5f_token_next true)
+        (=
+          (select s__5f_servers_5f_token_next q_18_s_j)
+          (and (select s__5f_servers_5f_token q_18_s_j) true))
+        (=
+          (select s__5f_clients0_5f_token_next q_18_s_j)
+          (and (select s__5f_clients0_5f_token q_18_s_j) true))
+        (= s__5f_e_5f_token_next (and s__5f_e_5f_token true))))))
+; action: transition_7
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (and (= (select s__5f_S yb_arg_8) false) (= (select s__5f_S yb_arg_8) false))
+    (and
+      (= (select s__5f_C0_next yb_arg_8) (select s__5f_C0 yb_arg_8))
+      (= (select s__5f_S_next yb_arg_8) true)
+      (= (select s__5f_trustedClients0_next yb_arg_8) (select s__5f_trustedClients0 yb_arg_8))
+      (= (select s__5f_connectedTo0_next yb_arg_8) (select s__5f_connectedTo0 yb_arg_8))
+      (= (select s__5f_trustedServers_next yb_arg_8) true)
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (= (select s__5f_servers_5f_token_next yb_arg_8) false)
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_8)
+        (and (select s__5f_clients0_5f_token yb_arg_8) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_19_s_j Proc))
+      (=>
+        (and (not (= yb_arg_8 q_19_s_j)) (not (= q_19_s_j yb_arg_8)))
+        (and
+          (= (select s__5f_C0_next q_19_s_j) (select s__5f_C0 q_19_s_j))
+          (= (select s__5f_S_next q_19_s_j) (select s__5f_S q_19_s_j))
+          (= (select s__5f_trustedClients0_next q_19_s_j) (select s__5f_trustedClients0 q_19_s_j))
+          (= (select s__5f_connectedTo0_next q_19_s_j) (select s__5f_connectedTo0 q_19_s_j))
+          (= (select s__5f_trustedServers_next q_19_s_j) (select s__5f_trustedServers q_19_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_19_s_j)
+            (and (select s__5f_servers_5f_token q_19_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_19_s_j)
+            (and (select s__5f_clients0_5f_token q_19_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_8
+(define-fun .yb_pick_8 () Bool (! yb_pick_8 :action 0))
+(define-fun action_8 () Bool
+  (and
+    (and (= (select s__5f_S yb_arg_9) true) (= s__5f_protected false))
+    (and
+      (= (select s__5f_C0_next yb_arg_9) (select s__5f_C0 yb_arg_9))
+      (= (select s__5f_S_next yb_arg_9) (select s__5f_S yb_arg_9))
+      (= (select s__5f_trustedClients0_next yb_arg_9) (select s__5f_trustedClients0 yb_arg_9))
+      (= (select s__5f_connectedTo0_next yb_arg_9) (select s__5f_connectedTo0 yb_arg_9))
+      (= (select s__5f_trustedServers_next yb_arg_9) false)
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_9)
+        (and (select s__5f_servers_5f_token yb_arg_9) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_9)
+        (and (select s__5f_clients0_5f_token yb_arg_9) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_21_s_j Proc))
+      (=>
+        (and (not (= yb_arg_9 q_21_s_j)) (not (= q_21_s_j yb_arg_9)))
+        (and
+          (= (select s__5f_C0_next q_21_s_j) (select s__5f_C0 q_21_s_j))
+          (= (select s__5f_S_next q_21_s_j) (select s__5f_S q_21_s_j))
+          (= (select s__5f_trustedClients0_next q_21_s_j) (select s__5f_trustedClients0 q_21_s_j))
+          (= (select s__5f_connectedTo0_next q_21_s_j) (select s__5f_connectedTo0 q_21_s_j))
+          (= (select s__5f_trustedServers_next q_21_s_j) (select s__5f_trustedServers q_21_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_21_s_j)
+            (and (select s__5f_servers_5f_token q_21_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_21_s_j)
+            (and (select s__5f_clients0_5f_token q_21_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_9
+(define-fun .yb_pick_9 () Bool (! yb_pick_9 :action 0))
+(define-fun action_9 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_10) true)
+      (= (select s__5f_C0 yb_arg_10) false)
+      (= (select s__5f_trustedServers yb_arg_10) false)
+      (= (select s__5f_C0 yb_arg_10) false))
+    (and
+      (= (select s__5f_C0_next yb_arg_10) true)
+      (= (select s__5f_S_next yb_arg_10) (select s__5f_S yb_arg_10))
+      (= (select s__5f_trustedClients0_next yb_arg_10) false)
+      (= (select s__5f_connectedTo0_next yb_arg_10) (select s__5f__5f_index_5f_rank yb_arg_10))
+      (= (select s__5f_trustedServers_next yb_arg_10) (select s__5f_trustedServers yb_arg_10))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_10)
+        (and (select s__5f_servers_5f_token yb_arg_10) true))
+      (= (select s__5f_clients0_5f_token_next yb_arg_10) false)
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_23_s_j Proc))
+      (=>
+        (and (not (= yb_arg_10 q_23_s_j)) (not (= q_23_s_j yb_arg_10)))
+        (and
+          (= (select s__5f_C0_next q_23_s_j) (select s__5f_C0 q_23_s_j))
+          (= (select s__5f_S_next q_23_s_j) (select s__5f_S q_23_s_j))
+          (= (select s__5f_trustedClients0_next q_23_s_j) (select s__5f_trustedClients0 q_23_s_j))
+          (= (select s__5f_connectedTo0_next q_23_s_j) (select s__5f_connectedTo0 q_23_s_j))
+          (= (select s__5f_trustedServers_next q_23_s_j) (select s__5f_trustedServers q_23_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_23_s_j)
+            (and (select s__5f_servers_5f_token q_23_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_23_s_j)
+            (and (select s__5f_clients0_5f_token q_23_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_10
+(define-fun .yb_pick_10 () Bool (! yb_pick_10 :action 0))
+(define-fun action_10 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_11) true)
+      (= (select s__5f_C0 yb_arg_12) false)
+      (= (select s__5f_trustedServers yb_arg_11) false)
+      (= (select s__5f_C0 yb_arg_12) false))
+    (and
+      (= (select s__5f_C0_next yb_arg_11) (select s__5f_C0 yb_arg_11))
+      (= (select s__5f_S_next yb_arg_11) (select s__5f_S yb_arg_11))
+      (= (select s__5f_trustedClients0_next yb_arg_11) (select s__5f_trustedClients0 yb_arg_11))
+      (= (select s__5f_connectedTo0_next yb_arg_11) (select s__5f_connectedTo0 yb_arg_11))
+      (= (select s__5f_trustedServers_next yb_arg_11) (select s__5f_trustedServers yb_arg_11))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_11)
+        (and (select s__5f_servers_5f_token yb_arg_11) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_11)
+        (and (select s__5f_clients0_5f_token yb_arg_11) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_25_s_j Proc))
+      (=>
+        (and (not (= yb_arg_11 q_25_s_j)) (= yb_arg_12 q_25_s_j) (not (= q_25_s_j yb_arg_11)))
+        (and
+          (= (select s__5f_C0_next q_25_s_j) true)
+          (= (select s__5f_S_next q_25_s_j) (select s__5f_S q_25_s_j))
+          (= (select s__5f_trustedClients0_next q_25_s_j) false)
+          (= (select s__5f_connectedTo0_next q_25_s_j) (select s__5f__5f_index_5f_rank yb_arg_11))
+          (= (select s__5f_trustedServers_next q_25_s_j) (select s__5f_trustedServers q_25_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_25_s_j)
+            (and (select s__5f_servers_5f_token q_25_s_j) true))
+          (= (select s__5f_clients0_5f_token_next q_25_s_j) false)
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))
+    (forall ((q_25_s_j Proc))
+      (=>
+        (and (not (= yb_arg_11 q_25_s_j)) (not (= yb_arg_12 q_25_s_j)) (not (= q_25_s_j yb_arg_11)))
+        (and
+          (= (select s__5f_C0_next q_25_s_j) (select s__5f_C0 q_25_s_j))
+          (= (select s__5f_S_next q_25_s_j) (select s__5f_S q_25_s_j))
+          (= (select s__5f_trustedClients0_next q_25_s_j) (select s__5f_trustedClients0 q_25_s_j))
+          (= (select s__5f_connectedTo0_next q_25_s_j) (select s__5f_connectedTo0 q_25_s_j))
+          (= (select s__5f_trustedServers_next q_25_s_j) (select s__5f_trustedServers q_25_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_25_s_j)
+            (and (select s__5f_servers_5f_token q_25_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_25_s_j)
+            (and (select s__5f_clients0_5f_token q_25_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_11
+(define-fun .yb_pick_11 () Bool (! yb_pick_11 :action 0))
+(define-fun action_11 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_13) true)
+      (= (select s__5f_C0 yb_arg_13) false)
+      (= (select s__5f_trustedServers yb_arg_13) true)
+      (= (select s__5f_C0 yb_arg_13) false))
+    (and
+      (= (select s__5f_C0_next yb_arg_13) true)
+      (= (select s__5f_S_next yb_arg_13) (select s__5f_S yb_arg_13))
+      (= (select s__5f_trustedClients0_next yb_arg_13) true)
+      (= (select s__5f_connectedTo0_next yb_arg_13) (select s__5f__5f_index_5f_rank yb_arg_13))
+      (= (select s__5f_trustedServers_next yb_arg_13) (select s__5f_trustedServers yb_arg_13))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_13)
+        (and (select s__5f_servers_5f_token yb_arg_13) true))
+      (= (select s__5f_clients0_5f_token_next yb_arg_13) false)
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_28_s_j Proc))
+      (=>
+        (and (not (= yb_arg_13 q_28_s_j)) (not (= q_28_s_j yb_arg_13)))
+        (and
+          (= (select s__5f_C0_next q_28_s_j) (select s__5f_C0 q_28_s_j))
+          (= (select s__5f_S_next q_28_s_j) (select s__5f_S q_28_s_j))
+          (= (select s__5f_trustedClients0_next q_28_s_j) (select s__5f_trustedClients0 q_28_s_j))
+          (= (select s__5f_connectedTo0_next q_28_s_j) (select s__5f_connectedTo0 q_28_s_j))
+          (= (select s__5f_trustedServers_next q_28_s_j) (select s__5f_trustedServers q_28_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_28_s_j)
+            (and (select s__5f_servers_5f_token q_28_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_28_s_j)
+            (and (select s__5f_clients0_5f_token q_28_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_12
+(define-fun .yb_pick_12 () Bool (! yb_pick_12 :action 0))
+(define-fun action_12 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_14) true)
+      (= (select s__5f_C0 yb_arg_15) false)
+      (= (select s__5f_trustedServers yb_arg_14) true)
+      (= (select s__5f_C0 yb_arg_15) false))
+    (and
+      (= (select s__5f_C0_next yb_arg_14) (select s__5f_C0 yb_arg_14))
+      (= (select s__5f_S_next yb_arg_14) (select s__5f_S yb_arg_14))
+      (= (select s__5f_trustedClients0_next yb_arg_14) (select s__5f_trustedClients0 yb_arg_14))
+      (= (select s__5f_connectedTo0_next yb_arg_14) (select s__5f_connectedTo0 yb_arg_14))
+      (= (select s__5f_trustedServers_next yb_arg_14) (select s__5f_trustedServers yb_arg_14))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_14)
+        (and (select s__5f_servers_5f_token yb_arg_14) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_14)
+        (and (select s__5f_clients0_5f_token yb_arg_14) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_30_s_j Proc))
+      (=>
+        (and (not (= yb_arg_14 q_30_s_j)) (= yb_arg_15 q_30_s_j) (not (= q_30_s_j yb_arg_14)))
+        (and
+          (= (select s__5f_C0_next q_30_s_j) true)
+          (= (select s__5f_S_next q_30_s_j) (select s__5f_S q_30_s_j))
+          (= (select s__5f_trustedClients0_next q_30_s_j) true)
+          (= (select s__5f_connectedTo0_next q_30_s_j) (select s__5f__5f_index_5f_rank yb_arg_14))
+          (= (select s__5f_trustedServers_next q_30_s_j) (select s__5f_trustedServers q_30_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_30_s_j)
+            (and (select s__5f_servers_5f_token q_30_s_j) true))
+          (= (select s__5f_clients0_5f_token_next q_30_s_j) false)
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))
+    (forall ((q_30_s_j Proc))
+      (=>
+        (and (not (= yb_arg_14 q_30_s_j)) (not (= yb_arg_15 q_30_s_j)) (not (= q_30_s_j yb_arg_14)))
+        (and
+          (= (select s__5f_C0_next q_30_s_j) (select s__5f_C0 q_30_s_j))
+          (= (select s__5f_S_next q_30_s_j) (select s__5f_S q_30_s_j))
+          (= (select s__5f_trustedClients0_next q_30_s_j) (select s__5f_trustedClients0 q_30_s_j))
+          (= (select s__5f_connectedTo0_next q_30_s_j) (select s__5f_connectedTo0 q_30_s_j))
+          (= (select s__5f_trustedServers_next q_30_s_j) (select s__5f_trustedServers q_30_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_30_s_j)
+            (and (select s__5f_servers_5f_token q_30_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_30_s_j)
+            (and (select s__5f_clients0_5f_token q_30_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_13
+(define-fun .yb_pick_13 () Bool (! yb_pick_13 :action 0))
+(define-fun action_13 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_16) true)
+      (= (select s__5f_C0 yb_arg_16) true)
+      (= (select s__5f_trustedClients0 yb_arg_16) true))
+    (and
+      (= (select s__5f_C0_next yb_arg_16) (select s__5f_C0 yb_arg_16))
+      (= (select s__5f_S_next yb_arg_16) (select s__5f_S yb_arg_16))
+      (= (select s__5f_trustedClients0_next yb_arg_16) (select s__5f_trustedClients0 yb_arg_16))
+      (= (select s__5f_connectedTo0_next yb_arg_16) (select s__5f__5f_index_5f_rank yb_arg_16))
+      (= (select s__5f_trustedServers_next yb_arg_16) (select s__5f_trustedServers yb_arg_16))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_16)
+        (and (select s__5f_servers_5f_token yb_arg_16) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_16)
+        (and (select s__5f_clients0_5f_token yb_arg_16) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_33_s_j Proc))
+      (=>
+        (and (not (= yb_arg_16 q_33_s_j)) (not (= q_33_s_j yb_arg_16)))
+        (and
+          (= (select s__5f_C0_next q_33_s_j) (select s__5f_C0 q_33_s_j))
+          (= (select s__5f_S_next q_33_s_j) (select s__5f_S q_33_s_j))
+          (= (select s__5f_trustedClients0_next q_33_s_j) (select s__5f_trustedClients0 q_33_s_j))
+          (= (select s__5f_connectedTo0_next q_33_s_j) (select s__5f_connectedTo0 q_33_s_j))
+          (= (select s__5f_trustedServers_next q_33_s_j) (select s__5f_trustedServers q_33_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_33_s_j)
+            (and (select s__5f_servers_5f_token q_33_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_33_s_j)
+            (and (select s__5f_clients0_5f_token q_33_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_14
+(define-fun .yb_pick_14 () Bool (! yb_pick_14 :action 0))
+(define-fun action_14 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_17) true)
+      (= (select s__5f_C0 yb_arg_18) true)
+      (= (select s__5f_trustedClients0 yb_arg_18) true))
+    (and
+      (= (select s__5f_C0_next yb_arg_17) (select s__5f_C0 yb_arg_17))
+      (= (select s__5f_S_next yb_arg_17) (select s__5f_S yb_arg_17))
+      (= (select s__5f_trustedClients0_next yb_arg_17) (select s__5f_trustedClients0 yb_arg_17))
+      (= (select s__5f_connectedTo0_next yb_arg_17) (select s__5f_connectedTo0 yb_arg_17))
+      (= (select s__5f_trustedServers_next yb_arg_17) (select s__5f_trustedServers yb_arg_17))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_17)
+        (and (select s__5f_servers_5f_token yb_arg_17) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_17)
+        (and (select s__5f_clients0_5f_token yb_arg_17) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_35_s_j Proc))
+      (=>
+        (and (not (= yb_arg_17 q_35_s_j)) (= yb_arg_18 q_35_s_j) (not (= q_35_s_j yb_arg_17)))
+        (and
+          (= (select s__5f_C0_next q_35_s_j) (select s__5f_C0 q_35_s_j))
+          (= (select s__5f_S_next q_35_s_j) (select s__5f_S q_35_s_j))
+          (= (select s__5f_trustedClients0_next q_35_s_j) (select s__5f_trustedClients0 q_35_s_j))
+          (= (select s__5f_connectedTo0_next q_35_s_j) (select s__5f__5f_index_5f_rank yb_arg_17))
+          (= (select s__5f_trustedServers_next q_35_s_j) (select s__5f_trustedServers q_35_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_35_s_j)
+            (and (select s__5f_servers_5f_token q_35_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_35_s_j)
+            (and (select s__5f_clients0_5f_token q_35_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))
+    (forall ((q_35_s_j Proc))
+      (=>
+        (and (not (= yb_arg_17 q_35_s_j)) (not (= yb_arg_18 q_35_s_j)) (not (= q_35_s_j yb_arg_17)))
+        (and
+          (= (select s__5f_C0_next q_35_s_j) (select s__5f_C0 q_35_s_j))
+          (= (select s__5f_S_next q_35_s_j) (select s__5f_S q_35_s_j))
+          (= (select s__5f_trustedClients0_next q_35_s_j) (select s__5f_trustedClients0 q_35_s_j))
+          (= (select s__5f_connectedTo0_next q_35_s_j) (select s__5f_connectedTo0 q_35_s_j))
+          (= (select s__5f_trustedServers_next q_35_s_j) (select s__5f_trustedServers q_35_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_35_s_j)
+            (and (select s__5f_servers_5f_token q_35_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_35_s_j)
+            (and (select s__5f_clients0_5f_token q_35_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_15
+(define-fun .yb_pick_15 () Bool (! yb_pick_15 :action 0))
+(define-fun action_15 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_19) true)
+      (= (select s__5f_C0 yb_arg_19) true)
+      (= (select s__5f_trustedClients0 yb_arg_19) false)
+      (= (select s__5f_trustedServers yb_arg_19) false))
+    (and
+      (= (select s__5f_C0_next yb_arg_19) (select s__5f_C0 yb_arg_19))
+      (= (select s__5f_S_next yb_arg_19) (select s__5f_S yb_arg_19))
+      (= (select s__5f_trustedClients0_next yb_arg_19) (select s__5f_trustedClients0 yb_arg_19))
+      (= (select s__5f_connectedTo0_next yb_arg_19) (select s__5f__5f_index_5f_rank yb_arg_19))
+      (= (select s__5f_trustedServers_next yb_arg_19) (select s__5f_trustedServers yb_arg_19))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_19)
+        (and (select s__5f_servers_5f_token yb_arg_19) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_19)
+        (and (select s__5f_clients0_5f_token yb_arg_19) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_38_s_j Proc))
+      (=>
+        (and (not (= yb_arg_19 q_38_s_j)) (not (= q_38_s_j yb_arg_19)))
+        (and
+          (= (select s__5f_C0_next q_38_s_j) (select s__5f_C0 q_38_s_j))
+          (= (select s__5f_S_next q_38_s_j) (select s__5f_S q_38_s_j))
+          (= (select s__5f_trustedClients0_next q_38_s_j) (select s__5f_trustedClients0 q_38_s_j))
+          (= (select s__5f_connectedTo0_next q_38_s_j) (select s__5f_connectedTo0 q_38_s_j))
+          (= (select s__5f_trustedServers_next q_38_s_j) (select s__5f_trustedServers q_38_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_38_s_j)
+            (and (select s__5f_servers_5f_token q_38_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_38_s_j)
+            (and (select s__5f_clients0_5f_token q_38_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_16
+(define-fun .yb_pick_16 () Bool (! yb_pick_16 :action 0))
+(define-fun action_16 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_20) true)
+      (= (select s__5f_C0 yb_arg_21) true)
+      (= (select s__5f_trustedClients0 yb_arg_21) false)
+      (= (select s__5f_trustedServers yb_arg_20) false))
+    (and
+      (= (select s__5f_C0_next yb_arg_20) (select s__5f_C0 yb_arg_20))
+      (= (select s__5f_S_next yb_arg_20) (select s__5f_S yb_arg_20))
+      (= (select s__5f_trustedClients0_next yb_arg_20) (select s__5f_trustedClients0 yb_arg_20))
+      (= (select s__5f_connectedTo0_next yb_arg_20) (select s__5f_connectedTo0 yb_arg_20))
+      (= (select s__5f_trustedServers_next yb_arg_20) (select s__5f_trustedServers yb_arg_20))
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_20)
+        (and (select s__5f_servers_5f_token yb_arg_20) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_20)
+        (and (select s__5f_clients0_5f_token yb_arg_20) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_40_s_j Proc))
+      (=>
+        (and (not (= yb_arg_20 q_40_s_j)) (= yb_arg_21 q_40_s_j) (not (= q_40_s_j yb_arg_20)))
+        (and
+          (= (select s__5f_C0_next q_40_s_j) (select s__5f_C0 q_40_s_j))
+          (= (select s__5f_S_next q_40_s_j) (select s__5f_S q_40_s_j))
+          (= (select s__5f_trustedClients0_next q_40_s_j) (select s__5f_trustedClients0 q_40_s_j))
+          (= (select s__5f_connectedTo0_next q_40_s_j) (select s__5f__5f_index_5f_rank yb_arg_20))
+          (= (select s__5f_trustedServers_next q_40_s_j) (select s__5f_trustedServers q_40_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_40_s_j)
+            (and (select s__5f_servers_5f_token q_40_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_40_s_j)
+            (and (select s__5f_clients0_5f_token q_40_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))
+    (forall ((q_40_s_j Proc))
+      (=>
+        (and (not (= yb_arg_20 q_40_s_j)) (not (= yb_arg_21 q_40_s_j)) (not (= q_40_s_j yb_arg_20)))
+        (and
+          (= (select s__5f_C0_next q_40_s_j) (select s__5f_C0 q_40_s_j))
+          (= (select s__5f_S_next q_40_s_j) (select s__5f_S q_40_s_j))
+          (= (select s__5f_trustedClients0_next q_40_s_j) (select s__5f_trustedClients0 q_40_s_j))
+          (= (select s__5f_connectedTo0_next q_40_s_j) (select s__5f_connectedTo0 q_40_s_j))
+          (= (select s__5f_trustedServers_next q_40_s_j) (select s__5f_trustedServers q_40_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_40_s_j)
+            (and (select s__5f_servers_5f_token q_40_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_40_s_j)
+            (and (select s__5f_clients0_5f_token q_40_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_17
+(define-fun .yb_pick_17 () Bool (! yb_pick_17 :action 0))
+(define-fun action_17 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_22) true)
+      (= (select s__5f_C0 yb_arg_22) true)
+      (= (select s__5f_trustedClients0 yb_arg_22) false)
+      (= s__5f_protected false))
+    (and
+      (= (select s__5f_C0_next yb_arg_22) (select s__5f_C0 yb_arg_22))
+      (= (select s__5f_S_next yb_arg_22) (select s__5f_S yb_arg_22))
+      (= (select s__5f_trustedClients0_next yb_arg_22) (select s__5f_trustedClients0 yb_arg_22))
+      (= (select s__5f_connectedTo0_next yb_arg_22) (select s__5f__5f_index_5f_rank yb_arg_22))
+      (= (select s__5f_trustedServers_next yb_arg_22) false)
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_22)
+        (and (select s__5f_servers_5f_token yb_arg_22) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_22)
+        (and (select s__5f_clients0_5f_token yb_arg_22) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_43_s_j Proc))
+      (=>
+        (and (not (= yb_arg_22 q_43_s_j)) (not (= q_43_s_j yb_arg_22)))
+        (and
+          (= (select s__5f_C0_next q_43_s_j) (select s__5f_C0 q_43_s_j))
+          (= (select s__5f_S_next q_43_s_j) (select s__5f_S q_43_s_j))
+          (= (select s__5f_trustedClients0_next q_43_s_j) (select s__5f_trustedClients0 q_43_s_j))
+          (= (select s__5f_connectedTo0_next q_43_s_j) (select s__5f_connectedTo0 q_43_s_j))
+          (= (select s__5f_trustedServers_next q_43_s_j) (select s__5f_trustedServers q_43_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_43_s_j)
+            (and (select s__5f_servers_5f_token q_43_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_43_s_j)
+            (and (select s__5f_clients0_5f_token q_43_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_18
+(define-fun .yb_pick_18 () Bool (! yb_pick_18 :action 0))
+(define-fun action_18 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_23) true)
+      (= (select s__5f_C0 yb_arg_24) true)
+      (= (select s__5f_trustedClients0 yb_arg_24) false)
+      (= s__5f_protected false))
+    (and
+      (= (select s__5f_C0_next yb_arg_23) (select s__5f_C0 yb_arg_23))
+      (= (select s__5f_S_next yb_arg_23) (select s__5f_S yb_arg_23))
+      (= (select s__5f_trustedClients0_next yb_arg_23) (select s__5f_trustedClients0 yb_arg_23))
+      (= (select s__5f_connectedTo0_next yb_arg_23) (select s__5f_connectedTo0 yb_arg_23))
+      (= (select s__5f_trustedServers_next yb_arg_23) false)
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_23)
+        (and (select s__5f_servers_5f_token yb_arg_23) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_23)
+        (and (select s__5f_clients0_5f_token yb_arg_23) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_45_s_j Proc))
+      (=>
+        (and (not (= yb_arg_23 q_45_s_j)) (= yb_arg_24 q_45_s_j) (not (= q_45_s_j yb_arg_23)))
+        (and
+          (= (select s__5f_C0_next q_45_s_j) (select s__5f_C0 q_45_s_j))
+          (= (select s__5f_S_next q_45_s_j) (select s__5f_S q_45_s_j))
+          (= (select s__5f_trustedClients0_next q_45_s_j) (select s__5f_trustedClients0 q_45_s_j))
+          (= (select s__5f_connectedTo0_next q_45_s_j) (select s__5f__5f_index_5f_rank yb_arg_23))
+          (= (select s__5f_trustedServers_next q_45_s_j) (select s__5f_trustedServers q_45_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_45_s_j)
+            (and (select s__5f_servers_5f_token q_45_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_45_s_j)
+            (and (select s__5f_clients0_5f_token q_45_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))
+    (forall ((q_45_s_j Proc))
+      (=>
+        (and (not (= yb_arg_23 q_45_s_j)) (not (= yb_arg_24 q_45_s_j)) (not (= q_45_s_j yb_arg_23)))
+        (and
+          (= (select s__5f_C0_next q_45_s_j) (select s__5f_C0 q_45_s_j))
+          (= (select s__5f_S_next q_45_s_j) (select s__5f_S q_45_s_j))
+          (= (select s__5f_trustedClients0_next q_45_s_j) (select s__5f_trustedClients0 q_45_s_j))
+          (= (select s__5f_connectedTo0_next q_45_s_j) (select s__5f_connectedTo0 q_45_s_j))
+          (= (select s__5f_trustedServers_next q_45_s_j) (select s__5f_trustedServers q_45_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_45_s_j)
+            (and (select s__5f_servers_5f_token q_45_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_45_s_j)
+            (and (select s__5f_clients0_5f_token q_45_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_19
+(define-fun .yb_pick_19 () Bool (! yb_pick_19 :action 0))
+(define-fun action_19 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_25) true)
+      (= (select s__5f_C0 yb_arg_25) true)
+      (= (select s__5f_trustedClients0 yb_arg_25) true)
+      (= (select s__5f__5f_index_5f_rank yb_arg_25) (select s__5f_connectedTo0 yb_arg_25))
+      (= s__5f_protected false))
+    (and
+      (= (select s__5f_C0_next yb_arg_25) (select s__5f_C0 yb_arg_25))
+      (= (select s__5f_S_next yb_arg_25) (select s__5f_S yb_arg_25))
+      (= (select s__5f_trustedClients0_next yb_arg_25) false)
+      (= (select s__5f_connectedTo0_next yb_arg_25) (select s__5f_connectedTo0 yb_arg_25))
+      (= (select s__5f_trustedServers_next yb_arg_25) false)
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_25)
+        (and (select s__5f_servers_5f_token yb_arg_25) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_25)
+        (and (select s__5f_clients0_5f_token yb_arg_25) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_48_s_j Proc))
+      (=>
+        (and (not (= yb_arg_25 q_48_s_j)) (not (= q_48_s_j yb_arg_25)))
+        (and
+          (= (select s__5f_C0_next q_48_s_j) (select s__5f_C0 q_48_s_j))
+          (= (select s__5f_S_next q_48_s_j) (select s__5f_S q_48_s_j))
+          (= (select s__5f_trustedClients0_next q_48_s_j) (select s__5f_trustedClients0 q_48_s_j))
+          (= (select s__5f_connectedTo0_next q_48_s_j) (select s__5f_connectedTo0 q_48_s_j))
+          (= (select s__5f_trustedServers_next q_48_s_j) (select s__5f_trustedServers q_48_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_48_s_j)
+            (and (select s__5f_servers_5f_token q_48_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_48_s_j)
+            (and (select s__5f_clients0_5f_token q_48_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+; action: transition_20
+(define-fun .yb_pick_20 () Bool (! yb_pick_20 :action 0))
+(define-fun action_20 () Bool
+  (and
+    (and
+      (= (select s__5f_S yb_arg_26) true)
+      (= (select s__5f_C0 yb_arg_27) true)
+      (= (select s__5f_trustedClients0 yb_arg_27) true)
+      (= (select s__5f__5f_index_5f_rank yb_arg_26) (select s__5f_connectedTo0 yb_arg_27))
+      (= s__5f_protected false))
+    (and
+      (= (select s__5f_C0_next yb_arg_26) (select s__5f_C0 yb_arg_26))
+      (= (select s__5f_S_next yb_arg_26) (select s__5f_S yb_arg_26))
+      (= (select s__5f_trustedClients0_next yb_arg_26) (select s__5f_trustedClients0 yb_arg_26))
+      (= (select s__5f_connectedTo0_next yb_arg_26) (select s__5f_connectedTo0 yb_arg_26))
+      (= (select s__5f_trustedServers_next yb_arg_26) false)
+      (= s__5f_protected_next s__5f_protected)
+      (= s__5f_d_5f_token_next true)
+      (=
+        (select s__5f_servers_5f_token_next yb_arg_26)
+        (and (select s__5f_servers_5f_token yb_arg_26) true))
+      (=
+        (select s__5f_clients0_5f_token_next yb_arg_26)
+        (and (select s__5f_clients0_5f_token yb_arg_26) true))
+      (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))
+    (forall ((q_50_s_j Proc))
+      (=>
+        (and (not (= yb_arg_26 q_50_s_j)) (= yb_arg_27 q_50_s_j) (not (= q_50_s_j yb_arg_26)))
+        (and
+          (= (select s__5f_C0_next q_50_s_j) (select s__5f_C0 q_50_s_j))
+          (= (select s__5f_S_next q_50_s_j) (select s__5f_S q_50_s_j))
+          (= (select s__5f_trustedClients0_next q_50_s_j) false)
+          (= (select s__5f_connectedTo0_next q_50_s_j) (select s__5f_connectedTo0 q_50_s_j))
+          (= (select s__5f_trustedServers_next q_50_s_j) (select s__5f_trustedServers q_50_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_50_s_j)
+            (and (select s__5f_servers_5f_token q_50_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_50_s_j)
+            (and (select s__5f_clients0_5f_token q_50_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))
+    (forall ((q_50_s_j Proc))
+      (=>
+        (and (not (= yb_arg_26 q_50_s_j)) (not (= yb_arg_27 q_50_s_j)) (not (= q_50_s_j yb_arg_26)))
+        (and
+          (= (select s__5f_C0_next q_50_s_j) (select s__5f_C0 q_50_s_j))
+          (= (select s__5f_S_next q_50_s_j) (select s__5f_S q_50_s_j))
+          (= (select s__5f_trustedClients0_next q_50_s_j) (select s__5f_trustedClients0 q_50_s_j))
+          (= (select s__5f_connectedTo0_next q_50_s_j) (select s__5f_connectedTo0 q_50_s_j))
+          (= (select s__5f_trustedServers_next q_50_s_j) (select s__5f_trustedServers q_50_s_j))
+          (= s__5f_protected_next s__5f_protected)
+          (= s__5f_d_5f_token_next true)
+          (=
+            (select s__5f_servers_5f_token_next q_50_s_j)
+            (and (select s__5f_servers_5f_token q_50_s_j) true))
+          (=
+            (select s__5f_clients0_5f_token_next q_50_s_j)
+            (and (select s__5f_clients0_5f_token q_50_s_j) true))
+          (= s__5f_e_5f_token_next (and s__5f_e_5f_token true)))))))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_x Proc) (q_2_s_y Proc))
+        (and
+          (and
+            (and
+              (= s__5f_protected false)
+              (=>
+                (select s__5f_C0 q_1_s_x)
+                (=>
+                  (select s__5f_S q_2_s_y)
+                  (=>
+                    (and
+                      (= (select s__5f_trustedClients0 q_1_s_x) false)
+                      (=
+                        (select s__5f__5f_index_5f_rank q_2_s_y)
+                        (select s__5f_connectedTo0 q_1_s_x)))
+                    (= (select s__5f_trustedServers q_2_s_y) false)))))
+            (=>
+              (select s__5f_C0 q_1_s_x)
+              (=>
+                (not (select s__5f_S q_2_s_y))
+                (not
+                  (= (select s__5f__5f_index_5f_rank q_2_s_y) (select s__5f_connectedTo0 q_1_s_x))))))
+          (= s__5f_d_5f_token true)
+          (= (select s__5f_servers_5f_token q_1_s_x) false)
+          (= (select s__5f_clients0_5f_token q_1_s_x) false)
+          (= s__5f_e_5f_token false)))
+      (forall ((q_53_s_a Proc) (q_54_s_b Proc))
+        (=>
+          (= (select s__5f__5f_index_5f_rank q_53_s_a) (select s__5f__5f_index_5f_rank q_54_s_b))
+          (= q_53_s_a q_54_s_b))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (=> yb_pick_6 action_6)
+        (=> yb_pick_7 action_7)
+        (=> yb_pick_8 action_8)
+        (=> yb_pick_9 action_9)
+        (=> yb_pick_10 action_10)
+        (=> yb_pick_11 action_11)
+        (=> yb_pick_12 action_12)
+        (=> yb_pick_13 action_13)
+        (=> yb_pick_14 action_14)
+        (=> yb_pick_15 action_15)
+        (=> yb_pick_16 action_16)
+        (=> yb_pick_17 action_17)
+        (=> yb_pick_18 action_18)
+        (=> yb_pick_19 action_19)
+        (=> yb_pick_20 action_20)
+        (or
+          yb_pick_0
+          yb_pick_1
+          yb_pick_2
+          yb_pick_3
+          yb_pick_4
+          yb_pick_5
+          yb_pick_6
+          yb_pick_7
+          yb_pick_8
+          yb_pick_9
+          yb_pick_10
+          yb_pick_11
+          yb_pick_12
+          yb_pick_13
+          yb_pick_14
+          yb_pick_15
+          yb_pick_16
+          yb_pick_17
+          yb_pick_18
+          yb_pick_19
+          yb_pick_20)
+        (not
+          (and
+            (or
+              yb_pick_0
+              yb_pick_1
+              yb_pick_2
+              yb_pick_3
+              yb_pick_4
+              yb_pick_5
+              yb_pick_6
+              yb_pick_7
+              yb_pick_8
+              yb_pick_9)
+            (or
+              yb_pick_10
+              yb_pick_11
+              yb_pick_12
+              yb_pick_13
+              yb_pick_14
+              yb_pick_15
+              yb_pick_16
+              yb_pick_17
+              yb_pick_18
+              yb_pick_19
+              yb_pick_20)))
+        (not
+          (and
+            (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4)
+            (or yb_pick_5 yb_pick_6 yb_pick_7 yb_pick_8 yb_pick_9)))
+        (not (and (or yb_pick_0 yb_pick_1) (or yb_pick_2 yb_pick_3 yb_pick_4)))
+        (not (and yb_pick_0 yb_pick_1))
+        (not (and yb_pick_2 (or yb_pick_3 yb_pick_4)))
+        (not (and yb_pick_3 yb_pick_4))
+        (not (and (or yb_pick_5 yb_pick_6) (or yb_pick_7 yb_pick_8 yb_pick_9)))
+        (not (and yb_pick_5 yb_pick_6))
+        (not (and yb_pick_7 (or yb_pick_8 yb_pick_9)))
+        (not (and yb_pick_8 yb_pick_9))
+        (not
+          (and
+            (or yb_pick_10 yb_pick_11 yb_pick_12 yb_pick_13 yb_pick_14)
+            (or yb_pick_15 yb_pick_16 yb_pick_17 yb_pick_18 yb_pick_19 yb_pick_20)))
+        (not (and (or yb_pick_10 yb_pick_11) (or yb_pick_12 yb_pick_13 yb_pick_14)))
+        (not (and yb_pick_10 yb_pick_11))
+        (not (and yb_pick_12 (or yb_pick_13 yb_pick_14)))
+        (not (and yb_pick_13 yb_pick_14))
+        (not (and (or yb_pick_15 yb_pick_16 yb_pick_17) (or yb_pick_18 yb_pick_19 yb_pick_20)))
+        (not (and yb_pick_15 (or yb_pick_16 yb_pick_17)))
+        (not (and yb_pick_16 yb_pick_17))
+        (not (and yb_pick_18 (or yb_pick_19 yb_pick_20)))
+        (not (and yb_pick_19 yb_pick_20)))
+      (= s__5f__5f_index_5f_rank_next s__5f__5f_index_5f_rank)
+      (forall ((q_53_s_a Proc) (q_54_s_b Proc))
+        (=>
+          (= (select s__5f__5f_index_5f_rank q_53_s_a) (select s__5f__5f_index_5f_rank q_54_s_b))
+          (= q_53_s_a q_54_s_b)))
+      (forall ((q_53_s_a Proc) (q_54_s_b Proc))
+        (=>
+          (= (select s__5f__5f_index_5f_rank q_53_s_a) (select s__5f__5f_index_5f_rank q_54_s_b))
+          (= q_53_s_a q_54_s_b))))
+    :trans
+    true))
+(define-fun property () Bool
+  (! (forall ((q_3_s_x Proc)) (=> true (not (= s__5f_e_5f_token true)))) :invar-property 0))

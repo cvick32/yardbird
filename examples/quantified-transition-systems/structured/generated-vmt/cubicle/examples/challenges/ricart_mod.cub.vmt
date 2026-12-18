@@ -1,0 +1,500 @@
+; Generated offline from cubicle/examples/challenges/ricart_mod.cub
+; Source SHA-256: 09a4d217a7a02253180a13f184140b6d60d97ac3afdf79f500f70e11ab0e1a96
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Process witnesses form an uninterpreted sort with injective integer rank; stored proc values are integers and may lie outside its image.
+; First-order encoding admits infinite domains; no finiteness axiom is added.
+; Action and unsafe parameters are distinct. Init parameters need not be distinct.
+; Updates are simultaneous; the last case branch is unconditional.
+(declare-sort Proc 0)
+(declare-sort s_location 0)
+(declare-fun s_Idle () s_location)
+(declare-fun s_Idle_next () s_location)
+(declare-fun s_Wait () s_location)
+(declare-fun s_Wait_next () s_location)
+(declare-fun s_Use () s_location)
+(declare-fun s_Use_next () s_location)
+(declare-fun s_Exiting () s_location)
+(declare-fun s_Exiting_next () s_location)
+(declare-fun s_Empty () s_location)
+(declare-fun s_Empty_next () s_location)
+(declare-fun s_Req () s_location)
+(declare-fun s_Req_next () s_location)
+(declare-fun s_Ack () s_location)
+(declare-fun s_Ack_next () s_location)
+(declare-fun s_Ok () s_location)
+(declare-fun s_Ok_next () s_location)
+(declare-fun s_Timer () Real)
+(declare-fun s_Timer_next () Real)
+(declare-fun s_State () (Array Proc s_location))
+(declare-fun s_State_next () (Array Proc s_location))
+(declare-fun s_Sender () (Array Proc Int))
+(declare-fun s_Sender_next () (Array Proc Int))
+(declare-fun s_Receiver () (Array Proc Int))
+(declare-fun s_Receiver_next () (Array Proc Int))
+(declare-fun s_Clock () (Array Proc Real))
+(declare-fun s_Clock_next () (Array Proc Real))
+(declare-fun s_Last () (Array Proc Real))
+(declare-fun s_Last_next () (Array Proc Real))
+(declare-fun s_Tick () Real)
+(declare-fun s_Tick_next () Real)
+(declare-fun s__5f__5f_proc_5f_rank () (Array Proc Int))
+(declare-fun s__5f__5f_proc_5f_rank_next () (Array Proc Int))
+(declare-fun yb_arg_0 () Proc)
+(declare-fun yb_arg_1 () Proc)
+(declare-fun yb_arg_2 () Proc)
+(declare-fun yb_arg_3 () Proc)
+(declare-fun yb_arg_4 () Proc)
+(declare-fun yb_arg_5 () Proc)
+(declare-fun yb_arg_6 () Proc)
+(declare-fun yb_arg_7 () Proc)
+(declare-fun yb_arg_8 () Proc)
+(declare-fun yb_arg_9 () Proc)
+(declare-fun yb_arg_10 () Proc)
+(declare-fun yb_arg_11 () Proc)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+; source symbol: Idle
+(define-fun link_0 () s_location (! s_Idle :next s_Idle_next))
+; source symbol: Wait
+(define-fun link_1 () s_location (! s_Wait :next s_Wait_next))
+; source symbol: Use
+(define-fun link_2 () s_location (! s_Use :next s_Use_next))
+; source symbol: Exiting
+(define-fun link_3 () s_location (! s_Exiting :next s_Exiting_next))
+; source symbol: Empty
+(define-fun link_4 () s_location (! s_Empty :next s_Empty_next))
+; source symbol: Req
+(define-fun link_5 () s_location (! s_Req :next s_Req_next))
+; source symbol: Ack
+(define-fun link_6 () s_location (! s_Ack :next s_Ack_next))
+; source symbol: Ok
+(define-fun link_7 () s_location (! s_Ok :next s_Ok_next))
+; source symbol: Timer
+(define-fun link_8 () Real (! s_Timer :next s_Timer_next))
+; source symbol: State
+(define-fun link_9 () (Array Proc s_location) (! s_State :next s_State_next))
+; source symbol: Sender
+(define-fun link_10 () (Array Proc Int) (! s_Sender :next s_Sender_next))
+; source symbol: Receiver
+(define-fun link_11 () (Array Proc Int) (! s_Receiver :next s_Receiver_next))
+; source symbol: Clock
+(define-fun link_12 () (Array Proc Real) (! s_Clock :next s_Clock_next))
+; source symbol: Last
+(define-fun link_13 () (Array Proc Real) (! s_Last :next s_Last_next))
+; source symbol: Tick
+(define-fun link_14 () Real (! s_Tick :next s_Tick_next))
+; source symbol: __proc_rank
+(define-fun link_15 () (Array Proc Int) (! s__5f__5f_proc_5f_rank :next s__5f__5f_proc_5f_rank_next))
+; action: t1
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and (= (select s_State yb_arg_0) s_Idle) (< (/ (to_real 0) (to_real 10)) s_Tick))
+    (= s_Timer_next (+ s_Timer s_Tick))
+    (forall ((q_6_s_j Proc))
+      (=
+        (select s_State_next q_6_s_j)
+        (ite
+          (= q_6_s_j yb_arg_0)
+          s_Wait
+          (ite
+            (and
+              (= (select s_State q_6_s_j) s_Empty)
+              (= (select s_Sender q_6_s_j) (select s__5f__5f_proc_5f_rank yb_arg_0)))
+            s_Req
+            (select s_State q_6_s_j)))))
+    (forall ((q_7_s_j Proc))
+      (=
+        (select s_Clock_next q_7_s_j)
+        (ite
+          (= q_7_s_j yb_arg_0)
+          s_Timer
+          (ite
+            (and
+              (= (select s_State q_7_s_j) s_Empty)
+              (= (select s_Sender q_7_s_j) (select s__5f__5f_proc_5f_rank yb_arg_0)))
+            s_Timer
+            (select s_Clock q_7_s_j)))))
+    (= s_Last_next (store s_Last yb_arg_0 s_Timer))
+    (= s_Sender_next s_Sender)
+    (= s_Receiver_next s_Receiver)))
+; action: t2
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (not (= yb_arg_1 yb_arg_2))
+    (and
+      (= (select s_State yb_arg_1) s_Wait)
+      (and
+        (= (select s_State yb_arg_2) s_Ack)
+        (and
+          (= (select s_Sender yb_arg_2) (select s__5f__5f_proc_5f_rank yb_arg_1))
+          (< (/ (to_real 0) (to_real 10)) s_Tick))))
+    (= s_Timer_next (+ s_Timer s_Tick))
+    (forall ((q_11_s_j Proc))
+      (=
+        (select s_State_next q_11_s_j)
+        (ite
+          (= q_11_s_j yb_arg_1)
+          s_Wait
+          (ite (= q_11_s_j yb_arg_2) s_Ok (select s_State q_11_s_j)))))
+    (forall ((q_12_s_j Proc))
+      (=
+        (select s_Clock_next q_12_s_j)
+        (ite
+          (= q_12_s_j yb_arg_1)
+          s_Timer
+          (ite (= q_12_s_j yb_arg_2) s_Timer (select s_Clock q_12_s_j)))))
+    (= s_Sender_next s_Sender)
+    (= s_Receiver_next s_Receiver)
+    (= s_Last_next s_Last)))
+; action: t3
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (= (select s_State yb_arg_3) s_Wait)
+      (forall ((q_14_s_j Proc))
+        (=>
+          (not (= q_14_s_j yb_arg_3))
+          (or
+            (not (= (select s_Sender q_14_s_j) (select s__5f__5f_proc_5f_rank yb_arg_3)))
+            (= (select s_State q_14_s_j) s_Ok)))))
+    (= s_State_next (store s_State yb_arg_3 s_Use))
+    (= s_Timer_next s_Timer)
+    (= s_Sender_next s_Sender)
+    (= s_Receiver_next s_Receiver)
+    (= s_Clock_next s_Clock)
+    (= s_Last_next s_Last)))
+; action: t4a
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (= (select s_State yb_arg_4) s_Use)
+    (forall ((q_17_s_j Proc))
+      (=
+        (select s_State_next q_17_s_j)
+        (ite
+          (= q_17_s_j yb_arg_4)
+          s_Exiting
+          (ite
+            (and
+              (= (select s_State q_17_s_j) s_Ok)
+              (= (select s_Sender q_17_s_j) (select s__5f__5f_proc_5f_rank yb_arg_4)))
+            s_Empty
+            (select s_State q_17_s_j)))))
+    (= s_Timer_next s_Timer)
+    (= s_Sender_next s_Sender)
+    (= s_Receiver_next s_Receiver)
+    (= s_Clock_next s_Clock)
+    (= s_Last_next s_Last)))
+; action: t4b
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (= (select s_State yb_arg_5) s_Exiting)
+      (and
+        (< (/ (to_real 0) (to_real 10)) s_Tick)
+        (forall ((q_19_s_j Proc))
+          (=>
+            (not (= q_19_s_j yb_arg_5))
+            (and
+              (= (select s_Receiver q_19_s_j) (select s__5f__5f_proc_5f_rank yb_arg_5))
+              (= (select s_State q_19_s_j) s_Req))))))
+    (= s_Timer_next (+ s_Timer s_Tick))
+    (= s_State_next (store s_State yb_arg_5 s_Idle))
+    (forall ((q_21_s_j Proc)) (= (select s_Clock_next q_21_s_j) s_Timer))
+    (= s_Sender_next s_Sender)
+    (= s_Receiver_next s_Receiver)
+    (= s_Last_next s_Last)))
+; action: t5
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (not (= yb_arg_6 yb_arg_7))
+    (and
+      (= (select s_State yb_arg_6) s_Idle)
+      (and
+        (< (/ (to_real 0) (to_real 10)) s_Tick)
+        (and
+          (= (select s_State yb_arg_7) s_Req)
+          (and
+            (= (select s_Receiver yb_arg_7) (select s__5f__5f_proc_5f_rank yb_arg_6))
+            (<= (select s_Clock yb_arg_7) (select s_Clock yb_arg_6))))))
+    (= s_Timer_next (+ s_Timer s_Tick))
+    (forall ((q_24_s_j Proc))
+      (=
+        (select s_State_next q_24_s_j)
+        (ite
+          (= q_24_s_j yb_arg_6)
+          s_Idle
+          (ite (= q_24_s_j yb_arg_7) s_Ack (select s_State q_24_s_j)))))
+    (forall ((q_25_s_j Proc))
+      (=
+        (select s_Clock_next q_25_s_j)
+        (ite
+          (= q_25_s_j yb_arg_6)
+          s_Timer
+          (ite (= q_25_s_j yb_arg_7) s_Timer (select s_Clock q_25_s_j)))))
+    (= s_Sender_next s_Sender)
+    (= s_Receiver_next s_Receiver)
+    (= s_Last_next s_Last)))
+; action: t6
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (not (= yb_arg_8 yb_arg_9))
+    (and
+      (= (select s_State yb_arg_8) s_Wait)
+      (and
+        (< (/ (to_real 0) (to_real 10)) s_Tick)
+        (and
+          (= (select s_State yb_arg_9) s_Req)
+          (and
+            (= (select s_Receiver yb_arg_9) (select s__5f__5f_proc_5f_rank yb_arg_8))
+            (< (select s_Clock yb_arg_9) (select s_Last yb_arg_8))))))
+    (= s_Timer_next (+ s_Timer s_Tick))
+    (forall ((q_28_s_j Proc))
+      (=
+        (select s_State_next q_28_s_j)
+        (ite
+          (= q_28_s_j yb_arg_8)
+          s_Wait
+          (ite (= q_28_s_j yb_arg_9) s_Ack (select s_State q_28_s_j)))))
+    (forall ((q_29_s_j Proc))
+      (=
+        (select s_Clock_next q_29_s_j)
+        (ite
+          (= q_29_s_j yb_arg_8)
+          s_Timer
+          (ite (= q_29_s_j yb_arg_9) s_Timer (select s_Clock q_29_s_j)))))
+    (= s_Sender_next s_Sender)
+    (= s_Receiver_next s_Receiver)
+    (= s_Last_next s_Last)))
+; action: t7
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (not (= yb_arg_10 yb_arg_11))
+    (and
+      (= (select s_State yb_arg_10) s_Wait)
+      (and
+        (< (/ (to_real 0) (to_real 10)) s_Tick)
+        (and
+          (= (select s_State yb_arg_11) s_Req)
+          (and
+            (= (select s_Receiver yb_arg_11) (select s__5f__5f_proc_5f_rank yb_arg_10))
+            (and
+              (= (select s_Clock yb_arg_11) (select s_Last yb_arg_10))
+              (< (select s_Sender yb_arg_11) (select s__5f__5f_proc_5f_rank yb_arg_10)))))))
+    (= s_Timer_next (+ s_Timer s_Tick))
+    (forall ((q_32_s_j Proc))
+      (=
+        (select s_State_next q_32_s_j)
+        (ite
+          (= q_32_s_j yb_arg_10)
+          s_Wait
+          (ite (= q_32_s_j yb_arg_11) s_Ack (select s_State q_32_s_j)))))
+    (forall ((q_33_s_j Proc))
+      (=
+        (select s_Clock_next q_33_s_j)
+        (ite
+          (= q_33_s_j yb_arg_10)
+          s_Timer
+          (ite (= q_33_s_j yb_arg_11) s_Timer (select s_Clock q_33_s_j)))))
+    (= s_Sender_next s_Sender)
+    (= s_Receiver_next s_Receiver)
+    (= s_Last_next s_Last)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_2_s_z Proc))
+        (and
+          (= (select s_State q_2_s_z) s_Empty)
+          (and
+            (= (select s_Clock q_2_s_z) (/ (to_real 0) (to_real 10)))
+            (and
+              (= (select s_Last q_2_s_z) (/ (to_real 0) (to_real 10)))
+              (= s_Timer (/ (to_real 10) (to_real 10)))))))
+      (and
+        (not (= s_Idle s_Wait))
+        (not (= s_Idle s_Use))
+        (not (= s_Idle s_Exiting))
+        (not (= s_Idle s_Empty))
+        (not (= s_Idle s_Req))
+        (not (= s_Idle s_Ack))
+        (not (= s_Idle s_Ok))
+        (not (= s_Wait s_Use))
+        (not (= s_Wait s_Exiting))
+        (not (= s_Wait s_Empty))
+        (not (= s_Wait s_Req))
+        (not (= s_Wait s_Ack))
+        (not (= s_Wait s_Ok))
+        (not (= s_Use s_Exiting))
+        (not (= s_Use s_Empty))
+        (not (= s_Use s_Req))
+        (not (= s_Use s_Ack))
+        (not (= s_Use s_Ok))
+        (not (= s_Exiting s_Empty))
+        (not (= s_Exiting s_Req))
+        (not (= s_Exiting s_Ack))
+        (not (= s_Exiting s_Ok))
+        (not (= s_Empty s_Req))
+        (not (= s_Empty s_Ack))
+        (not (= s_Empty s_Ok))
+        (not (= s_Req s_Ack))
+        (not (= s_Req s_Ok))
+        (not (= s_Ack s_Ok)))
+      (forall ((q_1_s_enum s_location))
+        (or
+          (= q_1_s_enum s_Idle)
+          (= q_1_s_enum s_Wait)
+          (= q_1_s_enum s_Use)
+          (= q_1_s_enum s_Exiting)
+          (= q_1_s_enum s_Empty)
+          (= q_1_s_enum s_Req)
+          (= q_1_s_enum s_Ack)
+          (= q_1_s_enum s_Ok)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (=> yb_pick_6 action_6)
+        (=> yb_pick_7 action_7)
+        (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6 yb_pick_7)
+        (not
+          (and
+            (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3)
+            (or yb_pick_4 yb_pick_5 yb_pick_6 yb_pick_7)))
+        (not (and (or yb_pick_0 yb_pick_1) (or yb_pick_2 yb_pick_3)))
+        (not (and yb_pick_0 yb_pick_1))
+        (not (and yb_pick_2 yb_pick_3))
+        (not (and (or yb_pick_4 yb_pick_5) (or yb_pick_6 yb_pick_7)))
+        (not (and yb_pick_4 yb_pick_5))
+        (not (and yb_pick_6 yb_pick_7)))
+      (= s_Idle_next s_Idle)
+      (= s_Wait_next s_Wait)
+      (= s_Use_next s_Use)
+      (= s_Exiting_next s_Exiting)
+      (= s_Empty_next s_Empty)
+      (= s_Req_next s_Req)
+      (= s_Ack_next s_Ack)
+      (= s_Ok_next s_Ok)
+      (= s_Tick_next s_Tick)
+      (= s__5f__5f_proc_5f_rank_next s__5f__5f_proc_5f_rank)
+      (and
+        (not (= s_Idle s_Wait))
+        (not (= s_Idle s_Use))
+        (not (= s_Idle s_Exiting))
+        (not (= s_Idle s_Empty))
+        (not (= s_Idle s_Req))
+        (not (= s_Idle s_Ack))
+        (not (= s_Idle s_Ok))
+        (not (= s_Wait s_Use))
+        (not (= s_Wait s_Exiting))
+        (not (= s_Wait s_Empty))
+        (not (= s_Wait s_Req))
+        (not (= s_Wait s_Ack))
+        (not (= s_Wait s_Ok))
+        (not (= s_Use s_Exiting))
+        (not (= s_Use s_Empty))
+        (not (= s_Use s_Req))
+        (not (= s_Use s_Ack))
+        (not (= s_Use s_Ok))
+        (not (= s_Exiting s_Empty))
+        (not (= s_Exiting s_Req))
+        (not (= s_Exiting s_Ack))
+        (not (= s_Exiting s_Ok))
+        (not (= s_Empty s_Req))
+        (not (= s_Empty s_Ack))
+        (not (= s_Empty s_Ok))
+        (not (= s_Req s_Ack))
+        (not (= s_Req s_Ok))
+        (not (= s_Ack s_Ok)))
+      (forall ((q_1_s_enum s_location))
+        (or
+          (= q_1_s_enum s_Idle)
+          (= q_1_s_enum s_Wait)
+          (= q_1_s_enum s_Use)
+          (= q_1_s_enum s_Exiting)
+          (= q_1_s_enum s_Empty)
+          (= q_1_s_enum s_Req)
+          (= q_1_s_enum s_Ack)
+          (= q_1_s_enum s_Ok)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b)))
+      (and
+        (not (= s_Idle s_Wait))
+        (not (= s_Idle s_Use))
+        (not (= s_Idle s_Exiting))
+        (not (= s_Idle s_Empty))
+        (not (= s_Idle s_Req))
+        (not (= s_Idle s_Ack))
+        (not (= s_Idle s_Ok))
+        (not (= s_Wait s_Use))
+        (not (= s_Wait s_Exiting))
+        (not (= s_Wait s_Empty))
+        (not (= s_Wait s_Req))
+        (not (= s_Wait s_Ack))
+        (not (= s_Wait s_Ok))
+        (not (= s_Use s_Exiting))
+        (not (= s_Use s_Empty))
+        (not (= s_Use s_Req))
+        (not (= s_Use s_Ack))
+        (not (= s_Use s_Ok))
+        (not (= s_Exiting s_Empty))
+        (not (= s_Exiting s_Req))
+        (not (= s_Exiting s_Ack))
+        (not (= s_Exiting s_Ok))
+        (not (= s_Empty s_Req))
+        (not (= s_Empty s_Ack))
+        (not (= s_Empty s_Ok))
+        (not (= s_Req s_Ack))
+        (not (= s_Req s_Ok))
+        (not (= s_Ack s_Ok)))
+      (forall ((q_1_s_enum s_location))
+        (or
+          (= q_1_s_enum s_Idle)
+          (= q_1_s_enum s_Wait)
+          (= q_1_s_enum s_Use)
+          (= q_1_s_enum s_Exiting)
+          (= q_1_s_enum s_Empty)
+          (= q_1_s_enum s_Req)
+          (= q_1_s_enum s_Ack)
+          (= q_1_s_enum s_Ok)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_3_s_z1 Proc) (q_4_s_z2 Proc))
+      (=>
+        (not (= q_3_s_z1 q_4_s_z2))
+        (not (and (= (select s_State q_3_s_z1) s_Use) (= (select s_State q_4_s_z2) s_Use)))))
+    :invar-property
+    0))

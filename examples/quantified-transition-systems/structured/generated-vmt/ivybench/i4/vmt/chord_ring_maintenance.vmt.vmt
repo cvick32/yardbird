@@ -1,0 +1,494 @@
+; Generated offline from ivybench/i4/vmt/chord_ring_maintenance.vmt
+; Source SHA-256: 886ebec7d0267a673ce8be66976f426a13a313753d7c508df01c488b8be166e3
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Normalized IC3PO :action dialect; omitted state symbols framed per action.
+; Unpaired non-global auxiliaries are unconstrained per-frame inputs.
+; :sort cardinalities are finite-instance hints, not domain axioms.
+(declare-sort s_node 0)
+(declare-fun s__5f__5f_a () (Array s_node Bool))
+(declare-fun s__5f__5f_a_next () (Array s_node Bool))
+(declare-fun s__5f__5f_error () (Array s_node Bool))
+(declare-fun s__5f__5f_error_next () (Array s_node Bool))
+(declare-fun s__5f__5f_in_5f_s1 () (Array s_node Bool))
+(declare-fun s__5f__5f_in_5f_s1_next () (Array s_node Bool))
+(declare-fun s__5f__5f_in_5f_s2 () (Array s_node Bool))
+(declare-fun s__5f__5f_in_5f_s2_next () (Array s_node Bool))
+(declare-fun s__5f__5f_p () (Array s_node (Array s_node Bool)))
+(declare-fun s__5f__5f_p_next () (Array s_node (Array s_node Bool)))
+(declare-fun s__5f__5f_reach () (Array s_node Bool))
+(declare-fun s__5f__5f_reach_next () (Array s_node Bool))
+(declare-fun s__5f__5f_s1 () (Array s_node (Array s_node Bool)))
+(declare-fun s__5f__5f_s1_next () (Array s_node (Array s_node Bool)))
+(declare-fun s__5f__5f_s2 () (Array s_node (Array s_node Bool)))
+(declare-fun s__5f__5f_s2_next () (Array s_node (Array s_node Bool)))
+(declare-fun s_org () s_node)
+(declare-fun s_org_next () s_node)
+(declare-fun s_other () s_node)
+(declare-fun s_other_next () s_node)
+(declare-fun s_ring_2e_btw () (Array s_node (Array s_node (Array s_node Bool))))
+(declare-fun s_ring_2e_btw_next () (Array s_node (Array s_node (Array s_node Bool))))
+(declare-fun yb_arg_0 () s_node)
+(declare-fun yb_arg_1 () s_node)
+(declare-fun yb_arg_2 () s_node)
+(declare-fun yb_arg_3 () s_node)
+(declare-fun yb_arg_4 () s_node)
+(declare-fun yb_arg_5 () s_node)
+(declare-fun yb_arg_6 () s_node)
+(declare-fun yb_arg_7 () s_node)
+(declare-fun yb_arg_8 () s_node)
+(declare-fun yb_arg_9 () s_node)
+(declare-fun yb_arg_10 () s_node)
+(declare-fun yb_arg_11 () s_node)
+(declare-fun yb_arg_12 () s_node)
+(declare-fun yb_arg_13 () s_node)
+(declare-fun yb_arg_14 () s_node)
+(declare-fun yb_arg_15 () s_node)
+(declare-fun yb_arg_16 () s_node)
+(declare-fun yb_arg_17 () s_node)
+(declare-fun yb_arg_18 () s_node)
+(declare-fun yb_arg_19 () s_node)
+(declare-fun yb_arg_20 () s_node)
+(declare-fun yb_arg_21 () s_node)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+(declare-fun yb_pick_8 () Bool)
+; source symbol: __a
+(define-fun link_0 () (Array s_node Bool) (! s__5f__5f_a :next s__5f__5f_a_next))
+; source symbol: __error
+(define-fun link_1 () (Array s_node Bool) (! s__5f__5f_error :next s__5f__5f_error_next))
+; source symbol: __in_s1
+(define-fun link_2 () (Array s_node Bool) (! s__5f__5f_in_5f_s1 :next s__5f__5f_in_5f_s1_next))
+; source symbol: __in_s2
+(define-fun link_3 () (Array s_node Bool) (! s__5f__5f_in_5f_s2 :next s__5f__5f_in_5f_s2_next))
+; source symbol: __p
+(define-fun link_4 () (Array s_node (Array s_node Bool)) (! s__5f__5f_p :next s__5f__5f_p_next))
+; source symbol: __reach
+(define-fun link_5 () (Array s_node Bool) (! s__5f__5f_reach :next s__5f__5f_reach_next))
+; source symbol: __s1
+(define-fun link_6 () (Array s_node (Array s_node Bool)) (! s__5f__5f_s1 :next s__5f__5f_s1_next))
+; source symbol: __s2
+(define-fun link_7 () (Array s_node (Array s_node Bool)) (! s__5f__5f_s2 :next s__5f__5f_s2_next))
+; source symbol: org
+(define-fun link_8 () s_node (! s_org :next s_org_next))
+; source symbol: other
+(define-fun link_9 () s_node (! s_other :next s_other_next))
+; source symbol: ring.btw
+(define-fun link_10 () (Array s_node (Array s_node (Array s_node Bool))) (! s_ring_2e_btw :next s_ring_2e_btw_next))
+; action: ext:fail
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (= s__5f__5f_a_next (store s__5f__5f_a yb_arg_0 false))
+      (forall ((q_28_s_V0 s_node) (q_29_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_p_next q_28_s_V0) q_29_s_V1)
+          (ite (= q_28_s_V0 yb_arg_0) false (select (select s__5f__5f_p q_28_s_V0) q_29_s_V1))))
+      (forall ((q_30_s_V0 s_node) (q_31_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_s1_next q_30_s_V0) q_31_s_V1)
+          (ite (= q_30_s_V0 yb_arg_0) false (select (select s__5f__5f_s1 q_30_s_V0) q_31_s_V1))))
+      (= s__5f__5f_in_5f_s1_next (store s__5f__5f_in_5f_s1 yb_arg_0 false))
+      (forall ((q_33_s_V0 s_node) (q_34_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_s2_next q_33_s_V0) q_34_s_V1)
+          (ite (= q_33_s_V0 yb_arg_0) false (select (select s__5f__5f_s2 q_33_s_V0) q_34_s_V1))))
+      (= s__5f__5f_in_5f_s2_next (store s__5f__5f_in_5f_s2 yb_arg_0 false))
+      (select s__5f__5f_a yb_arg_0)
+      (not (= yb_arg_0 s_org))
+      (forall ((q_36_s_Y s_node))
+        (=> (select (select s__5f__5f_s1 q_36_s_Y) yb_arg_0) (select s__5f__5f_in_5f_s2 q_36_s_Y)))
+      (forall ((q_37_s_Y s_node) (q_38_s_Z s_node))
+        (=>
+          (and
+            (select (select s__5f__5f_s1 q_37_s_Y) yb_arg_0)
+            (select (select s__5f__5f_s2 q_37_s_Y) q_38_s_Z))
+          (select s__5f__5f_a q_38_s_Z)))
+      (forall ((q_39_s_X s_node) (q_40_s_Y s_node))
+        (=>
+          (and
+            (select (select s__5f__5f_s1 q_39_s_X) q_40_s_Y)
+            (select (select s__5f__5f_s2 q_39_s_X) yb_arg_0))
+          (and (not (= q_40_s_Y yb_arg_0)) (select s__5f__5f_a q_40_s_Y)))))
+    (= s__5f__5f_error_next s__5f__5f_error)
+    (= s__5f__5f_reach_next s__5f__5f_reach)))
+; action: ext:inherit
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (forall ((q_44_s_V0 s_node) (q_45_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_s2_next q_44_s_V0) q_45_s_V1)
+          (ite
+            (= q_44_s_V0 yb_arg_1)
+            (= q_45_s_V1 yb_arg_3)
+            (select (select s__5f__5f_s2 q_44_s_V0) q_45_s_V1))))
+      (= s__5f__5f_in_5f_s2_next (store s__5f__5f_in_5f_s2 yb_arg_1 true))
+      (select s__5f__5f_a yb_arg_1)
+      (select (select s__5f__5f_s1 yb_arg_1) yb_arg_2)
+      (select s__5f__5f_a yb_arg_2)
+      (select (select s__5f__5f_s1 yb_arg_2) yb_arg_3))
+    (= s__5f__5f_a_next s__5f__5f_a)
+    (= s__5f__5f_error_next s__5f__5f_error)
+    (= s__5f__5f_in_5f_s1_next s__5f__5f_in_5f_s1)
+    (= s__5f__5f_p_next s__5f__5f_p)
+    (= s__5f__5f_reach_next s__5f__5f_reach)
+    (= s__5f__5f_s1_next s__5f__5f_s1)))
+; action: ext:join
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (= s__5f__5f_a_next (store s__5f__5f_a yb_arg_4 true))
+      (forall ((q_50_s_V0 s_node) (q_51_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_s1_next q_50_s_V0) q_51_s_V1)
+          (ite
+            (= q_50_s_V0 yb_arg_4)
+            (= yb_arg_5 q_51_s_V1)
+            (select (select s__5f__5f_s1 q_50_s_V0) q_51_s_V1))))
+      (= s__5f__5f_in_5f_s1_next (store s__5f__5f_in_5f_s1 yb_arg_4 true))
+      (forall ((q_53_s_V0 s_node) (q_54_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_s2_next q_53_s_V0) q_54_s_V1)
+          (ite (= q_53_s_V0 yb_arg_4) false (select (select s__5f__5f_s2 q_53_s_V0) q_54_s_V1))))
+      (= s__5f__5f_in_5f_s2_next (store s__5f__5f_in_5f_s2 yb_arg_4 false))
+      (forall ((q_56_s_V0 s_node) (q_57_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_p_next q_56_s_V0) q_57_s_V1)
+          (ite (= q_56_s_V0 yb_arg_4) false (select (select s__5f__5f_p q_56_s_V0) q_57_s_V1))))
+      (not (select s__5f__5f_a yb_arg_4))
+      (select s__5f__5f_a yb_arg_5)
+      (not (select (select (select s_ring_2e_btw yb_arg_4) s_org) yb_arg_5)))
+    (= s__5f__5f_error_next s__5f__5f_error)
+    (= s__5f__5f_reach_next s__5f__5f_reach)))
+; action: ext:notify
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and
+      (and
+        (forall ((q_61_s_V0 s_node) (q_62_s_V1 s_node))
+          (=
+            (select (select s__5f__5f_p_next q_61_s_V0) q_62_s_V1)
+            (ite
+              (= q_61_s_V0 yb_arg_7)
+              (= q_62_s_V1 yb_arg_6)
+              (select (select s__5f__5f_p q_61_s_V0) q_62_s_V1))))
+        (select s__5f__5f_a yb_arg_6)
+        (select (select s__5f__5f_s1 yb_arg_6) yb_arg_7)
+        (select s__5f__5f_a yb_arg_7)
+        (forall ((q_63_s_X s_node))
+          (or
+            (select (select s__5f__5f_p yb_arg_7) yb_arg_8)
+            (not (select (select s__5f__5f_p yb_arg_7) q_63_s_X))))
+        (select (select (select s_ring_2e_btw yb_arg_8) yb_arg_6) yb_arg_7)))
+    (= s__5f__5f_a_next s__5f__5f_a)
+    (= s__5f__5f_error_next s__5f__5f_error)
+    (= s__5f__5f_in_5f_s1_next s__5f__5f_in_5f_s1)
+    (= s__5f__5f_in_5f_s2_next s__5f__5f_in_5f_s2)
+    (= s__5f__5f_reach_next s__5f__5f_reach)
+    (= s__5f__5f_s1_next s__5f__5f_s1)
+    (= s__5f__5f_s2_next s__5f__5f_s2)))
+; action: ext:reach_org
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (= s__5f__5f_reach_next (store s__5f__5f_reach yb_arg_9 true))
+      (or
+        (and
+          (select (select s__5f__5f_s1 yb_arg_9) yb_arg_10)
+          (select s__5f__5f_a yb_arg_10)
+          (select s__5f__5f_reach yb_arg_10))
+        (and
+          (select (select s__5f__5f_s1 yb_arg_9) yb_arg_10)
+          (not (select s__5f__5f_a yb_arg_10))
+          (select (select s__5f__5f_s2 yb_arg_9) yb_arg_11)
+          (select s__5f__5f_a yb_arg_11)
+          (select s__5f__5f_reach yb_arg_11))))
+    (= s__5f__5f_a_next s__5f__5f_a)
+    (= s__5f__5f_error_next s__5f__5f_error)
+    (= s__5f__5f_in_5f_s1_next s__5f__5f_in_5f_s1)
+    (= s__5f__5f_in_5f_s2_next s__5f__5f_in_5f_s2)
+    (= s__5f__5f_p_next s__5f__5f_p)
+    (= s__5f__5f_s1_next s__5f__5f_s1)
+    (= s__5f__5f_s2_next s__5f__5f_s2)))
+; action: ext:remove
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (and
+      (forall ((q_71_s_V0 s_node) (q_72_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_s1_next q_71_s_V0) q_72_s_V1)
+          (ite
+            (= q_71_s_V0 yb_arg_12)
+            (= q_72_s_V1 yb_arg_14)
+            (select (select s__5f__5f_s1 q_71_s_V0) q_72_s_V1))))
+      (= s__5f__5f_in_5f_s1_next (store s__5f__5f_in_5f_s1 yb_arg_12 true))
+      (forall ((q_74_s_V0 s_node) (q_75_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_s2_next q_74_s_V0) q_75_s_V1)
+          (ite (= q_74_s_V0 yb_arg_12) false (select (select s__5f__5f_s2 q_74_s_V0) q_75_s_V1))))
+      (= s__5f__5f_in_5f_s2_next (store s__5f__5f_in_5f_s2 yb_arg_12 false))
+      (select s__5f__5f_a yb_arg_12)
+      (select (select s__5f__5f_s1 yb_arg_12) yb_arg_13)
+      (not (select s__5f__5f_a yb_arg_13))
+      (select (select s__5f__5f_s2 yb_arg_12) yb_arg_14))
+    (= s__5f__5f_a_next s__5f__5f_a)
+    (= s__5f__5f_error_next s__5f__5f_error)
+    (= s__5f__5f_p_next s__5f__5f_p)
+    (= s__5f__5f_reach_next s__5f__5f_reach)))
+; action: ext:remove_org
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (and
+      (= s__5f__5f_reach_next (store s__5f__5f_reach yb_arg_15 false))
+      (not (= yb_arg_15 s_org))
+      (select (select s__5f__5f_s1 yb_arg_15) yb_arg_16)
+      (or (not (select s__5f__5f_a yb_arg_16)) (not (select s__5f__5f_reach yb_arg_16)))
+      (forall ((q_81_s_Z s_node))
+        (=>
+          (not (select s__5f__5f_a yb_arg_16))
+          (or
+            (not (select (select s__5f__5f_s2 yb_arg_15) q_81_s_Z))
+            (select (select s__5f__5f_s2 yb_arg_15) yb_arg_17))))
+      (=>
+        (and
+          (not (select s__5f__5f_a yb_arg_16))
+          (select (select s__5f__5f_s2 yb_arg_15) yb_arg_17))
+        (or (not (select s__5f__5f_a yb_arg_17)) (not (select s__5f__5f_reach yb_arg_17)))))
+    (= s__5f__5f_a_next s__5f__5f_a)
+    (= s__5f__5f_error_next s__5f__5f_error)
+    (= s__5f__5f_in_5f_s1_next s__5f__5f_in_5f_s1)
+    (= s__5f__5f_in_5f_s2_next s__5f__5f_in_5f_s2)
+    (= s__5f__5f_p_next s__5f__5f_p)
+    (= s__5f__5f_s1_next s__5f__5f_s1)
+    (= s__5f__5f_s2_next s__5f__5f_s2)))
+; action: ext:stabilize
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (and
+      (forall ((q_85_s_V0 s_node) (q_86_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_s1_next q_85_s_V0) q_86_s_V1)
+          (ite
+            (= q_85_s_V0 yb_arg_18)
+            (= q_86_s_V1 yb_arg_20)
+            (select (select s__5f__5f_s1 q_85_s_V0) q_86_s_V1))))
+      (= s__5f__5f_in_5f_s1_next (store s__5f__5f_in_5f_s1 yb_arg_18 true))
+      (forall ((q_88_s_V0 s_node) (q_89_s_V1 s_node))
+        (=
+          (select (select s__5f__5f_s2_next q_88_s_V0) q_89_s_V1)
+          (ite
+            (= q_88_s_V0 yb_arg_18)
+            (= q_89_s_V1 yb_arg_19)
+            (select (select s__5f__5f_s2 q_88_s_V0) q_89_s_V1))))
+      (= s__5f__5f_in_5f_s2_next (store s__5f__5f_in_5f_s2 yb_arg_18 true))
+      (select s__5f__5f_a yb_arg_18)
+      (select (select s__5f__5f_s1 yb_arg_18) yb_arg_19)
+      (select s__5f__5f_a yb_arg_19)
+      (select (select s__5f__5f_p yb_arg_19) yb_arg_20)
+      (select (select (select s_ring_2e_btw yb_arg_18) yb_arg_20) yb_arg_19))
+    (= s__5f__5f_a_next s__5f__5f_a)
+    (= s__5f__5f_error_next s__5f__5f_error)
+    (= s__5f__5f_p_next s__5f__5f_p)
+    (= s__5f__5f_reach_next s__5f__5f_reach)))
+; action: ext:test
+(define-fun .yb_pick_8 () Bool (! yb_pick_8 :action 0))
+(define-fun action_8 () Bool
+  (and
+    (and
+      (= s__5f__5f_error_next (store s__5f__5f_error yb_arg_21 true))
+      (forall ((q_93_s_X s_node) (q_94_s_Y s_node))
+        (=>
+          (and
+            (select (select s__5f__5f_s1 q_93_s_X) q_94_s_Y)
+            (select s__5f__5f_a q_94_s_Y)
+            (select s__5f__5f_reach q_94_s_Y))
+          (select s__5f__5f_reach q_93_s_X)))
+      (forall ((q_95_s_X s_node) (q_96_s_Y s_node) (q_97_s_Z s_node))
+        (=>
+          (and
+            (select (select s__5f__5f_s1 q_95_s_X) q_96_s_Y)
+            (not (select s__5f__5f_a q_96_s_Y))
+            (select (select s__5f__5f_s2 q_95_s_X) q_97_s_Z)
+            (select s__5f__5f_a q_97_s_Z)
+            (select s__5f__5f_reach q_97_s_Z))
+          (select s__5f__5f_reach q_95_s_X)))
+      (forall ((q_98_s_Y s_node))
+        (=>
+          (and
+            (select (select (select s_ring_2e_btw yb_arg_21) q_98_s_Y) s_org)
+            (select s__5f__5f_a q_98_s_Y))
+          (select s__5f__5f_reach q_98_s_Y)))
+      (select s__5f__5f_a yb_arg_21)
+      (not (select s__5f__5f_reach yb_arg_21))
+      (=>
+        (select s__5f__5f_in_5f_s1 yb_arg_21)
+        (exists ((q_99_s_Y s_node)) (select (select s__5f__5f_s1 yb_arg_21) q_99_s_Y)))
+      (=>
+        (select s__5f__5f_in_5f_s2 yb_arg_21)
+        (exists ((q_100_s_Y s_node)) (select (select s__5f__5f_s2 yb_arg_21) q_100_s_Y))))
+    (= s__5f__5f_a_next s__5f__5f_a)
+    (= s__5f__5f_in_5f_s1_next s__5f__5f_in_5f_s1)
+    (= s__5f__5f_in_5f_s2_next s__5f__5f_in_5f_s2)
+    (= s__5f__5f_p_next s__5f__5f_p)
+    (= s__5f__5f_reach_next s__5f__5f_reach)
+    (= s__5f__5f_s1_next s__5f__5f_s1)
+    (= s__5f__5f_s2_next s__5f__5f_s2)))
+(define-fun init () Bool
+  (!
+    (and
+      (and
+        (and
+          (forall ((q_15_s_V0 s_node))
+            (= (select s__5f__5f_a q_15_s_V0) (or (= q_15_s_V0 s_org) (= q_15_s_V0 s_other))))
+          (forall ((q_16_s_V0 s_node) (q_17_s_V1 s_node))
+            (=
+              (select (select s__5f__5f_s1 q_16_s_V0) q_17_s_V1)
+              (or
+                (and (= q_16_s_V0 s_org) (= q_17_s_V1 s_other))
+                (and (= q_16_s_V0 s_other) (= q_17_s_V1 s_org)))))
+          (forall ((q_18_s_V0 s_node))
+            (= (select s__5f__5f_in_5f_s1 q_18_s_V0) (or (= q_18_s_V0 s_org) (= q_18_s_V0 s_other))))
+          (forall ((q_19_s_V0 s_node) (q_20_s_V1 s_node))
+            (= (select (select s__5f__5f_s2 q_19_s_V0) q_20_s_V1) false))
+          (forall ((q_21_s_V0 s_node)) (= (select s__5f__5f_in_5f_s2 q_21_s_V0) false))
+          (forall ((q_22_s_V0 s_node) (q_23_s_V1 s_node))
+            (=
+              (select (select s__5f__5f_p q_22_s_V0) q_23_s_V1)
+              (or
+                (and (= q_22_s_V0 s_org) (= q_23_s_V1 s_other))
+                (and (= q_22_s_V0 s_other) (= q_23_s_V1 s_org)))))
+          (forall ((q_24_s_V0 s_node)) (= (select s__5f__5f_reach q_24_s_V0) (= q_24_s_V0 s_org)))
+          (forall ((q_25_s_V0 s_node)) (= (select s__5f__5f_error q_25_s_V0) false))))
+      (and
+        (and
+          (forall ((q_2_s_W s_node) (q_3_s_X s_node) (q_4_s_Y s_node) (q_5_s_Z s_node))
+            (=>
+              (and
+                (select (select (select s_ring_2e_btw q_2_s_W) q_3_s_X) q_4_s_Y)
+                (select (select (select s_ring_2e_btw q_2_s_W) q_4_s_Y) q_5_s_Z))
+              (select (select (select s_ring_2e_btw q_2_s_W) q_3_s_X) q_5_s_Z)))
+          (forall ((q_6_s_W s_node) (q_7_s_X s_node) (q_8_s_Y s_node))
+            (=>
+              (select (select (select s_ring_2e_btw q_6_s_W) q_7_s_X) q_8_s_Y)
+              (not (select (select (select s_ring_2e_btw q_6_s_W) q_8_s_Y) q_7_s_X))))
+          (forall ((q_9_s_W s_node) (q_10_s_X s_node) (q_11_s_Y s_node))
+            (or
+              (select (select (select s_ring_2e_btw q_9_s_W) q_10_s_X) q_11_s_Y)
+              (select (select (select s_ring_2e_btw q_9_s_W) q_11_s_Y) q_10_s_X)
+              (= q_9_s_W q_10_s_X)
+              (= q_10_s_X q_11_s_Y)))
+          (forall ((q_12_s_X s_node) (q_13_s_Y s_node) (q_14_s_Z s_node))
+            (=>
+              (and
+                (select (select (select s_ring_2e_btw q_12_s_X) q_13_s_Y) q_14_s_Z)
+                (not (= q_12_s_X q_14_s_Z)))
+              (select (select (select s_ring_2e_btw q_13_s_Y) q_14_s_Z) q_12_s_X)))
+          (not (= s_other s_org)))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (=> yb_pick_6 action_6)
+        (=> yb_pick_7 action_7)
+        (=> yb_pick_8 action_8)
+        (or
+          yb_pick_0
+          yb_pick_1
+          yb_pick_2
+          yb_pick_3
+          yb_pick_4
+          yb_pick_5
+          yb_pick_6
+          yb_pick_7
+          yb_pick_8)
+        (not
+          (and
+            (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3)
+            (or yb_pick_4 yb_pick_5 yb_pick_6 yb_pick_7 yb_pick_8)))
+        (not (and (or yb_pick_0 yb_pick_1) (or yb_pick_2 yb_pick_3)))
+        (not (and yb_pick_0 yb_pick_1))
+        (not (and yb_pick_2 yb_pick_3))
+        (not (and (or yb_pick_4 yb_pick_5) (or yb_pick_6 yb_pick_7 yb_pick_8)))
+        (not (and yb_pick_4 yb_pick_5))
+        (not (and yb_pick_6 (or yb_pick_7 yb_pick_8)))
+        (not (and yb_pick_7 yb_pick_8)))
+      (= s_org_next s_org)
+      (= s_other_next s_other)
+      (= s_ring_2e_btw_next s_ring_2e_btw)
+      (and
+        (and
+          (forall ((q_2_s_W s_node) (q_3_s_X s_node) (q_4_s_Y s_node) (q_5_s_Z s_node))
+            (=>
+              (and
+                (select (select (select s_ring_2e_btw q_2_s_W) q_3_s_X) q_4_s_Y)
+                (select (select (select s_ring_2e_btw q_2_s_W) q_4_s_Y) q_5_s_Z))
+              (select (select (select s_ring_2e_btw q_2_s_W) q_3_s_X) q_5_s_Z)))
+          (forall ((q_6_s_W s_node) (q_7_s_X s_node) (q_8_s_Y s_node))
+            (=>
+              (select (select (select s_ring_2e_btw q_6_s_W) q_7_s_X) q_8_s_Y)
+              (not (select (select (select s_ring_2e_btw q_6_s_W) q_8_s_Y) q_7_s_X))))
+          (forall ((q_9_s_W s_node) (q_10_s_X s_node) (q_11_s_Y s_node))
+            (or
+              (select (select (select s_ring_2e_btw q_9_s_W) q_10_s_X) q_11_s_Y)
+              (select (select (select s_ring_2e_btw q_9_s_W) q_11_s_Y) q_10_s_X)
+              (= q_9_s_W q_10_s_X)
+              (= q_10_s_X q_11_s_Y)))
+          (forall ((q_12_s_X s_node) (q_13_s_Y s_node) (q_14_s_Z s_node))
+            (=>
+              (and
+                (select (select (select s_ring_2e_btw q_12_s_X) q_13_s_Y) q_14_s_Z)
+                (not (= q_12_s_X q_14_s_Z)))
+              (select (select (select s_ring_2e_btw q_13_s_Y) q_14_s_Z) q_12_s_X)))
+          (not (= s_other s_org))))
+      (and
+        (and
+          (forall ((q_2_s_W s_node) (q_3_s_X s_node) (q_4_s_Y s_node) (q_5_s_Z s_node))
+            (=>
+              (and
+                (select (select (select s_ring_2e_btw q_2_s_W) q_3_s_X) q_4_s_Y)
+                (select (select (select s_ring_2e_btw q_2_s_W) q_4_s_Y) q_5_s_Z))
+              (select (select (select s_ring_2e_btw q_2_s_W) q_3_s_X) q_5_s_Z)))
+          (forall ((q_6_s_W s_node) (q_7_s_X s_node) (q_8_s_Y s_node))
+            (=>
+              (select (select (select s_ring_2e_btw q_6_s_W) q_7_s_X) q_8_s_Y)
+              (not (select (select (select s_ring_2e_btw q_6_s_W) q_8_s_Y) q_7_s_X))))
+          (forall ((q_9_s_W s_node) (q_10_s_X s_node) (q_11_s_Y s_node))
+            (or
+              (select (select (select s_ring_2e_btw q_9_s_W) q_10_s_X) q_11_s_Y)
+              (select (select (select s_ring_2e_btw q_9_s_W) q_11_s_Y) q_10_s_X)
+              (= q_9_s_W q_10_s_X)
+              (= q_10_s_X q_11_s_Y)))
+          (forall ((q_12_s_X s_node) (q_13_s_Y s_node) (q_14_s_Z s_node))
+            (=>
+              (and
+                (select (select (select s_ring_2e_btw q_12_s_X) q_13_s_Y) q_14_s_Z)
+                (not (= q_12_s_X q_14_s_Z)))
+              (select (select (select s_ring_2e_btw q_13_s_Y) q_14_s_Z) q_12_s_X)))
+          (not (= s_other s_org)))))
+    :trans
+    true))
+(define-fun property () Bool
+  (! (and (forall ((q_1_s_N s_node)) (not (select s__5f__5f_error q_1_s_N)))) :invar-property 0))

@@ -1,0 +1,96 @@
+; Generated offline from lambda/benchmarks/protocols/mutex.cub
+; Source SHA-256: 0955905544f537b49dc6cd95e870a4c3030c6e6aa880fd94ba24b4576f0f58d1
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Process witnesses form an uninterpreted sort with injective integer rank; stored proc values are integers and may lie outside its image.
+; First-order encoding admits infinite domains; no finiteness axiom is added.
+; Action and unsafe parameters are distinct. Init parameters need not be distinct.
+; Updates are simultaneous; the last case branch is unconditional.
+(declare-sort Proc 0)
+(declare-fun s_Turn () Int)
+(declare-fun s_Turn_next () Int)
+(declare-fun s_Want () (Array Proc Bool))
+(declare-fun s_Want_next () (Array Proc Bool))
+(declare-fun s_Crit () (Array Proc Bool))
+(declare-fun s_Crit_next () (Array Proc Bool))
+(declare-fun s__5f__5f_proc_5f_rank () (Array Proc Int))
+(declare-fun s__5f__5f_proc_5f_rank_next () (Array Proc Int))
+(declare-fun yb_arg_0 () Proc)
+(declare-fun yb_arg_1 () Proc)
+(declare-fun yb_arg_2 () Proc)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+; source symbol: Turn
+(define-fun link_0 () Int (! s_Turn :next s_Turn_next))
+; source symbol: Want
+(define-fun link_1 () (Array Proc Bool) (! s_Want :next s_Want_next))
+; source symbol: Crit
+(define-fun link_2 () (Array Proc Bool) (! s_Crit :next s_Crit_next))
+; source symbol: __proc_rank
+(define-fun link_3 () (Array Proc Int) (! s__5f__5f_proc_5f_rank :next s__5f__5f_proc_5f_rank_next))
+; action: req
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (= (select s_Want yb_arg_0) false)
+    (= s_Want_next (store s_Want yb_arg_0 true))
+    (= s_Turn_next s_Turn)
+    (= s_Crit_next s_Crit)))
+; action: enter
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (= (select s_Want yb_arg_1) true)
+      (and (= (select s_Crit yb_arg_1) false) (= s_Turn (select s__5f__5f_proc_5f_rank yb_arg_1))))
+    (= s_Crit_next (store s_Crit yb_arg_1 true))
+    (= s_Turn_next s_Turn)
+    (= s_Want_next s_Want)))
+; action: exit
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (= (select s_Crit yb_arg_2) true)
+    (= s_Crit_next (store s_Crit yb_arg_2 false))
+    (= s_Want_next (store s_Want yb_arg_2 false))))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_z Proc))
+        (and (= (select s_Want q_1_s_z) false) (= (select s_Crit q_1_s_z) false)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (or yb_pick_0 yb_pick_1 yb_pick_2)
+        (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+        (not (and yb_pick_1 yb_pick_2)))
+      (= s__5f__5f_proc_5f_rank_next s__5f__5f_proc_5f_rank)
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_2_s_x Proc) (q_3_s_y Proc))
+      (=>
+        (not (= q_2_s_x q_3_s_y))
+        (not (and (= (select s_Crit q_2_s_x) true) (= (select s_Crit q_3_s_y) true)))))
+    :invar-property
+    0))

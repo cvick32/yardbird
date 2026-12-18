@@ -161,6 +161,19 @@ Library callers select `yardbird::policy::NamedPolicy::GermanFast` and call
 `build_plan(&run_options)`. The returned plan supplies the solver, instantiation
 strategy, proof strategy and optional synthesis extension to execute.
 
+`--policy source-tuples --source-tuple-witnesses` tries exact substitutions
+over source constants and witnesses after a productive refinement pass.
+For a direct `∀x. ∃y. P(x, y)`, the search can use the witness for a source
+constant `a` as an argument to a different binder. Deeper existential
+witnesses and witnesses to failed universal guards can also instantiate
+unary source guards and existential goals. These last substitutions stop
+there, so a guard cannot recursively generate its own inputs.
+
+The existing model check and ranker decide which instances to install.
+`--source-tuple-work` bounds each page of helper contexts and tuples
+(default 100). Omit `--source-tuple-witnesses` for the original property
+vocabulary. Both modes leave ordinary quantifier search available.
+
 `--policy countermodel-guided --guided-exact-grounding --theory array,quantifiers`
 adds typed source-term grounding within existing guided binder requests, preserving
 the guidance/supplement schedule and independent instance validation. It remains

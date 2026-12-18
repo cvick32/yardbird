@@ -1,0 +1,1097 @@
+; Generated offline from mypyvy/examples/raft_epr.pyv
+; Source SHA-256: 459a332eab3e4f905ea57a20b21518db7d31af4c95401ba4b45204a0b90474f4
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_term 0)
+(declare-sort s_quorum 0)
+(declare-sort s_node 0)
+(declare-sort s_log 0)
+(declare-sort s_index 0)
+(declare-sort s_value 0)
+(declare-sort s_option_5f_index 0)
+(declare-sort s_option_5f_term 0)
+(declare-fun s_term_5f_zero () s_term)
+(declare-fun s_term_5f_zero_next () s_term)
+(declare-fun s_term_5f_le () (Array s_term (Array s_term Bool)))
+(declare-fun s_term_5f_le_next () (Array s_term (Array s_term Bool)))
+(declare-fun s_index_5f_zero () s_index)
+(declare-fun s_index_5f_zero_next () s_index)
+(declare-fun s_index_5f_le () (Array s_index (Array s_index Bool)))
+(declare-fun s_index_5f_le_next () (Array s_index (Array s_index Bool)))
+(declare-fun s_member () (Array s_node (Array s_quorum Bool)))
+(declare-fun s_member_next () (Array s_node (Array s_quorum Bool)))
+(declare-fun s_none_5f_index () s_option_5f_index)
+(declare-fun s_none_5f_index_next () s_option_5f_index)
+(declare-fun s_is_5f_none_5f_index () (Array s_option_5f_index Bool))
+(declare-fun s_is_5f_none_5f_index_next () (Array s_option_5f_index Bool))
+(declare-fun s_oi_5f_index () (Array s_option_5f_index s_index))
+(declare-fun s_oi_5f_index_next () (Array s_option_5f_index s_index))
+(declare-fun s_none_5f_term () s_option_5f_term)
+(declare-fun s_none_5f_term_next () s_option_5f_term)
+(declare-fun s_is_5f_none_5f_term () (Array s_option_5f_term Bool))
+(declare-fun s_is_5f_none_5f_term_next () (Array s_option_5f_term Bool))
+(declare-fun s_ot_5f_term () (Array s_option_5f_term s_term))
+(declare-fun s_ot_5f_term_next () (Array s_option_5f_term s_term))
+(declare-fun s_append_5f_msg () (Array s_term (Array s_option_5f_index (Array s_option_5f_term (Array s_index (Array s_term (Array s_value Bool)))))))
+(declare-fun s_append_5f_msg_next () (Array s_term (Array s_option_5f_index (Array s_option_5f_term (Array s_index (Array s_term (Array s_value Bool)))))))
+(declare-fun s_append_5f_reply_5f_msg () (Array s_node (Array s_term (Array s_index (Array s_term Bool)))))
+(declare-fun s_append_5f_reply_5f_msg_next () (Array s_node (Array s_term (Array s_index (Array s_term Bool)))))
+(declare-fun s_request_5f_vote_5f_msg () (Array s_node (Array s_term (Array s_option_5f_index (Array s_option_5f_term Bool)))))
+(declare-fun s_request_5f_vote_5f_msg_next () (Array s_node (Array s_term (Array s_option_5f_index (Array s_option_5f_term Bool)))))
+(declare-fun s_vote_5f_msg () (Array s_node (Array s_term (Array s_node Bool))))
+(declare-fun s_vote_5f_msg_next () (Array s_node (Array s_term (Array s_node Bool))))
+(declare-fun s_leader () (Array s_node (Array s_term Bool)))
+(declare-fun s_leader_next () (Array s_node (Array s_term Bool)))
+(declare-fun s_voted () (Array s_node (Array s_term Bool)))
+(declare-fun s_voted_next () (Array s_node (Array s_term Bool)))
+(declare-fun s_started () (Array s_term Bool))
+(declare-fun s_started_next () (Array s_term Bool))
+(declare-fun s_term_5f_leader () (Array s_term s_node))
+(declare-fun s_term_5f_leader_next () (Array s_term s_node))
+(declare-fun s_current_5f_term () (Array s_node (Array s_term Bool)))
+(declare-fun s_current_5f_term_next () (Array s_node (Array s_term Bool)))
+(declare-fun s_left_5f_term () (Array s_node (Array s_term Bool)))
+(declare-fun s_left_5f_term_next () (Array s_node (Array s_term Bool)))
+(declare-fun s_index_5f_used () (Array s_log (Array s_index Bool)))
+(declare-fun s_index_5f_used_next () (Array s_log (Array s_index Bool)))
+(declare-fun s_term_5f_at () (Array s_log (Array s_index (Array s_term Bool))))
+(declare-fun s_term_5f_at_next () (Array s_log (Array s_index (Array s_term Bool))))
+(declare-fun s_value_5f_at () (Array s_log (Array s_index s_value)))
+(declare-fun s_value_5f_at_next () (Array s_log (Array s_index s_value)))
+(declare-fun s_current_5f_log () (Array s_node s_log))
+(declare-fun s_current_5f_log_next () (Array s_node s_log))
+(declare-fun s_log0 () s_log)
+(declare-fun s_log0_next () s_log)
+(declare-fun s_committed () (Array s_index (Array s_value Bool)))
+(declare-fun s_committed_next () (Array s_index (Array s_value Bool)))
+(declare-fun s_commit_5f_index () s_index)
+(declare-fun s_commit_5f_index_next () s_index)
+(declare-fun s_commit_5f_term () s_term)
+(declare-fun s_commit_5f_term_next () s_term)
+(declare-fun s_commit_5f_value () s_value)
+(declare-fun s_commit_5f_value_next () s_value)
+(declare-fun s_commit_5f_log () s_log)
+(declare-fun s_commit_5f_log_next () s_log)
+(declare-fun s_commit_5f_quorum () s_quorum)
+(declare-fun s_commit_5f_quorum_next () s_quorum)
+(declare-fun s_term_5f_log () (Array s_term s_log))
+(declare-fun s_term_5f_log_next () (Array s_term s_log))
+(declare-fun s_valid () (Array s_log Bool))
+(declare-fun s_valid_next () (Array s_log Bool))
+(declare-fun s_voting_5f_quorum () (Array s_term s_quorum))
+(declare-fun s_voting_5f_quorum_next () (Array s_term s_quorum))
+(declare-fun yb_arg_0 () s_node)
+(declare-fun yb_arg_1 () s_term)
+(declare-fun yb_arg_2 () s_node)
+(declare-fun yb_arg_3 () s_term)
+(declare-fun yb_arg_4 () s_option_5f_index)
+(declare-fun yb_arg_5 () s_option_5f_term)
+(declare-fun yb_arg_6 () s_option_5f_index)
+(declare-fun yb_arg_7 () s_option_5f_term)
+(declare-fun yb_arg_8 () s_node)
+(declare-fun yb_arg_9 () s_term)
+(declare-fun yb_arg_10 () s_quorum)
+(declare-fun yb_arg_11 () s_node)
+(declare-fun yb_arg_12 () s_term)
+(declare-fun yb_arg_13 () s_term)
+(declare-fun yb_arg_14 () s_option_5f_index)
+(declare-fun yb_arg_15 () s_option_5f_term)
+(declare-fun yb_arg_16 () s_node)
+(declare-fun yb_arg_17 () s_value)
+(declare-fun yb_arg_18 () s_term)
+(declare-fun yb_arg_19 () s_index)
+(declare-fun yb_arg_20 () s_log)
+(declare-fun yb_arg_21 () s_node)
+(declare-fun yb_arg_22 () s_term)
+(declare-fun yb_arg_23 () s_index)
+(declare-fun yb_arg_24 () s_term)
+(declare-fun yb_arg_25 () s_option_5f_index)
+(declare-fun yb_arg_26 () s_option_5f_term)
+(declare-fun yb_arg_27 () s_node)
+(declare-fun yb_arg_28 () s_term)
+(declare-fun yb_arg_29 () s_term)
+(declare-fun yb_arg_30 () s_option_5f_index)
+(declare-fun yb_arg_31 () s_option_5f_term)
+(declare-fun yb_arg_32 () s_index)
+(declare-fun yb_arg_33 () s_term)
+(declare-fun yb_arg_34 () s_value)
+(declare-fun yb_arg_35 () s_log)
+(declare-fun yb_arg_36 () s_term)
+(declare-fun yb_arg_37 () s_node)
+(declare-fun yb_arg_38 () s_term)
+(declare-fun yb_arg_39 () s_index)
+(declare-fun yb_arg_40 () s_quorum)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+; source symbol: term_zero
+(define-fun link_0 () s_term (! s_term_5f_zero :next s_term_5f_zero_next))
+; source symbol: term_le
+(define-fun link_1 () (Array s_term (Array s_term Bool)) (! s_term_5f_le :next s_term_5f_le_next))
+; source symbol: index_zero
+(define-fun link_2 () s_index (! s_index_5f_zero :next s_index_5f_zero_next))
+; source symbol: index_le
+(define-fun link_3 () (Array s_index (Array s_index Bool)) (! s_index_5f_le :next s_index_5f_le_next))
+; source symbol: member
+(define-fun link_4 () (Array s_node (Array s_quorum Bool)) (! s_member :next s_member_next))
+; source symbol: none_index
+(define-fun link_5 () s_option_5f_index (! s_none_5f_index :next s_none_5f_index_next))
+; source symbol: is_none_index
+(define-fun link_6 () (Array s_option_5f_index Bool) (! s_is_5f_none_5f_index :next s_is_5f_none_5f_index_next))
+; source symbol: oi_index
+(define-fun link_7 () (Array s_option_5f_index s_index) (! s_oi_5f_index :next s_oi_5f_index_next))
+; source symbol: none_term
+(define-fun link_8 () s_option_5f_term (! s_none_5f_term :next s_none_5f_term_next))
+; source symbol: is_none_term
+(define-fun link_9 () (Array s_option_5f_term Bool) (! s_is_5f_none_5f_term :next s_is_5f_none_5f_term_next))
+; source symbol: ot_term
+(define-fun link_10 () (Array s_option_5f_term s_term) (! s_ot_5f_term :next s_ot_5f_term_next))
+; source symbol: append_msg
+(define-fun link_11 () (Array s_term (Array s_option_5f_index (Array s_option_5f_term (Array s_index (Array s_term (Array s_value Bool)))))) (! s_append_5f_msg :next s_append_5f_msg_next))
+; source symbol: append_reply_msg
+(define-fun link_12 () (Array s_node (Array s_term (Array s_index (Array s_term Bool)))) (! s_append_5f_reply_5f_msg :next s_append_5f_reply_5f_msg_next))
+; source symbol: request_vote_msg
+(define-fun link_13 () (Array s_node (Array s_term (Array s_option_5f_index (Array s_option_5f_term Bool)))) (! s_request_5f_vote_5f_msg :next s_request_5f_vote_5f_msg_next))
+; source symbol: vote_msg
+(define-fun link_14 () (Array s_node (Array s_term (Array s_node Bool))) (! s_vote_5f_msg :next s_vote_5f_msg_next))
+; source symbol: leader
+(define-fun link_15 () (Array s_node (Array s_term Bool)) (! s_leader :next s_leader_next))
+; source symbol: voted
+(define-fun link_16 () (Array s_node (Array s_term Bool)) (! s_voted :next s_voted_next))
+; source symbol: started
+(define-fun link_17 () (Array s_term Bool) (! s_started :next s_started_next))
+; source symbol: term_leader
+(define-fun link_18 () (Array s_term s_node) (! s_term_5f_leader :next s_term_5f_leader_next))
+; source symbol: current_term
+(define-fun link_19 () (Array s_node (Array s_term Bool)) (! s_current_5f_term :next s_current_5f_term_next))
+; source symbol: left_term
+(define-fun link_20 () (Array s_node (Array s_term Bool)) (! s_left_5f_term :next s_left_5f_term_next))
+; source symbol: index_used
+(define-fun link_21 () (Array s_log (Array s_index Bool)) (! s_index_5f_used :next s_index_5f_used_next))
+; source symbol: term_at
+(define-fun link_22 () (Array s_log (Array s_index (Array s_term Bool))) (! s_term_5f_at :next s_term_5f_at_next))
+; source symbol: value_at
+(define-fun link_23 () (Array s_log (Array s_index s_value)) (! s_value_5f_at :next s_value_5f_at_next))
+; source symbol: current_log
+(define-fun link_24 () (Array s_node s_log) (! s_current_5f_log :next s_current_5f_log_next))
+; source symbol: log0
+(define-fun link_25 () s_log (! s_log0 :next s_log0_next))
+; source symbol: committed
+(define-fun link_26 () (Array s_index (Array s_value Bool)) (! s_committed :next s_committed_next))
+; source symbol: commit_index
+(define-fun link_27 () s_index (! s_commit_5f_index :next s_commit_5f_index_next))
+; source symbol: commit_term
+(define-fun link_28 () s_term (! s_commit_5f_term :next s_commit_5f_term_next))
+; source symbol: commit_value
+(define-fun link_29 () s_value (! s_commit_5f_value :next s_commit_5f_value_next))
+; source symbol: commit_log
+(define-fun link_30 () s_log (! s_commit_5f_log :next s_commit_5f_log_next))
+; source symbol: commit_quorum
+(define-fun link_31 () s_quorum (! s_commit_5f_quorum :next s_commit_5f_quorum_next))
+; source symbol: term_log
+(define-fun link_32 () (Array s_term s_log) (! s_term_5f_log :next s_term_5f_log_next))
+; source symbol: valid
+(define-fun link_33 () (Array s_log Bool) (! s_valid :next s_valid_next))
+; source symbol: voting_quorum
+(define-fun link_34 () (Array s_term s_quorum) (! s_voting_5f_quorum :next s_voting_5f_quorum_next))
+; action: receive_request_vote_msg
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (select (select s_current_5f_term yb_arg_0) yb_arg_1)
+      (select
+        (select (select (select s_request_5f_vote_5f_msg yb_arg_2) yb_arg_3) yb_arg_4)
+        yb_arg_5)
+      (select (select s_term_5f_le yb_arg_1) yb_arg_3)
+      (and
+        (forall ((q_70_s_N s_node) (q_71_s_T s_term))
+          (=
+            (select (select s_current_5f_term_next q_70_s_N) q_71_s_T)
+            (or
+              (and
+                (not (= q_70_s_N yb_arg_0))
+                (select (select s_current_5f_term q_70_s_N) q_71_s_T))
+              (and (= q_70_s_N yb_arg_0) (= q_71_s_T yb_arg_3)))))
+        (forall ((q_72_s_N s_node) (q_73_s_T s_term))
+          (=
+            (select (select s_left_5f_term_next q_72_s_N) q_73_s_T)
+            (or
+              (and (not (= q_72_s_N yb_arg_0)) (select (select s_left_5f_term q_72_s_N) q_73_s_T))
+              (and (= q_72_s_N yb_arg_0) (not (select (select s_term_5f_le yb_arg_3) q_73_s_T)))))))
+      (ite
+        (exists ((q_74_s_I s_index))
+          (select (select s_index_5f_used (select s_current_5f_log yb_arg_0)) q_74_s_I))
+        (and
+          (not (select s_is_5f_none_5f_index yb_arg_6))
+          (not (select s_is_5f_none_5f_term yb_arg_7))
+          (select
+            (select s_index_5f_used (select s_current_5f_log yb_arg_0))
+            (select s_oi_5f_index yb_arg_6))
+          (select
+            (select
+              (select s_term_5f_at (select s_current_5f_log yb_arg_0))
+              (select s_oi_5f_index yb_arg_6))
+            (select s_ot_5f_term yb_arg_7))
+          (forall ((q_75_s_I s_index))
+            (=>
+              (select (select s_index_5f_used (select s_current_5f_log yb_arg_0)) q_75_s_I)
+              (select (select s_index_5f_le q_75_s_I) (select s_oi_5f_index yb_arg_6)))))
+        (and (= yb_arg_6 s_none_5f_index) (= yb_arg_7 s_none_5f_term)))
+      (not (select (select s_voted yb_arg_0) yb_arg_3))
+      (ite
+        (or
+          (select s_is_5f_none_5f_index yb_arg_6)
+          (and
+            (not (select s_is_5f_none_5f_index yb_arg_4))
+            (or
+              (not
+                (select
+                  (select s_term_5f_le (select s_ot_5f_term yb_arg_5))
+                  (select s_ot_5f_term yb_arg_7)))
+              (and
+                (= (select s_ot_5f_term yb_arg_5) (select s_ot_5f_term yb_arg_7))
+                (select
+                  (select s_index_5f_le (select s_oi_5f_index yb_arg_6))
+                  (select s_oi_5f_index yb_arg_4))))))
+        (and
+          (forall ((q_76_s_N s_node) (q_77_s_T s_term))
+            (=
+              (select (select s_voted_next q_76_s_N) q_77_s_T)
+              (or
+                (select (select s_voted q_76_s_N) q_77_s_T)
+                (and (= q_76_s_N yb_arg_0) (= q_77_s_T yb_arg_3)))))
+          (forall ((q_78_s_C s_node) (q_79_s_T s_term) (q_80_s_V s_node))
+            (=
+              (select (select (select s_vote_5f_msg_next q_78_s_C) q_79_s_T) q_80_s_V)
+              (or
+                (select (select (select s_vote_5f_msg q_78_s_C) q_79_s_T) q_80_s_V)
+                (and (= q_78_s_C yb_arg_2) (= q_79_s_T yb_arg_3) (= q_80_s_V yb_arg_0))))))
+        (and
+          (forall ((q_81_s_N s_node) (q_82_s_T s_term))
+            (=
+              (select (select s_voted_next q_81_s_N) q_82_s_T)
+              (select (select s_voted q_81_s_N) q_82_s_T)))
+          (forall ((q_83_s_C s_node) (q_84_s_T s_term) (q_85_s_V s_node))
+            (=
+              (select (select (select s_vote_5f_msg_next q_83_s_C) q_84_s_T) q_85_s_V)
+              (select (select (select s_vote_5f_msg q_83_s_C) q_84_s_T) q_85_s_V))))))
+    (= s_append_5f_msg_next s_append_5f_msg)
+    (= s_append_5f_reply_5f_msg_next s_append_5f_reply_5f_msg)
+    (= s_request_5f_vote_5f_msg_next s_request_5f_vote_5f_msg)
+    (= s_leader_next s_leader)
+    (= s_started_next s_started)
+    (= s_committed_next s_committed)
+    (= s_valid_next s_valid)
+    (= s_commit_5f_index_next s_commit_5f_index)
+    (= s_commit_5f_term_next s_commit_5f_term)
+    (= s_commit_5f_value_next s_commit_5f_value)
+    (= s_commit_5f_log_next s_commit_5f_log)
+    (= s_commit_5f_quorum_next s_commit_5f_quorum)
+    (= s_term_5f_leader_next s_term_5f_leader)
+    (= s_current_5f_log_next s_current_5f_log)
+    (= s_term_5f_log_next s_term_5f_log)
+    (= s_voting_5f_quorum_next s_voting_5f_quorum)))
+; action: become_leader
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (select (select s_current_5f_term yb_arg_8) yb_arg_9)
+      (forall ((q_113_s_N s_node))
+        (=>
+          (select (select s_member q_113_s_N) yb_arg_10)
+          (select (select (select s_vote_5f_msg yb_arg_8) yb_arg_9) q_113_s_N)))
+      (forall ((q_114_s_T s_term))
+        (=>
+          (not (= q_114_s_T yb_arg_9))
+          (= (select s_voting_5f_quorum_next q_114_s_T) (select s_voting_5f_quorum q_114_s_T))))
+      (= (select s_voting_5f_quorum_next yb_arg_9) yb_arg_10)
+      (= s_leader_next (store s_leader yb_arg_8 (store (select s_leader yb_arg_8) yb_arg_9 true)))
+      (= s_started_next (store s_started yb_arg_9 true))
+      (forall ((q_118_s_T s_term))
+        (=>
+          (not (= q_118_s_T yb_arg_9))
+          (= (select s_term_5f_leader_next q_118_s_T) (select s_term_5f_leader q_118_s_T))))
+      (= (select s_term_5f_leader_next yb_arg_9) yb_arg_8)
+      (forall ((q_119_s_T s_term))
+        (=>
+          (not (= q_119_s_T yb_arg_9))
+          (= (select s_term_5f_log_next q_119_s_T) (select s_term_5f_log q_119_s_T))))
+      (= (select s_term_5f_log_next yb_arg_9) (select s_current_5f_log yb_arg_8)))
+    (= s_append_5f_msg_next s_append_5f_msg)
+    (= s_append_5f_reply_5f_msg_next s_append_5f_reply_5f_msg)
+    (= s_request_5f_vote_5f_msg_next s_request_5f_vote_5f_msg)
+    (= s_vote_5f_msg_next s_vote_5f_msg)
+    (= s_voted_next s_voted)
+    (= s_current_5f_term_next s_current_5f_term)
+    (= s_left_5f_term_next s_left_5f_term)
+    (= s_committed_next s_committed)
+    (= s_valid_next s_valid)
+    (= s_commit_5f_index_next s_commit_5f_index)
+    (= s_commit_5f_term_next s_commit_5f_term)
+    (= s_commit_5f_value_next s_commit_5f_value)
+    (= s_commit_5f_log_next s_commit_5f_log)
+    (= s_commit_5f_quorum_next s_commit_5f_quorum)
+    (= s_current_5f_log_next s_current_5f_log)))
+; action: timeout
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (select (select s_current_5f_term yb_arg_11) yb_arg_12)
+      (not (select (select s_term_5f_le yb_arg_13) yb_arg_12))
+      (and
+        (forall ((q_152_s_N s_node) (q_153_s_T s_term))
+          (=
+            (select (select s_current_5f_term_next q_152_s_N) q_153_s_T)
+            (or
+              (and
+                (not (= q_152_s_N yb_arg_11))
+                (select (select s_current_5f_term q_152_s_N) q_153_s_T))
+              (and (= q_152_s_N yb_arg_11) (= q_153_s_T yb_arg_13)))))
+        (forall ((q_154_s_N s_node) (q_155_s_T s_term))
+          (=
+            (select (select s_left_5f_term_next q_154_s_N) q_155_s_T)
+            (or
+              (and
+                (not (= q_154_s_N yb_arg_11))
+                (select (select s_left_5f_term q_154_s_N) q_155_s_T))
+              (and (= q_154_s_N yb_arg_11) (not (select (select s_term_5f_le yb_arg_13) q_155_s_T)))))))
+      (ite
+        (exists ((q_156_s_I s_index))
+          (select (select s_index_5f_used (select s_current_5f_log yb_arg_11)) q_156_s_I))
+        (and
+          (not (select s_is_5f_none_5f_index yb_arg_14))
+          (not (select s_is_5f_none_5f_term yb_arg_15))
+          (select
+            (select s_index_5f_used (select s_current_5f_log yb_arg_11))
+            (select s_oi_5f_index yb_arg_14))
+          (select
+            (select
+              (select s_term_5f_at (select s_current_5f_log yb_arg_11))
+              (select s_oi_5f_index yb_arg_14))
+            (select s_ot_5f_term yb_arg_15))
+          (forall ((q_157_s_I s_index))
+            (=>
+              (select (select s_index_5f_used (select s_current_5f_log yb_arg_11)) q_157_s_I)
+              (select (select s_index_5f_le q_157_s_I) (select s_oi_5f_index yb_arg_14)))))
+        (and (= yb_arg_14 s_none_5f_index) (= yb_arg_15 s_none_5f_term)))
+      (=
+        s_request_5f_vote_5f_msg_next
+        (store
+          s_request_5f_vote_5f_msg
+          yb_arg_11
+          (store
+            (select s_request_5f_vote_5f_msg yb_arg_11)
+            yb_arg_13
+            (store
+              (select (select s_request_5f_vote_5f_msg yb_arg_11) yb_arg_13)
+              yb_arg_14
+              (store
+                (select (select (select s_request_5f_vote_5f_msg yb_arg_11) yb_arg_13) yb_arg_14)
+                yb_arg_15
+                true)))))
+      (= s_voted_next (store s_voted yb_arg_11 (store (select s_voted yb_arg_11) yb_arg_13 true)))
+      (=
+        s_vote_5f_msg_next
+        (store
+          s_vote_5f_msg
+          yb_arg_11
+          (store
+            (select s_vote_5f_msg yb_arg_11)
+            yb_arg_13
+            (store (select (select s_vote_5f_msg yb_arg_11) yb_arg_13) yb_arg_11 true)))))
+    (= s_append_5f_msg_next s_append_5f_msg)
+    (= s_append_5f_reply_5f_msg_next s_append_5f_reply_5f_msg)
+    (= s_leader_next s_leader)
+    (= s_started_next s_started)
+    (= s_committed_next s_committed)
+    (= s_valid_next s_valid)
+    (= s_commit_5f_index_next s_commit_5f_index)
+    (= s_commit_5f_term_next s_commit_5f_term)
+    (= s_commit_5f_value_next s_commit_5f_value)
+    (= s_commit_5f_log_next s_commit_5f_log)
+    (= s_commit_5f_quorum_next s_commit_5f_quorum)
+    (= s_term_5f_leader_next s_term_5f_leader)
+    (= s_current_5f_log_next s_current_5f_log)
+    (= s_term_5f_log_next s_term_5f_log)
+    (= s_voting_5f_quorum_next s_voting_5f_quorum)))
+; action: propose
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and
+      (select (select s_current_5f_term yb_arg_16) yb_arg_18)
+      (select (select s_leader yb_arg_16) yb_arg_18)
+      (and
+        (not (select (select s_index_5f_used (select s_current_5f_log yb_arg_16)) yb_arg_19))
+        (forall ((q_192_s_I s_index))
+          (=>
+            (not (select (select s_index_5f_le yb_arg_19) q_192_s_I))
+            (select (select s_index_5f_used (select s_current_5f_log yb_arg_16)) q_192_s_I)))
+        (forall ((q_193_s_I s_index))
+          (=
+            (select (select s_index_5f_used yb_arg_20) q_193_s_I)
+            (select (select s_index_5f_le q_193_s_I) yb_arg_19)))
+        (forall ((q_194_s_I s_index) (q_195_s_T s_term))
+          (=
+            (select (select (select s_term_5f_at yb_arg_20) q_194_s_I) q_195_s_T)
+            (or
+              (and
+                (not (select (select s_index_5f_le yb_arg_19) q_194_s_I))
+                (select
+                  (select (select s_term_5f_at (select s_current_5f_log yb_arg_16)) q_194_s_I)
+                  q_195_s_T))
+              (and (= q_194_s_I yb_arg_19) (= q_195_s_T yb_arg_18)))))
+        (forall ((q_196_s_I s_index))
+          (=>
+            (not (select (select s_index_5f_le yb_arg_19) q_196_s_I))
+            (=
+              (select (select s_value_5f_at yb_arg_20) q_196_s_I)
+              (select (select s_value_5f_at (select s_current_5f_log yb_arg_16)) q_196_s_I))))
+        (= (select (select s_value_5f_at yb_arg_20) yb_arg_19) yb_arg_17)
+        (= s_valid_next (store s_valid yb_arg_20 true))
+        (forall ((q_198_s_N s_node))
+          (=>
+            (not (= q_198_s_N yb_arg_16))
+            (= (select s_current_5f_log_next q_198_s_N) (select s_current_5f_log q_198_s_N))))
+        (= (select s_current_5f_log_next yb_arg_16) yb_arg_20)
+        (forall ((q_199_s_T s_term))
+          (=>
+            (not (= q_199_s_T yb_arg_18))
+            (= (select s_term_5f_log_next q_199_s_T) (select s_term_5f_log q_199_s_T))))
+        (= (select s_term_5f_log_next yb_arg_18) yb_arg_20)))
+    (= s_append_5f_msg_next s_append_5f_msg)
+    (= s_append_5f_reply_5f_msg_next s_append_5f_reply_5f_msg)
+    (= s_request_5f_vote_5f_msg_next s_request_5f_vote_5f_msg)
+    (= s_vote_5f_msg_next s_vote_5f_msg)
+    (= s_leader_next s_leader)
+    (= s_voted_next s_voted)
+    (= s_started_next s_started)
+    (= s_current_5f_term_next s_current_5f_term)
+    (= s_left_5f_term_next s_left_5f_term)
+    (= s_committed_next s_committed)
+    (= s_commit_5f_index_next s_commit_5f_index)
+    (= s_commit_5f_term_next s_commit_5f_term)
+    (= s_commit_5f_value_next s_commit_5f_value)
+    (= s_commit_5f_log_next s_commit_5f_log)
+    (= s_commit_5f_quorum_next s_commit_5f_quorum)
+    (= s_term_5f_leader_next s_term_5f_leader)
+    (= s_voting_5f_quorum_next s_voting_5f_quorum)))
+; action: send_append_message
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (select (select s_current_5f_term yb_arg_21) yb_arg_22)
+      (select (select s_leader yb_arg_21) yb_arg_22)
+      (and
+        (select (select s_index_5f_used (select s_current_5f_log yb_arg_21)) yb_arg_23)
+        (select
+          (select (select s_term_5f_at (select s_current_5f_log yb_arg_21)) yb_arg_23)
+          yb_arg_24)
+        (ite
+          (= yb_arg_23 s_index_5f_zero)
+          (and (= yb_arg_25 s_none_5f_index) (= yb_arg_26 s_none_5f_term))
+          (exists ((q_236_s_pli s_index) (q_237_s_plt s_term))
+            (and
+              (and
+                (not (select (select s_index_5f_le yb_arg_23) q_236_s_pli))
+                (forall ((q_238_s_I s_index))
+                  (=>
+                    (not (select (select s_index_5f_le yb_arg_23) q_238_s_I))
+                    (select (select s_index_5f_le q_238_s_I) q_236_s_pli))))
+              (select (select s_index_5f_used (select s_current_5f_log yb_arg_21)) q_236_s_pli)
+              (select
+                (select (select s_term_5f_at (select s_current_5f_log yb_arg_21)) q_236_s_pli)
+                q_237_s_plt)
+              (and
+                (not (select s_is_5f_none_5f_index yb_arg_25))
+                (= (select s_oi_5f_index yb_arg_25) q_236_s_pli))
+              (and
+                (not (select s_is_5f_none_5f_term yb_arg_26))
+                (= (select s_ot_5f_term yb_arg_26) q_237_s_plt)))))
+        (=
+          s_append_5f_msg_next
+          (store
+            s_append_5f_msg
+            yb_arg_22
+            (store
+              (select s_append_5f_msg yb_arg_22)
+              yb_arg_25
+              (store
+                (select (select s_append_5f_msg yb_arg_22) yb_arg_25)
+                yb_arg_26
+                (store
+                  (select (select (select s_append_5f_msg yb_arg_22) yb_arg_25) yb_arg_26)
+                  yb_arg_23
+                  (store
+                    (select
+                      (select (select (select s_append_5f_msg yb_arg_22) yb_arg_25) yb_arg_26)
+                      yb_arg_23)
+                    yb_arg_24
+                    (store
+                      (select
+                        (select
+                          (select (select (select s_append_5f_msg yb_arg_22) yb_arg_25) yb_arg_26)
+                          yb_arg_23)
+                        yb_arg_24)
+                      (select (select s_value_5f_at (select s_current_5f_log yb_arg_21)) yb_arg_23)
+                      true)))))))))
+    (= s_append_5f_reply_5f_msg_next s_append_5f_reply_5f_msg)
+    (= s_request_5f_vote_5f_msg_next s_request_5f_vote_5f_msg)
+    (= s_vote_5f_msg_next s_vote_5f_msg)
+    (= s_leader_next s_leader)
+    (= s_voted_next s_voted)
+    (= s_started_next s_started)
+    (= s_current_5f_term_next s_current_5f_term)
+    (= s_left_5f_term_next s_left_5f_term)
+    (= s_committed_next s_committed)
+    (= s_valid_next s_valid)
+    (= s_commit_5f_index_next s_commit_5f_index)
+    (= s_commit_5f_term_next s_commit_5f_term)
+    (= s_commit_5f_value_next s_commit_5f_value)
+    (= s_commit_5f_log_next s_commit_5f_log)
+    (= s_commit_5f_quorum_next s_commit_5f_quorum)
+    (= s_term_5f_leader_next s_term_5f_leader)
+    (= s_current_5f_log_next s_current_5f_log)
+    (= s_term_5f_log_next s_term_5f_log)
+    (= s_voting_5f_quorum_next s_voting_5f_quorum)))
+; action: receive_append_msg
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (and
+      (select (select s_current_5f_term yb_arg_27) yb_arg_28)
+      (select
+        (select
+          (select
+            (select (select (select s_append_5f_msg yb_arg_29) yb_arg_30) yb_arg_31)
+            yb_arg_32)
+          yb_arg_33)
+        yb_arg_34)
+      (select (select s_term_5f_le yb_arg_28) yb_arg_29)
+      (and
+        (forall ((q_282_s_N s_node) (q_283_s_T s_term))
+          (=
+            (select (select s_current_5f_term_next q_282_s_N) q_283_s_T)
+            (or
+              (and
+                (not (= q_282_s_N yb_arg_27))
+                (select (select s_current_5f_term q_282_s_N) q_283_s_T))
+              (and (= q_282_s_N yb_arg_27) (= q_283_s_T yb_arg_29)))))
+        (forall ((q_284_s_N s_node) (q_285_s_T s_term))
+          (=
+            (select (select s_left_5f_term_next q_284_s_N) q_285_s_T)
+            (or
+              (and
+                (not (= q_284_s_N yb_arg_27))
+                (select (select s_left_5f_term q_284_s_N) q_285_s_T))
+              (and (= q_284_s_N yb_arg_27) (not (select (select s_term_5f_le yb_arg_29) q_285_s_T)))))))
+      (ite
+        (select s_is_5f_none_5f_index yb_arg_30)
+        (and
+          (=>
+            (select (select s_index_5f_used (select s_current_5f_log yb_arg_27)) yb_arg_32)
+            (select
+              (select (select s_term_5f_at (select s_current_5f_log yb_arg_27)) yb_arg_32)
+              yb_arg_36))
+          (ite
+            (or
+              (not (select (select s_index_5f_used (select s_current_5f_log yb_arg_27)) yb_arg_32))
+              (not (= yb_arg_33 yb_arg_36)))
+            (and
+              (forall ((q_286_s_I s_index))
+                (= (select (select s_index_5f_used yb_arg_35) q_286_s_I) (= q_286_s_I yb_arg_32)))
+              (forall ((q_287_s_I s_index) (q_288_s_T s_term))
+                (=
+                  (select (select (select s_term_5f_at yb_arg_35) q_287_s_I) q_288_s_T)
+                  (and (= q_287_s_I yb_arg_32) (= q_288_s_T yb_arg_33))))
+              (= (select (select s_value_5f_at yb_arg_35) yb_arg_32) yb_arg_34)
+              (forall ((q_289_s_L s_log))
+                (=
+                  (select s_valid_next q_289_s_L)
+                  (or (select s_valid q_289_s_L) (= q_289_s_L yb_arg_35))))
+              (forall ((q_290_s_N s_node))
+                (=>
+                  (not (= q_290_s_N yb_arg_27))
+                  (= (select s_current_5f_log_next q_290_s_N) (select s_current_5f_log q_290_s_N))))
+              (= (select s_current_5f_log_next yb_arg_27) yb_arg_35)
+              (forall ((q_291_s_N s_node) (q_292_s_T s_term) (q_293_s_EI s_index) (q_294_s_ET s_term))
+                (=
+                  (select
+                    (select
+                      (select (select s_append_5f_reply_5f_msg_next q_291_s_N) q_292_s_T)
+                      q_293_s_EI)
+                    q_294_s_ET)
+                  (or
+                    (select
+                      (select
+                        (select (select s_append_5f_reply_5f_msg q_291_s_N) q_292_s_T)
+                        q_293_s_EI)
+                      q_294_s_ET)
+                    (and
+                      (= q_291_s_N yb_arg_27)
+                      (= q_292_s_T yb_arg_29)
+                      (= q_293_s_EI yb_arg_32)
+                      (= q_294_s_ET yb_arg_33))))))
+            (and
+              (forall ((q_295_s_L s_log))
+                (= (select s_valid_next q_295_s_L) (select s_valid q_295_s_L)))
+              (forall ((q_296_s_N s_node))
+                (= (select s_current_5f_log_next q_296_s_N) (select s_current_5f_log q_296_s_N)))
+              (forall ((q_297_s_N s_node) (q_298_s_T s_term) (q_299_s_EI s_index) (q_300_s_ET s_term))
+                (=
+                  (select
+                    (select
+                      (select (select s_append_5f_reply_5f_msg_next q_297_s_N) q_298_s_T)
+                      q_299_s_EI)
+                    q_300_s_ET)
+                  (select
+                    (select
+                      (select (select s_append_5f_reply_5f_msg q_297_s_N) q_298_s_T)
+                      q_299_s_EI)
+                    q_300_s_ET))))))
+        (ite
+          (select
+            (select
+              (select s_term_5f_at (select s_current_5f_log yb_arg_27))
+              (select s_oi_5f_index yb_arg_30))
+            (select s_ot_5f_term yb_arg_31))
+          (and
+            (=>
+              (select (select s_index_5f_used (select s_current_5f_log yb_arg_27)) yb_arg_32)
+              (select
+                (select (select s_term_5f_at (select s_current_5f_log yb_arg_27)) yb_arg_32)
+                yb_arg_36))
+            (ite
+              (or
+                (not
+                  (select (select s_index_5f_used (select s_current_5f_log yb_arg_27)) yb_arg_32))
+                (not (= yb_arg_33 yb_arg_36)))
+              (and
+                (forall ((q_301_s_I s_index))
+                  (=
+                    (select (select s_index_5f_used yb_arg_35) q_301_s_I)
+                    (select (select s_index_5f_le q_301_s_I) yb_arg_32)))
+                (forall ((q_302_s_I s_index) (q_303_s_T s_term))
+                  (=
+                    (select (select (select s_term_5f_at yb_arg_35) q_302_s_I) q_303_s_T)
+                    (or
+                      (and
+                        (not (select (select s_index_5f_le yb_arg_32) q_302_s_I))
+                        (select
+                          (select
+                            (select s_term_5f_at (select s_current_5f_log yb_arg_27))
+                            q_302_s_I)
+                          q_303_s_T))
+                      (and (= q_302_s_I yb_arg_32) (= q_303_s_T yb_arg_33)))))
+                (forall ((q_304_s_I s_index))
+                  (=>
+                    (not (select (select s_index_5f_le yb_arg_32) q_304_s_I))
+                    (=
+                      (select (select s_value_5f_at yb_arg_35) q_304_s_I)
+                      (select (select s_value_5f_at (select s_current_5f_log yb_arg_27)) q_304_s_I))))
+                (= (select (select s_value_5f_at yb_arg_35) yb_arg_32) yb_arg_34)
+                (forall ((q_305_s_L s_log))
+                  (=
+                    (select s_valid_next q_305_s_L)
+                    (or (select s_valid q_305_s_L) (= q_305_s_L yb_arg_35))))
+                (forall ((q_306_s_N s_node))
+                  (=>
+                    (not (= q_306_s_N yb_arg_27))
+                    (= (select s_current_5f_log_next q_306_s_N) (select s_current_5f_log q_306_s_N))))
+                (= (select s_current_5f_log_next yb_arg_27) yb_arg_35)
+                (forall ((q_307_s_N s_node) (q_308_s_T s_term) (q_309_s_EI s_index) (q_310_s_ET s_term))
+                  (=
+                    (select
+                      (select
+                        (select (select s_append_5f_reply_5f_msg_next q_307_s_N) q_308_s_T)
+                        q_309_s_EI)
+                      q_310_s_ET)
+                    (or
+                      (select
+                        (select
+                          (select (select s_append_5f_reply_5f_msg q_307_s_N) q_308_s_T)
+                          q_309_s_EI)
+                        q_310_s_ET)
+                      (and
+                        (= q_307_s_N yb_arg_27)
+                        (= q_308_s_T yb_arg_29)
+                        (= q_309_s_EI yb_arg_32)
+                        (= q_310_s_ET yb_arg_33))))))
+              (and
+                (forall ((q_311_s_L s_log))
+                  (= (select s_valid_next q_311_s_L) (select s_valid q_311_s_L)))
+                (forall ((q_312_s_N s_node))
+                  (= (select s_current_5f_log_next q_312_s_N) (select s_current_5f_log q_312_s_N)))
+                (forall ((q_313_s_N s_node) (q_314_s_T s_term) (q_315_s_EI s_index) (q_316_s_ET s_term))
+                  (=
+                    (select
+                      (select
+                        (select (select s_append_5f_reply_5f_msg_next q_313_s_N) q_314_s_T)
+                        q_315_s_EI)
+                      q_316_s_ET)
+                    (select
+                      (select
+                        (select (select s_append_5f_reply_5f_msg q_313_s_N) q_314_s_T)
+                        q_315_s_EI)
+                      q_316_s_ET))))))
+          (and
+            (forall ((q_317_s_L s_log))
+              (= (select s_valid_next q_317_s_L) (select s_valid q_317_s_L)))
+            (forall ((q_318_s_N s_node))
+              (= (select s_current_5f_log_next q_318_s_N) (select s_current_5f_log q_318_s_N)))
+            (forall ((q_319_s_N s_node) (q_320_s_T s_term) (q_321_s_EI s_index) (q_322_s_ET s_term))
+              (=
+                (select
+                  (select
+                    (select (select s_append_5f_reply_5f_msg_next q_319_s_N) q_320_s_T)
+                    q_321_s_EI)
+                  q_322_s_ET)
+                (select
+                  (select (select (select s_append_5f_reply_5f_msg q_319_s_N) q_320_s_T) q_321_s_EI)
+                  q_322_s_ET)))))))
+    (= s_append_5f_msg_next s_append_5f_msg)
+    (= s_request_5f_vote_5f_msg_next s_request_5f_vote_5f_msg)
+    (= s_vote_5f_msg_next s_vote_5f_msg)
+    (= s_leader_next s_leader)
+    (= s_voted_next s_voted)
+    (= s_started_next s_started)
+    (= s_committed_next s_committed)
+    (= s_commit_5f_index_next s_commit_5f_index)
+    (= s_commit_5f_term_next s_commit_5f_term)
+    (= s_commit_5f_value_next s_commit_5f_value)
+    (= s_commit_5f_log_next s_commit_5f_log)
+    (= s_commit_5f_quorum_next s_commit_5f_quorum)
+    (= s_term_5f_leader_next s_term_5f_leader)
+    (= s_term_5f_log_next s_term_5f_log)
+    (= s_voting_5f_quorum_next s_voting_5f_quorum)))
+; action: commit
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (and
+      (select (select s_current_5f_term yb_arg_37) yb_arg_38)
+      (select (select s_leader yb_arg_37) yb_arg_38)
+      (and
+        (select (select s_index_5f_used (select s_current_5f_log yb_arg_37)) yb_arg_39)
+        (forall ((q_350_s_N s_node))
+          (=>
+            (select (select s_member q_350_s_N) yb_arg_40)
+            (select
+              (select (select (select s_append_5f_reply_5f_msg q_350_s_N) yb_arg_38) yb_arg_39)
+              yb_arg_38)))
+        (forall ((q_351_s_I s_index) (q_352_s_V s_value))
+          (=
+            (select (select s_committed_next q_351_s_I) q_352_s_V)
+            (or
+              (select (select s_committed q_351_s_I) q_352_s_V)
+              (and
+                (select (select s_index_5f_le q_351_s_I) yb_arg_39)
+                (=
+                  q_352_s_V
+                  (select (select s_value_5f_at (select s_current_5f_log yb_arg_37)) q_351_s_I))))))
+        (ite
+          (select (select s_index_5f_le s_commit_5f_index) yb_arg_39)
+          (and
+            (= s_commit_5f_index_next yb_arg_39)
+            (= s_commit_5f_term_next yb_arg_38)
+            (=
+              s_commit_5f_value_next
+              (select (select s_value_5f_at (select s_current_5f_log yb_arg_37)) yb_arg_39))
+            (= s_commit_5f_quorum_next yb_arg_40)
+            (forall ((q_353_s_L s_log))
+              (=
+                (select s_valid_next q_353_s_L)
+                (or (select s_valid q_353_s_L) (= q_353_s_L s_commit_5f_log_next))))
+            (forall ((q_354_s_I s_index))
+              (=
+                (select (select s_index_5f_used s_commit_5f_log_next) q_354_s_I)
+                (select (select s_index_5f_le q_354_s_I) yb_arg_39)))
+            (forall ((q_355_s_I s_index) (q_356_s_T s_term))
+              (=
+                (select (select (select s_term_5f_at s_commit_5f_log_next) q_355_s_I) q_356_s_T)
+                (and
+                  (select (select s_index_5f_le q_355_s_I) yb_arg_39)
+                  (select
+                    (select (select s_term_5f_at (select s_current_5f_log yb_arg_37)) q_355_s_I)
+                    q_356_s_T))))
+            (forall ((q_357_s_I s_index))
+              (=
+                (select (select s_value_5f_at s_commit_5f_log_next) q_357_s_I)
+                (select (select s_value_5f_at (select s_current_5f_log yb_arg_37)) q_357_s_I))))
+          (and
+            (= s_commit_5f_log_next s_commit_5f_log)
+            (= s_commit_5f_index_next s_commit_5f_index)
+            (= s_commit_5f_term_next s_commit_5f_term)
+            (= s_commit_5f_value_next s_commit_5f_value)
+            (= s_commit_5f_quorum_next s_commit_5f_quorum)
+            (forall ((q_358_s_L s_log))
+              (= (select s_valid_next q_358_s_L) (select s_valid q_358_s_L)))))))
+    (= s_append_5f_msg_next s_append_5f_msg)
+    (= s_append_5f_reply_5f_msg_next s_append_5f_reply_5f_msg)
+    (= s_request_5f_vote_5f_msg_next s_request_5f_vote_5f_msg)
+    (= s_vote_5f_msg_next s_vote_5f_msg)
+    (= s_leader_next s_leader)
+    (= s_voted_next s_voted)
+    (= s_started_next s_started)
+    (= s_current_5f_term_next s_current_5f_term)
+    (= s_left_5f_term_next s_left_5f_term)
+    (= s_term_5f_leader_next s_term_5f_leader)
+    (= s_current_5f_log_next s_current_5f_log)
+    (= s_term_5f_log_next s_term_5f_log)
+    (= s_voting_5f_quorum_next s_voting_5f_quorum)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_N s_node) (q_2_s_T s_term)) (not (select (select s_leader q_1_s_N) q_2_s_T)))
+      (forall ((q_3_s_T s_term)) (not (select s_started q_3_s_T)))
+      (forall ((q_4_s_N s_node) (q_5_s_T s_term)) (not (select (select s_voted q_4_s_N) q_5_s_T)))
+      (forall ((q_6_s_N s_node) (q_7_s_T s_term))
+        (= (select (select s_current_5f_term q_6_s_N) q_7_s_T) (= q_7_s_T s_term_5f_zero)))
+      (forall ((q_8_s_N s_node) (q_9_s_T s_term))
+        (not (select (select s_left_5f_term q_8_s_N) q_9_s_T)))
+      (forall ((q_10_s_N s_node)) (= (select s_current_5f_log q_10_s_N) s_log0))
+      (forall ((q_11_s_T s_term) (q_12_s_PLI s_option_5f_index) (q_13_s_PLT s_option_5f_term) (q_14_s_EI s_index) (q_15_s_ET s_term) (q_16_s_EV s_value))
+        (not
+          (select
+            (select
+              (select
+                (select (select (select s_append_5f_msg q_11_s_T) q_12_s_PLI) q_13_s_PLT)
+                q_14_s_EI)
+              q_15_s_ET)
+            q_16_s_EV)))
+      (forall ((q_17_s_F s_node) (q_18_s_T s_term) (q_19_s_EI s_index) (q_20_s_ET s_term))
+        (not
+          (select
+            (select (select (select s_append_5f_reply_5f_msg q_17_s_F) q_18_s_T) q_19_s_EI)
+            q_20_s_ET)))
+      (forall ((q_21_s_C s_node) (q_22_s_T s_term) (q_23_s_LI s_option_5f_index) (q_24_s_LT s_option_5f_term))
+        (not
+          (select
+            (select (select (select s_request_5f_vote_5f_msg q_21_s_C) q_22_s_T) q_23_s_LI)
+            q_24_s_LT)))
+      (forall ((q_25_s_C s_node) (q_26_s_T s_term) (q_27_s_V s_node))
+        (not (select (select (select s_vote_5f_msg q_25_s_C) q_26_s_T) q_27_s_V)))
+      (forall ((q_28_s_I s_index) (q_29_s_V s_value))
+        (not (select (select s_committed q_28_s_I) q_29_s_V)))
+      (= s_commit_5f_index s_index_5f_zero)
+      (= s_commit_5f_log s_log0)
+      (forall ((q_30_s_T s_term)) (= (select s_term_5f_log q_30_s_T) s_log0))
+      (forall ((q_31_s_L s_log)) (= (select s_valid q_31_s_L) (= q_31_s_L s_log0)))
+      (forall ((q_32_s_T s_term)) (select (select s_term_5f_le q_32_s_T) q_32_s_T))
+      (forall ((q_33_s_T1 s_term) (q_34_s_T2 s_term) (q_35_s_T3 s_term))
+        (=>
+          (and
+            (select (select s_term_5f_le q_33_s_T1) q_34_s_T2)
+            (select (select s_term_5f_le q_34_s_T2) q_35_s_T3))
+          (select (select s_term_5f_le q_33_s_T1) q_35_s_T3)))
+      (forall ((q_36_s_T1 s_term) (q_37_s_T2 s_term))
+        (=>
+          (and
+            (select (select s_term_5f_le q_36_s_T1) q_37_s_T2)
+            (select (select s_term_5f_le q_37_s_T2) q_36_s_T1))
+          (= q_36_s_T1 q_37_s_T2)))
+      (forall ((q_38_s_T1 s_term) (q_39_s_T2 s_term))
+        (or
+          (select (select s_term_5f_le q_38_s_T1) q_39_s_T2)
+          (select (select s_term_5f_le q_39_s_T2) q_38_s_T1)))
+      (forall ((q_40_s_T s_term)) (select (select s_term_5f_le s_term_5f_zero) q_40_s_T))
+      (forall ((q_41_s_T s_index)) (select (select s_index_5f_le q_41_s_T) q_41_s_T))
+      (forall ((q_42_s_T1 s_index) (q_43_s_T2 s_index) (q_44_s_T3 s_index))
+        (=>
+          (and
+            (select (select s_index_5f_le q_42_s_T1) q_43_s_T2)
+            (select (select s_index_5f_le q_43_s_T2) q_44_s_T3))
+          (select (select s_index_5f_le q_42_s_T1) q_44_s_T3)))
+      (forall ((q_45_s_T1 s_index) (q_46_s_T2 s_index))
+        (=>
+          (and
+            (select (select s_index_5f_le q_45_s_T1) q_46_s_T2)
+            (select (select s_index_5f_le q_46_s_T2) q_45_s_T1))
+          (= q_45_s_T1 q_46_s_T2)))
+      (forall ((q_47_s_T1 s_index) (q_48_s_T2 s_index))
+        (or
+          (select (select s_index_5f_le q_47_s_T1) q_48_s_T2)
+          (select (select s_index_5f_le q_48_s_T2) q_47_s_T1)))
+      (forall ((q_49_s_T s_index)) (select (select s_index_5f_le s_index_5f_zero) q_49_s_T))
+      (forall ((q_50_s_Q1 s_quorum) (q_51_s_Q2 s_quorum))
+        (exists ((q_52_s_N s_node))
+          (and
+            (select (select s_member q_52_s_N) q_50_s_Q1)
+            (select (select s_member q_52_s_N) q_51_s_Q2))))
+      (forall ((q_53_s_OI s_option_5f_index))
+        (= (select s_is_5f_none_5f_index q_53_s_OI) (= q_53_s_OI s_none_5f_index)))
+      (forall ((q_54_s_OT s_option_5f_term))
+        (= (select s_is_5f_none_5f_term q_54_s_OT) (= q_54_s_OT s_none_5f_term)))
+      (forall ((q_55_s_L s_log) (q_56_s_I s_index) (q_57_s_T1 s_term) (q_58_s_T2 s_term))
+        (=>
+          (and
+            (select (select (select s_term_5f_at q_55_s_L) q_56_s_I) q_57_s_T1)
+            (select (select (select s_term_5f_at q_55_s_L) q_56_s_I) q_58_s_T2))
+          (= q_57_s_T1 q_58_s_T2)))
+      (forall ((q_59_s_I s_index)) (not (select (select s_index_5f_used s_log0) q_59_s_I)))
+      (forall ((q_60_s_I s_index) (q_61_s_T s_term))
+        (not (select (select (select s_term_5f_at s_log0) q_60_s_I) q_61_s_T))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (=> yb_pick_6 action_6)
+        (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)
+        (not (and (or yb_pick_0 yb_pick_1 yb_pick_2) (or yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)))
+        (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+        (not (and yb_pick_1 yb_pick_2))
+        (not (and (or yb_pick_3 yb_pick_4) (or yb_pick_5 yb_pick_6)))
+        (not (and yb_pick_3 yb_pick_4))
+        (not (and yb_pick_5 yb_pick_6)))
+      (= s_term_5f_zero_next s_term_5f_zero)
+      (= s_term_5f_le_next s_term_5f_le)
+      (= s_index_5f_zero_next s_index_5f_zero)
+      (= s_index_5f_le_next s_index_5f_le)
+      (= s_member_next s_member)
+      (= s_none_5f_index_next s_none_5f_index)
+      (= s_is_5f_none_5f_index_next s_is_5f_none_5f_index)
+      (= s_oi_5f_index_next s_oi_5f_index)
+      (= s_none_5f_term_next s_none_5f_term)
+      (= s_is_5f_none_5f_term_next s_is_5f_none_5f_term)
+      (= s_ot_5f_term_next s_ot_5f_term)
+      (= s_index_5f_used_next s_index_5f_used)
+      (= s_term_5f_at_next s_term_5f_at)
+      (= s_value_5f_at_next s_value_5f_at)
+      (= s_log0_next s_log0)
+      (forall ((q_32_s_T s_term)) (select (select s_term_5f_le q_32_s_T) q_32_s_T))
+      (forall ((q_33_s_T1 s_term) (q_34_s_T2 s_term) (q_35_s_T3 s_term))
+        (=>
+          (and
+            (select (select s_term_5f_le q_33_s_T1) q_34_s_T2)
+            (select (select s_term_5f_le q_34_s_T2) q_35_s_T3))
+          (select (select s_term_5f_le q_33_s_T1) q_35_s_T3)))
+      (forall ((q_36_s_T1 s_term) (q_37_s_T2 s_term))
+        (=>
+          (and
+            (select (select s_term_5f_le q_36_s_T1) q_37_s_T2)
+            (select (select s_term_5f_le q_37_s_T2) q_36_s_T1))
+          (= q_36_s_T1 q_37_s_T2)))
+      (forall ((q_38_s_T1 s_term) (q_39_s_T2 s_term))
+        (or
+          (select (select s_term_5f_le q_38_s_T1) q_39_s_T2)
+          (select (select s_term_5f_le q_39_s_T2) q_38_s_T1)))
+      (forall ((q_40_s_T s_term)) (select (select s_term_5f_le s_term_5f_zero) q_40_s_T))
+      (forall ((q_41_s_T s_index)) (select (select s_index_5f_le q_41_s_T) q_41_s_T))
+      (forall ((q_42_s_T1 s_index) (q_43_s_T2 s_index) (q_44_s_T3 s_index))
+        (=>
+          (and
+            (select (select s_index_5f_le q_42_s_T1) q_43_s_T2)
+            (select (select s_index_5f_le q_43_s_T2) q_44_s_T3))
+          (select (select s_index_5f_le q_42_s_T1) q_44_s_T3)))
+      (forall ((q_45_s_T1 s_index) (q_46_s_T2 s_index))
+        (=>
+          (and
+            (select (select s_index_5f_le q_45_s_T1) q_46_s_T2)
+            (select (select s_index_5f_le q_46_s_T2) q_45_s_T1))
+          (= q_45_s_T1 q_46_s_T2)))
+      (forall ((q_47_s_T1 s_index) (q_48_s_T2 s_index))
+        (or
+          (select (select s_index_5f_le q_47_s_T1) q_48_s_T2)
+          (select (select s_index_5f_le q_48_s_T2) q_47_s_T1)))
+      (forall ((q_49_s_T s_index)) (select (select s_index_5f_le s_index_5f_zero) q_49_s_T))
+      (forall ((q_50_s_Q1 s_quorum) (q_51_s_Q2 s_quorum))
+        (exists ((q_52_s_N s_node))
+          (and
+            (select (select s_member q_52_s_N) q_50_s_Q1)
+            (select (select s_member q_52_s_N) q_51_s_Q2))))
+      (forall ((q_53_s_OI s_option_5f_index))
+        (= (select s_is_5f_none_5f_index q_53_s_OI) (= q_53_s_OI s_none_5f_index)))
+      (forall ((q_54_s_OT s_option_5f_term))
+        (= (select s_is_5f_none_5f_term q_54_s_OT) (= q_54_s_OT s_none_5f_term)))
+      (forall ((q_55_s_L s_log) (q_56_s_I s_index) (q_57_s_T1 s_term) (q_58_s_T2 s_term))
+        (=>
+          (and
+            (select (select (select s_term_5f_at q_55_s_L) q_56_s_I) q_57_s_T1)
+            (select (select (select s_term_5f_at q_55_s_L) q_56_s_I) q_58_s_T2))
+          (= q_57_s_T1 q_58_s_T2)))
+      (forall ((q_59_s_I s_index)) (not (select (select s_index_5f_used s_log0) q_59_s_I)))
+      (forall ((q_60_s_I s_index) (q_61_s_T s_term))
+        (not (select (select (select s_term_5f_at s_log0) q_60_s_I) q_61_s_T)))
+      (forall ((q_32_s_T s_term)) (select (select s_term_5f_le q_32_s_T) q_32_s_T))
+      (forall ((q_33_s_T1 s_term) (q_34_s_T2 s_term) (q_35_s_T3 s_term))
+        (=>
+          (and
+            (select (select s_term_5f_le q_33_s_T1) q_34_s_T2)
+            (select (select s_term_5f_le q_34_s_T2) q_35_s_T3))
+          (select (select s_term_5f_le q_33_s_T1) q_35_s_T3)))
+      (forall ((q_36_s_T1 s_term) (q_37_s_T2 s_term))
+        (=>
+          (and
+            (select (select s_term_5f_le q_36_s_T1) q_37_s_T2)
+            (select (select s_term_5f_le q_37_s_T2) q_36_s_T1))
+          (= q_36_s_T1 q_37_s_T2)))
+      (forall ((q_38_s_T1 s_term) (q_39_s_T2 s_term))
+        (or
+          (select (select s_term_5f_le q_38_s_T1) q_39_s_T2)
+          (select (select s_term_5f_le q_39_s_T2) q_38_s_T1)))
+      (forall ((q_40_s_T s_term)) (select (select s_term_5f_le s_term_5f_zero) q_40_s_T))
+      (forall ((q_41_s_T s_index)) (select (select s_index_5f_le q_41_s_T) q_41_s_T))
+      (forall ((q_42_s_T1 s_index) (q_43_s_T2 s_index) (q_44_s_T3 s_index))
+        (=>
+          (and
+            (select (select s_index_5f_le q_42_s_T1) q_43_s_T2)
+            (select (select s_index_5f_le q_43_s_T2) q_44_s_T3))
+          (select (select s_index_5f_le q_42_s_T1) q_44_s_T3)))
+      (forall ((q_45_s_T1 s_index) (q_46_s_T2 s_index))
+        (=>
+          (and
+            (select (select s_index_5f_le q_45_s_T1) q_46_s_T2)
+            (select (select s_index_5f_le q_46_s_T2) q_45_s_T1))
+          (= q_45_s_T1 q_46_s_T2)))
+      (forall ((q_47_s_T1 s_index) (q_48_s_T2 s_index))
+        (or
+          (select (select s_index_5f_le q_47_s_T1) q_48_s_T2)
+          (select (select s_index_5f_le q_48_s_T2) q_47_s_T1)))
+      (forall ((q_49_s_T s_index)) (select (select s_index_5f_le s_index_5f_zero) q_49_s_T))
+      (forall ((q_50_s_Q1 s_quorum) (q_51_s_Q2 s_quorum))
+        (exists ((q_52_s_N s_node))
+          (and
+            (select (select s_member q_52_s_N) q_50_s_Q1)
+            (select (select s_member q_52_s_N) q_51_s_Q2))))
+      (forall ((q_53_s_OI s_option_5f_index))
+        (= (select s_is_5f_none_5f_index q_53_s_OI) (= q_53_s_OI s_none_5f_index)))
+      (forall ((q_54_s_OT s_option_5f_term))
+        (= (select s_is_5f_none_5f_term q_54_s_OT) (= q_54_s_OT s_none_5f_term)))
+      (forall ((q_55_s_L s_log) (q_56_s_I s_index) (q_57_s_T1 s_term) (q_58_s_T2 s_term))
+        (=>
+          (and
+            (select (select (select s_term_5f_at q_55_s_L) q_56_s_I) q_57_s_T1)
+            (select (select (select s_term_5f_at q_55_s_L) q_56_s_I) q_58_s_T2))
+          (= q_57_s_T1 q_58_s_T2)))
+      (forall ((q_59_s_I s_index)) (not (select (select s_index_5f_used s_log0) q_59_s_I)))
+      (forall ((q_60_s_I s_index) (q_61_s_T s_term))
+        (not (select (select (select s_term_5f_at s_log0) q_60_s_I) q_61_s_T))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_389_s_I s_index) (q_390_s_V1 s_value) (q_391_s_V2 s_value))
+      (=>
+        (and
+          (select (select s_committed q_389_s_I) q_390_s_V1)
+          (select (select s_committed q_389_s_I) q_391_s_V2))
+        (= q_390_s_V1 q_391_s_V2)))
+    :invar-property
+    0))

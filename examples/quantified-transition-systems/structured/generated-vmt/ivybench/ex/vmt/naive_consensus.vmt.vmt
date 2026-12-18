@@ -1,0 +1,121 @@
+; Generated offline from ivybench/ex/vmt/naive_consensus.vmt
+; Source SHA-256: 9a308003d6d46f9de5fe51a38df390c3fbb10270d3a8ea336fed31bd65c5f8bc
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Normalized IC3PO :action dialect; omitted state symbols framed per action.
+; Unpaired non-global auxiliaries are unconstrained per-frame inputs.
+; :sort cardinalities are finite-instance hints, not domain axioms.
+(declare-sort s_node 0)
+(declare-sort s_quorum 0)
+(declare-sort s_value 0)
+(declare-fun s__5f__5f_decide () (Array s_quorum (Array s_value Bool)))
+(declare-fun s__5f__5f_decide_next () (Array s_quorum (Array s_value Bool)))
+(declare-fun s__5f__5f_decision () (Array s_value Bool))
+(declare-fun s__5f__5f_decision_next () (Array s_value Bool))
+(declare-fun s__5f__5f_vote () (Array s_node (Array s_value Bool)))
+(declare-fun s__5f__5f_vote_next () (Array s_node (Array s_value Bool)))
+(declare-fun s_member () (Array s_node (Array s_quorum Bool)))
+(declare-fun s_member_next () (Array s_node (Array s_quorum Bool)))
+(declare-fun yb_arg_0 () s_node)
+(declare-fun yb_arg_1 () s_value)
+(declare-fun yb_arg_2 () s_quorum)
+(declare-fun yb_arg_3 () s_value)
+(declare-fun yb_arg_4 () s_quorum)
+(declare-fun yb_arg_5 () s_value)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+; source symbol: __decide
+(define-fun link_0 () (Array s_quorum (Array s_value Bool)) (! s__5f__5f_decide :next s__5f__5f_decide_next))
+; source symbol: __decision
+(define-fun link_1 () (Array s_value Bool) (! s__5f__5f_decision :next s__5f__5f_decision_next))
+; source symbol: __vote
+(define-fun link_2 () (Array s_node (Array s_value Bool)) (! s__5f__5f_vote :next s__5f__5f_vote_next))
+; source symbol: member
+(define-fun link_3 () (Array s_node (Array s_quorum Bool)) (! s_member :next s_member_next))
+; action: ext:cast_vote
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (=
+        s__5f__5f_vote_next
+        (store s__5f__5f_vote yb_arg_0 (store (select s__5f__5f_vote yb_arg_0) yb_arg_1 true)))
+      (forall ((q_15_s_V s_value)) (not (select (select s__5f__5f_vote yb_arg_0) q_15_s_V))))
+    (= s__5f__5f_decide_next s__5f__5f_decide)
+    (= s__5f__5f_decision_next s__5f__5f_decision)))
+; action: ext:collect_votes
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (=
+        s__5f__5f_decide_next
+        (store s__5f__5f_decide yb_arg_2 (store (select s__5f__5f_decide yb_arg_2) yb_arg_3 true)))
+      (forall ((q_20_s_N s_node))
+        (=>
+          (select (select s_member q_20_s_N) yb_arg_2)
+          (select (select s__5f__5f_vote q_20_s_N) yb_arg_3))))
+    (= s__5f__5f_decision_next s__5f__5f_decision)
+    (= s__5f__5f_vote_next s__5f__5f_vote)))
+; action: ext:learn_value
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (= s__5f__5f_decision_next (store s__5f__5f_decision yb_arg_5 true))
+      (select (select s__5f__5f_decide yb_arg_4) yb_arg_5))
+    (= s__5f__5f_decide_next s__5f__5f_decide)
+    (= s__5f__5f_vote_next s__5f__5f_vote)))
+(define-fun init () Bool
+  (!
+    (and
+      (and
+        (and
+          (forall ((q_6_s_V0 s_node) (q_7_s_V1 s_value))
+            (= (select (select s__5f__5f_vote q_6_s_V0) q_7_s_V1) false))
+          (forall ((q_8_s_V0 s_quorum) (q_9_s_V1 s_value))
+            (= (select (select s__5f__5f_decide q_8_s_V0) q_9_s_V1) false))
+          (forall ((q_10_s_V0 s_value)) (= (select s__5f__5f_decision q_10_s_V0) false))))
+      (and
+        (forall ((q_3_s_Q1 s_quorum) (q_4_s_Q2 s_quorum))
+          (exists ((q_5_s_N s_node))
+            (and
+              (select (select s_member q_5_s_N) q_3_s_Q1)
+              (select (select s_member q_5_s_N) q_4_s_Q2))))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (or yb_pick_0 yb_pick_1 yb_pick_2)
+        (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+        (not (and yb_pick_1 yb_pick_2)))
+      (= s_member_next s_member)
+      (and
+        (forall ((q_3_s_Q1 s_quorum) (q_4_s_Q2 s_quorum))
+          (exists ((q_5_s_N s_node))
+            (and
+              (select (select s_member q_5_s_N) q_3_s_Q1)
+              (select (select s_member q_5_s_N) q_4_s_Q2)))))
+      (and
+        (forall ((q_3_s_Q1 s_quorum) (q_4_s_Q2 s_quorum))
+          (exists ((q_5_s_N s_node))
+            (and
+              (select (select s_member q_5_s_N) q_3_s_Q1)
+              (select (select s_member q_5_s_N) q_4_s_Q2))))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_1_s_V1 s_value) (q_2_s_V2 s_value))
+        (=>
+          (and (select s__5f__5f_decision q_1_s_V1) (select s__5f__5f_decision q_2_s_V2))
+          (= q_1_s_V1 q_2_s_V2))))
+    :invar-property
+    0))

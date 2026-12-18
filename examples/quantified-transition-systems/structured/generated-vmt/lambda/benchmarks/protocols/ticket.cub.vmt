@@ -1,0 +1,115 @@
+; Generated offline from lambda/benchmarks/protocols/ticket.cub
+; Source SHA-256: 25cb82c36eec3dd389ff60148a9b351278afd605997505d7d93d60f01ef14e4a
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Process witnesses form an uninterpreted sort with injective integer rank; stored proc values are integers and may lie outside its image.
+; First-order encoding admits infinite domains; no finiteness axiom is added.
+; Action and unsafe parameters are distinct. Init parameters need not be distinct.
+; Updates are simultaneous; the last case branch is unconditional.
+(declare-sort Proc 0)
+(declare-sort s_state 0)
+(declare-fun s_Idle () s_state)
+(declare-fun s_Idle_next () s_state)
+(declare-fun s_Request () s_state)
+(declare-fun s_Request_next () s_state)
+(declare-fun s_Crit () s_state)
+(declare-fun s_Crit_next () s_state)
+(declare-fun s_R () (Array Proc Bool))
+(declare-fun s_R_next () (Array Proc Bool))
+(declare-fun s_L () (Array Proc Bool))
+(declare-fun s_L_next () (Array Proc Bool))
+(declare-fun s_T () (Array Proc Int))
+(declare-fun s_T_next () (Array Proc Int))
+(declare-fun s_Current () Int)
+(declare-fun s_Current_next () Int)
+(declare-fun yb_arg_0 () Proc)
+(declare-fun yb_arg_1 () Proc)
+(declare-fun yb_arg_2 () Proc)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+; source symbol: Idle
+(define-fun link_0 () s_state (! s_Idle :next s_Idle_next))
+; source symbol: Request
+(define-fun link_1 () s_state (! s_Request :next s_Request_next))
+; source symbol: Crit
+(define-fun link_2 () s_state (! s_Crit :next s_Crit_next))
+; source symbol: R
+(define-fun link_3 () (Array Proc Bool) (! s_R :next s_R_next))
+; source symbol: L
+(define-fun link_4 () (Array Proc Bool) (! s_L :next s_L_next))
+; source symbol: T
+(define-fun link_5 () (Array Proc Int) (! s_T :next s_T_next))
+; source symbol: Current
+(define-fun link_6 () Int (! s_Current :next s_Current_next))
+; action: req
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and (= (select s_R yb_arg_0) false) (= (select s_L yb_arg_0) false))
+    (= s_R_next (store s_R yb_arg_0 true))
+    (= s_T_next (store s_T yb_arg_0 s_Current))
+    (= s_Current_next (+ s_Current 1))
+    (= s_L_next s_L)))
+; action: enter
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (= (select s_R yb_arg_1) true)
+      (forall ((q_9_s_y Proc))
+        (=> (not (= q_9_s_y yb_arg_1)) (< (select s_T yb_arg_1) (select s_T q_9_s_y)))))
+    (= s_L_next (store s_L yb_arg_1 true))
+    (= s_R_next (store s_R yb_arg_1 false))
+    (= s_T_next s_T)
+    (= s_Current_next s_Current)))
+; action: exit
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (= (select s_L yb_arg_2) true)
+    (= s_T_next (store s_T yb_arg_2 1))
+    (= s_L_next (store s_L yb_arg_2 false))
+    (= s_R_next s_R)
+    (= s_Current_next s_Current)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_2_s_z Proc))
+        (and
+          (= (select s_R q_2_s_z) false)
+          (and (= (select s_L q_2_s_z) false) (and (= (select s_T q_2_s_z) (- 1)) (= s_Current 1)))))
+      (and (not (= s_Idle s_Request)) (not (= s_Idle s_Crit)) (not (= s_Request s_Crit)))
+      (forall ((q_1_s_enum s_state))
+        (or (= q_1_s_enum s_Idle) (= q_1_s_enum s_Request) (= q_1_s_enum s_Crit))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (or yb_pick_0 yb_pick_1 yb_pick_2)
+        (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+        (not (and yb_pick_1 yb_pick_2)))
+      (= s_Idle_next s_Idle)
+      (= s_Request_next s_Request)
+      (= s_Crit_next s_Crit)
+      (and (not (= s_Idle s_Request)) (not (= s_Idle s_Crit)) (not (= s_Request s_Crit)))
+      (forall ((q_1_s_enum s_state))
+        (or (= q_1_s_enum s_Idle) (= q_1_s_enum s_Request) (= q_1_s_enum s_Crit)))
+      (and (not (= s_Idle s_Request)) (not (= s_Idle s_Crit)) (not (= s_Request s_Crit)))
+      (forall ((q_1_s_enum s_state))
+        (or (= q_1_s_enum s_Idle) (= q_1_s_enum s_Request) (= q_1_s_enum s_Crit))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_3_s_x Proc) (q_4_s_y Proc))
+      (=>
+        (not (= q_3_s_x q_4_s_y))
+        (not (and (= (select s_L q_3_s_x) true) (= (select s_L q_4_s_y) true)))))
+    :invar-property
+    0))

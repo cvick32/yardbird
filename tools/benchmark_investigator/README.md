@@ -5,6 +5,10 @@ A Python CLI for bounded benchmark investigations: one pinned Yardbird binary,
 and short-lived Codex decisions. This is separate from Garden and does not change
 Yardbird's verification algorithms.
 
+For agent-proposed protocol invariants, use the [induction screen](invariants/README.md).
+It checks mypyvy formulas with Z3, saves concrete counterexamples to induction,
+and exports failing obligations as one-step Yardbird queries.
+
 ## Setup
 
 From the repository root:

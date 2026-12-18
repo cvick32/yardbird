@@ -1,0 +1,3494 @@
+; Generated offline from cubicle/examples/challenges/hierarchical_snoop_cygc_nodata.cub
+; Source SHA-256: 0eb7b2c2e1fa347404450ec6d2b46dcc99c2385ff3738b0ba48382bc5cdedfcc
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c1', 'c2']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c1', 'c2']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c1', 'c2']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c1', 'c2']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c', 'i']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c', 'i']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c', 'i']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c', 'i']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['c']
+; Process witnesses form an uninterpreted sort with injective integer rank; stored proc values are integers and may lie outside its image.
+; First-order encoding admits infinite domains; no finiteness axiom is added.
+; Action and unsafe parameters are distinct. Init parameters need not be distinct.
+; Updates are simultaneous; the last case branch is unconditional.
+(declare-sort Proc 0)
+(declare-sort s_proc_5f_type 0)
+(declare-sort s_cache_5f_state 0)
+(declare-sort s_command 0)
+(declare-fun s_L1Id () s_proc_5f_type)
+(declare-fun s_L1Id_next () s_proc_5f_type)
+(declare-fun s_CId () s_proc_5f_type)
+(declare-fun s_CId_next () s_proc_5f_type)
+(declare-fun s_Invld () s_cache_5f_state)
+(declare-fun s_Invld_next () s_cache_5f_state)
+(declare-fun s_Shrd () s_cache_5f_state)
+(declare-fun s_Shrd_next () s_cache_5f_state)
+(declare-fun s_Excl () s_cache_5f_state)
+(declare-fun s_Excl_next () s_cache_5f_state)
+(declare-fun s_None () s_command)
+(declare-fun s_None_next () s_command)
+(declare-fun s_Get () s_command)
+(declare-fun s_Get_next () s_command)
+(declare-fun s_GetX () s_command)
+(declare-fun s_GetX_next () s_command)
+(declare-fun s_Putt () s_command)
+(declare-fun s_Putt_next () s_command)
+(declare-fun s_PutX () s_command)
+(declare-fun s_PutX_next () s_command)
+(declare-fun s_NAck () s_command)
+(declare-fun s_NAck_next () s_command)
+(declare-fun s_Inv () s_command)
+(declare-fun s_Inv_next () s_command)
+(declare-fun s_InvAck () s_command)
+(declare-fun s_InvAck_next () s_command)
+(declare-fun s_WINV () s_command)
+(declare-fun s_WINV_next () s_command)
+(declare-fun s_WB () s_command)
+(declare-fun s_WB_next () s_command)
+(declare-fun s_GUniMsg_5f_Cmd () (Array Proc s_command))
+(declare-fun s_GUniMsg_5f_Cmd_next () (Array Proc s_command))
+(declare-fun s_GUniMsg_5f_Cluster () (Array Proc Int))
+(declare-fun s_GUniMsg_5f_Cluster_next () (Array Proc Int))
+(declare-fun s_GUniMsg_5f_ToInv () (Array Proc (Array Proc Bool)))
+(declare-fun s_GUniMsg_5f_ToInv_next () (Array Proc (Array Proc Bool)))
+(declare-fun s_GInvMsg_5f_Cmd () (Array Proc s_command))
+(declare-fun s_GInvMsg_5f_Cmd_next () (Array Proc s_command))
+(declare-fun s_GInvMsg_5f_Cluster () (Array Proc Int))
+(declare-fun s_GInvMsg_5f_Cluster_next () (Array Proc Int))
+(declare-fun s_GInvMsg_5f_Cluster_5f_defined () (Array Proc Bool))
+(declare-fun s_GInvMsg_5f_Cluster_5f_defined_next () (Array Proc Bool))
+(declare-fun s_GShWbMsg_5f_Cmd () s_command)
+(declare-fun s_GShWbMsg_5f_Cmd_next () s_command)
+(declare-fun s_GShWbMsg_5f_Cluster () Int)
+(declare-fun s_GShWbMsg_5f_Cluster_next () Int)
+(declare-fun s_GWbMsg_5f_Cmd () s_command)
+(declare-fun s_GWbMsg_5f_Cmd_next () s_command)
+(declare-fun s_GWbMsg_5f_Cluster () Int)
+(declare-fun s_GWbMsg_5f_Cluster_next () Int)
+(declare-fun s_GDir_5f_State () s_cache_5f_state)
+(declare-fun s_GDir_5f_State_next () s_cache_5f_state)
+(declare-fun s_GDir_5f_ShrSet () (Array Proc Bool))
+(declare-fun s_GDir_5f_ShrSet_next () (Array Proc Bool))
+(declare-fun s_GDir_5f_Owner () Int)
+(declare-fun s_GDir_5f_Owner_next () Int)
+(declare-fun s_GDir_5f_Owner_5f_defined () Bool)
+(declare-fun s_GDir_5f_Owner_5f_defined_next () Bool)
+(declare-fun s_GDir_5f_pending () Bool)
+(declare-fun s_GDir_5f_pending_next () Bool)
+(declare-fun s_Clusters_5f_L1s_5f_State () (Array Proc (Array Proc s_cache_5f_state)))
+(declare-fun s_Clusters_5f_L1s_5f_State_next () (Array Proc (Array Proc s_cache_5f_state)))
+(declare-fun s_Clusters_5f_L1s_5f_Req () (Array Proc (Array Proc s_command)))
+(declare-fun s_Clusters_5f_L1s_5f_Req_next () (Array Proc (Array Proc s_command)))
+(declare-fun s_Clusters_5f_L2_5f_State () (Array Proc s_cache_5f_state))
+(declare-fun s_Clusters_5f_L2_5f_State_next () (Array Proc s_cache_5f_state))
+(declare-fun s_Clusters_5f_L2_5f_pending () (Array Proc Bool))
+(declare-fun s_Clusters_5f_L2_5f_pending_next () (Array Proc Bool))
+(declare-fun s_Clusters_5f_OnlyCopy () (Array Proc Bool))
+(declare-fun s_Clusters_5f_OnlyCopy_next () (Array Proc Bool))
+(declare-fun s_Clusters_5f_ifInReq () (Array Proc Bool))
+(declare-fun s_Clusters_5f_ifInReq_next () (Array Proc Bool))
+(declare-fun s_Clusters_5f_ReqCmd () (Array Proc s_command))
+(declare-fun s_Clusters_5f_ReqCmd_next () (Array Proc s_command))
+(declare-fun s_Clusters_5f_ifOutRpy () (Array Proc Bool))
+(declare-fun s_Clusters_5f_ifOutRpy_next () (Array Proc Bool))
+(declare-fun s_Clusters_5f_outRpy_5f_Cmd () (Array Proc s_command))
+(declare-fun s_Clusters_5f_outRpy_5f_Cmd_next () (Array Proc s_command))
+(declare-fun s_Clusters_5f_ifOutReq () (Array Proc Bool))
+(declare-fun s_Clusters_5f_ifOutReq_next () (Array Proc Bool))
+(declare-fun s_Clusters_5f_outReq_5f_Cmd () (Array Proc s_command))
+(declare-fun s_Clusters_5f_outReq_5f_Cmd_next () (Array Proc s_command))
+(declare-fun s_Clusters_5f_outReq_5f_Cluster () (Array Proc Int))
+(declare-fun s_Clusters_5f_outReq_5f_Cluster_next () (Array Proc Int))
+(declare-fun s_Clusters_5f_ifInRpy () (Array Proc Bool))
+(declare-fun s_Clusters_5f_ifInRpy_next () (Array Proc Bool))
+(declare-fun s_Clusters_5f_inRpy_5f_Cmd () (Array Proc s_command))
+(declare-fun s_Clusters_5f_inRpy_5f_Cmd_next () (Array Proc s_command))
+(declare-fun s_Clusters_5f_inRpy_5f_Dest () (Array Proc Int))
+(declare-fun s_Clusters_5f_inRpy_5f_Dest_next () (Array Proc Int))
+(declare-fun s_Clusters_5f_WbReq_5f_Cmd () (Array Proc s_command))
+(declare-fun s_Clusters_5f_WbReq_5f_Cmd_next () (Array Proc s_command))
+(declare-fun s_Clusters_5f_RAC_5f_Cmd () (Array Proc s_command))
+(declare-fun s_Clusters_5f_RAC_5f_Cmd_next () (Array Proc s_command))
+(declare-fun s_Clusters_5f_RAC_5f_Inved () (Array Proc (Array Proc Bool)))
+(declare-fun s_Clusters_5f_RAC_5f_Inved_next () (Array Proc (Array Proc Bool)))
+(declare-fun s_Clusters_5f_RAC_5f_ToInv () (Array Proc (Array Proc Bool)))
+(declare-fun s_Clusters_5f_RAC_5f_ToInv_next () (Array Proc (Array Proc Bool)))
+(declare-fun s_Sort () (Array Proc s_proc_5f_type))
+(declare-fun s_Sort_next () (Array Proc s_proc_5f_type))
+(declare-fun s__5f__5f_proc_5f_rank () (Array Proc Int))
+(declare-fun s__5f__5f_proc_5f_rank_next () (Array Proc Int))
+(declare-fun yb_arg_0 () Proc)
+(declare-fun yb_arg_1 () Proc)
+(declare-fun yb_arg_2 () Proc)
+(declare-fun yb_arg_3 () Proc)
+(declare-fun yb_arg_4 () Proc)
+(declare-fun yb_arg_5 () Proc)
+(declare-fun yb_arg_6 () Proc)
+(declare-fun yb_arg_7 () Proc)
+(declare-fun yb_arg_8 () Proc)
+(declare-fun yb_arg_9 () Proc)
+(declare-fun yb_arg_10 () Proc)
+(declare-fun yb_arg_11 () Proc)
+(declare-fun yb_arg_12 () Proc)
+(declare-fun yb_arg_13 () Proc)
+(declare-fun yb_arg_14 () Proc)
+(declare-fun yb_arg_15 () Proc)
+(declare-fun yb_arg_16 () Proc)
+(declare-fun yb_arg_17 () Proc)
+(declare-fun yb_arg_18 () Proc)
+(declare-fun yb_arg_19 () Proc)
+(declare-fun yb_arg_20 () Proc)
+(declare-fun yb_arg_21 () Proc)
+(declare-fun yb_arg_22 () Proc)
+(declare-fun yb_arg_23 () Proc)
+(declare-fun yb_arg_24 () Proc)
+(declare-fun yb_arg_25 () Proc)
+(declare-fun yb_arg_26 () Proc)
+(declare-fun yb_arg_27 () Proc)
+(declare-fun yb_arg_28 () Proc)
+(declare-fun yb_arg_29 () Proc)
+(declare-fun yb_arg_30 () Proc)
+(declare-fun yb_arg_31 () Proc)
+(declare-fun yb_arg_32 () Proc)
+(declare-fun yb_arg_33 () Proc)
+(declare-fun yb_arg_34 () Proc)
+(declare-fun yb_arg_35 () Proc)
+(declare-fun yb_arg_36 () Proc)
+(declare-fun yb_arg_37 () Proc)
+(declare-fun yb_arg_38 () Proc)
+(declare-fun yb_arg_39 () Proc)
+(declare-fun yb_arg_40 () Proc)
+(declare-fun yb_arg_41 () Proc)
+(declare-fun yb_arg_42 () Proc)
+(declare-fun yb_arg_43 () Proc)
+(declare-fun yb_arg_44 () Proc)
+(declare-fun yb_arg_45 () Proc)
+(declare-fun yb_arg_46 () Proc)
+(declare-fun yb_arg_47 () Proc)
+(declare-fun yb_arg_48 () Proc)
+(declare-fun yb_arg_49 () Proc)
+(declare-fun yb_arg_50 () Proc)
+(declare-fun yb_arg_51 () Proc)
+(declare-fun yb_arg_52 () Proc)
+(declare-fun yb_arg_53 () Proc)
+(declare-fun yb_arg_54 () Proc)
+(declare-fun yb_arg_55 () Proc)
+(declare-fun yb_arg_56 () Proc)
+(declare-fun yb_arg_57 () Proc)
+(declare-fun yb_arg_58 () Proc)
+(declare-fun yb_arg_59 () Proc)
+(declare-fun yb_arg_60 () Proc)
+(declare-fun yb_arg_61 () Proc)
+(declare-fun yb_arg_62 () Proc)
+(declare-fun yb_arg_63 () Proc)
+(declare-fun yb_arg_64 () Proc)
+(declare-fun yb_arg_65 () Proc)
+(declare-fun yb_arg_66 () Proc)
+(declare-fun yb_arg_67 () Proc)
+(declare-fun yb_arg_68 () Proc)
+(declare-fun yb_arg_69 () Proc)
+(declare-fun yb_arg_70 () Proc)
+(declare-fun yb_arg_71 () Proc)
+(declare-fun yb_arg_72 () Proc)
+(declare-fun yb_arg_73 () Proc)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+(declare-fun yb_pick_8 () Bool)
+(declare-fun yb_pick_9 () Bool)
+(declare-fun yb_pick_10 () Bool)
+(declare-fun yb_pick_11 () Bool)
+(declare-fun yb_pick_12 () Bool)
+(declare-fun yb_pick_13 () Bool)
+(declare-fun yb_pick_14 () Bool)
+(declare-fun yb_pick_15 () Bool)
+(declare-fun yb_pick_16 () Bool)
+(declare-fun yb_pick_17 () Bool)
+(declare-fun yb_pick_18 () Bool)
+(declare-fun yb_pick_19 () Bool)
+(declare-fun yb_pick_20 () Bool)
+(declare-fun yb_pick_21 () Bool)
+(declare-fun yb_pick_22 () Bool)
+(declare-fun yb_pick_23 () Bool)
+(declare-fun yb_pick_24 () Bool)
+(declare-fun yb_pick_25 () Bool)
+(declare-fun yb_pick_26 () Bool)
+(declare-fun yb_pick_27 () Bool)
+(declare-fun yb_pick_28 () Bool)
+(declare-fun yb_pick_29 () Bool)
+(declare-fun yb_pick_30 () Bool)
+(declare-fun yb_pick_31 () Bool)
+(declare-fun yb_pick_32 () Bool)
+(declare-fun yb_pick_33 () Bool)
+(declare-fun yb_pick_34 () Bool)
+(declare-fun yb_pick_35 () Bool)
+(declare-fun yb_pick_36 () Bool)
+(declare-fun yb_pick_37 () Bool)
+(declare-fun yb_pick_38 () Bool)
+(declare-fun yb_pick_39 () Bool)
+(declare-fun yb_pick_40 () Bool)
+(declare-fun yb_pick_41 () Bool)
+(declare-fun yb_pick_42 () Bool)
+(declare-fun yb_pick_43 () Bool)
+(declare-fun yb_pick_44 () Bool)
+(declare-fun yb_pick_45 () Bool)
+(declare-fun yb_pick_46 () Bool)
+; source symbol: L1Id
+(define-fun link_0 () s_proc_5f_type (! s_L1Id :next s_L1Id_next))
+; source symbol: CId
+(define-fun link_1 () s_proc_5f_type (! s_CId :next s_CId_next))
+; source symbol: Invld
+(define-fun link_2 () s_cache_5f_state (! s_Invld :next s_Invld_next))
+; source symbol: Shrd
+(define-fun link_3 () s_cache_5f_state (! s_Shrd :next s_Shrd_next))
+; source symbol: Excl
+(define-fun link_4 () s_cache_5f_state (! s_Excl :next s_Excl_next))
+; source symbol: None
+(define-fun link_5 () s_command (! s_None :next s_None_next))
+; source symbol: Get
+(define-fun link_6 () s_command (! s_Get :next s_Get_next))
+; source symbol: GetX
+(define-fun link_7 () s_command (! s_GetX :next s_GetX_next))
+; source symbol: Putt
+(define-fun link_8 () s_command (! s_Putt :next s_Putt_next))
+; source symbol: PutX
+(define-fun link_9 () s_command (! s_PutX :next s_PutX_next))
+; source symbol: NAck
+(define-fun link_10 () s_command (! s_NAck :next s_NAck_next))
+; source symbol: Inv
+(define-fun link_11 () s_command (! s_Inv :next s_Inv_next))
+; source symbol: InvAck
+(define-fun link_12 () s_command (! s_InvAck :next s_InvAck_next))
+; source symbol: WINV
+(define-fun link_13 () s_command (! s_WINV :next s_WINV_next))
+; source symbol: WB
+(define-fun link_14 () s_command (! s_WB :next s_WB_next))
+; source symbol: GUniMsg_Cmd
+(define-fun link_15 () (Array Proc s_command) (! s_GUniMsg_5f_Cmd :next s_GUniMsg_5f_Cmd_next))
+; source symbol: GUniMsg_Cluster
+(define-fun link_16 () (Array Proc Int) (! s_GUniMsg_5f_Cluster :next s_GUniMsg_5f_Cluster_next))
+; source symbol: GUniMsg_ToInv
+(define-fun link_17 () (Array Proc (Array Proc Bool)) (! s_GUniMsg_5f_ToInv :next s_GUniMsg_5f_ToInv_next))
+; source symbol: GInvMsg_Cmd
+(define-fun link_18 () (Array Proc s_command) (! s_GInvMsg_5f_Cmd :next s_GInvMsg_5f_Cmd_next))
+; source symbol: GInvMsg_Cluster
+(define-fun link_19 () (Array Proc Int) (! s_GInvMsg_5f_Cluster :next s_GInvMsg_5f_Cluster_next))
+; source symbol: GInvMsg_Cluster_defined
+(define-fun link_20 () (Array Proc Bool) (! s_GInvMsg_5f_Cluster_5f_defined :next s_GInvMsg_5f_Cluster_5f_defined_next))
+; source symbol: GShWbMsg_Cmd
+(define-fun link_21 () s_command (! s_GShWbMsg_5f_Cmd :next s_GShWbMsg_5f_Cmd_next))
+; source symbol: GShWbMsg_Cluster
+(define-fun link_22 () Int (! s_GShWbMsg_5f_Cluster :next s_GShWbMsg_5f_Cluster_next))
+; source symbol: GWbMsg_Cmd
+(define-fun link_23 () s_command (! s_GWbMsg_5f_Cmd :next s_GWbMsg_5f_Cmd_next))
+; source symbol: GWbMsg_Cluster
+(define-fun link_24 () Int (! s_GWbMsg_5f_Cluster :next s_GWbMsg_5f_Cluster_next))
+; source symbol: GDir_State
+(define-fun link_25 () s_cache_5f_state (! s_GDir_5f_State :next s_GDir_5f_State_next))
+; source symbol: GDir_ShrSet
+(define-fun link_26 () (Array Proc Bool) (! s_GDir_5f_ShrSet :next s_GDir_5f_ShrSet_next))
+; source symbol: GDir_Owner
+(define-fun link_27 () Int (! s_GDir_5f_Owner :next s_GDir_5f_Owner_next))
+; source symbol: GDir_Owner_defined
+(define-fun link_28 () Bool (! s_GDir_5f_Owner_5f_defined :next s_GDir_5f_Owner_5f_defined_next))
+; source symbol: GDir_pending
+(define-fun link_29 () Bool (! s_GDir_5f_pending :next s_GDir_5f_pending_next))
+; source symbol: Clusters_L1s_State
+(define-fun link_30 () (Array Proc (Array Proc s_cache_5f_state)) (! s_Clusters_5f_L1s_5f_State :next s_Clusters_5f_L1s_5f_State_next))
+; source symbol: Clusters_L1s_Req
+(define-fun link_31 () (Array Proc (Array Proc s_command)) (! s_Clusters_5f_L1s_5f_Req :next s_Clusters_5f_L1s_5f_Req_next))
+; source symbol: Clusters_L2_State
+(define-fun link_32 () (Array Proc s_cache_5f_state) (! s_Clusters_5f_L2_5f_State :next s_Clusters_5f_L2_5f_State_next))
+; source symbol: Clusters_L2_pending
+(define-fun link_33 () (Array Proc Bool) (! s_Clusters_5f_L2_5f_pending :next s_Clusters_5f_L2_5f_pending_next))
+; source symbol: Clusters_OnlyCopy
+(define-fun link_34 () (Array Proc Bool) (! s_Clusters_5f_OnlyCopy :next s_Clusters_5f_OnlyCopy_next))
+; source symbol: Clusters_ifInReq
+(define-fun link_35 () (Array Proc Bool) (! s_Clusters_5f_ifInReq :next s_Clusters_5f_ifInReq_next))
+; source symbol: Clusters_ReqCmd
+(define-fun link_36 () (Array Proc s_command) (! s_Clusters_5f_ReqCmd :next s_Clusters_5f_ReqCmd_next))
+; source symbol: Clusters_ifOutRpy
+(define-fun link_37 () (Array Proc Bool) (! s_Clusters_5f_ifOutRpy :next s_Clusters_5f_ifOutRpy_next))
+; source symbol: Clusters_outRpy_Cmd
+(define-fun link_38 () (Array Proc s_command) (! s_Clusters_5f_outRpy_5f_Cmd :next s_Clusters_5f_outRpy_5f_Cmd_next))
+; source symbol: Clusters_ifOutReq
+(define-fun link_39 () (Array Proc Bool) (! s_Clusters_5f_ifOutReq :next s_Clusters_5f_ifOutReq_next))
+; source symbol: Clusters_outReq_Cmd
+(define-fun link_40 () (Array Proc s_command) (! s_Clusters_5f_outReq_5f_Cmd :next s_Clusters_5f_outReq_5f_Cmd_next))
+; source symbol: Clusters_outReq_Cluster
+(define-fun link_41 () (Array Proc Int) (! s_Clusters_5f_outReq_5f_Cluster :next s_Clusters_5f_outReq_5f_Cluster_next))
+; source symbol: Clusters_ifInRpy
+(define-fun link_42 () (Array Proc Bool) (! s_Clusters_5f_ifInRpy :next s_Clusters_5f_ifInRpy_next))
+; source symbol: Clusters_inRpy_Cmd
+(define-fun link_43 () (Array Proc s_command) (! s_Clusters_5f_inRpy_5f_Cmd :next s_Clusters_5f_inRpy_5f_Cmd_next))
+; source symbol: Clusters_inRpy_Dest
+(define-fun link_44 () (Array Proc Int) (! s_Clusters_5f_inRpy_5f_Dest :next s_Clusters_5f_inRpy_5f_Dest_next))
+; source symbol: Clusters_WbReq_Cmd
+(define-fun link_45 () (Array Proc s_command) (! s_Clusters_5f_WbReq_5f_Cmd :next s_Clusters_5f_WbReq_5f_Cmd_next))
+; source symbol: Clusters_RAC_Cmd
+(define-fun link_46 () (Array Proc s_command) (! s_Clusters_5f_RAC_5f_Cmd :next s_Clusters_5f_RAC_5f_Cmd_next))
+; source symbol: Clusters_RAC_Inved
+(define-fun link_47 () (Array Proc (Array Proc Bool)) (! s_Clusters_5f_RAC_5f_Inved :next s_Clusters_5f_RAC_5f_Inved_next))
+; source symbol: Clusters_RAC_ToInv
+(define-fun link_48 () (Array Proc (Array Proc Bool)) (! s_Clusters_5f_RAC_5f_ToInv :next s_Clusters_5f_RAC_5f_ToInv_next))
+; source symbol: Sort
+(define-fun link_49 () (Array Proc s_proc_5f_type) (! s_Sort :next s_Sort_next))
+; source symbol: __proc_rank
+(define-fun link_50 () (Array Proc Int) (! s__5f__5f_proc_5f_rank :next s__5f__5f_proc_5f_rank_next))
+; action: t2
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (not (= yb_arg_0 yb_arg_1))
+    (and
+      (= (select s_Sort yb_arg_0) s_CId)
+      (and
+        (= (select s_Sort yb_arg_1) s_L1Id)
+        (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_0) yb_arg_1) s_Excl)))
+    (= s_Clusters_5f_L2_5f_State_next (store s_Clusters_5f_L2_5f_State yb_arg_0 s_Excl))
+    (=
+      s_Clusters_5f_L1s_5f_State_next
+      (store
+        s_Clusters_5f_L1s_5f_State
+        yb_arg_0
+        (store (select s_Clusters_5f_L1s_5f_State yb_arg_0) yb_arg_1 s_Invld)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t3
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (not (= yb_arg_2 yb_arg_3))
+    (and
+      (= (select s_Sort yb_arg_2) s_CId)
+      (and
+        (= (select s_Sort yb_arg_3) s_L1Id)
+        (and
+          (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_2) yb_arg_3) s_Invld)
+          (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_2) yb_arg_3) s_None))))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_2
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_2) yb_arg_3 s_Get)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t4
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (not (= yb_arg_4 yb_arg_5))
+    (and
+      (= (select s_Sort yb_arg_4) s_CId)
+      (and
+        (= (select s_Sort yb_arg_5) s_L1Id)
+        (and
+          (not (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_4) yb_arg_5) s_Excl))
+          (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_4) yb_arg_5) s_None))))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_4
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_4) yb_arg_5 s_GetX)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t5
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (not (= yb_arg_6 yb_arg_7))
+    (and
+      (= (select s_Sort yb_arg_6) s_CId)
+      (and
+        (= (select s_Sort yb_arg_7) s_L1Id)
+        (and
+          (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_6) yb_arg_7) s_Get)
+          (and
+            (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_6) yb_arg_7) s_Invld)
+            (forall ((q_65_s_j Proc))
+              (=>
+                (and (not (= q_65_s_j yb_arg_6)) (not (= q_65_s_j yb_arg_7)))
+                (and
+                  (or
+                    (= (select s_Sort q_65_s_j) s_CId)
+                    (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_6) q_65_s_j) s_Invld))
+                  (and
+                    (= (select s_Clusters_5f_L2_5f_State yb_arg_6) s_Invld)
+                    (= (select s_Clusters_5f_L2_5f_pending yb_arg_6) false)))))))))
+    (= s_Clusters_5f_L2_5f_pending_next (store s_Clusters_5f_L2_5f_pending yb_arg_6 true))
+    (= s_Clusters_5f_ifInReq_next (store s_Clusters_5f_ifInReq yb_arg_6 true))
+    (=
+      s_Clusters_5f_ReqCmd_next
+      (store
+        s_Clusters_5f_ReqCmd
+        yb_arg_6
+        (select (select s_Clusters_5f_L1s_5f_Req yb_arg_6) yb_arg_7)))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_6
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_6) yb_arg_7 s_None)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t5_x
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (not (= yb_arg_8 yb_arg_9))
+    (and
+      (= (select s_Sort yb_arg_8) s_CId)
+      (and
+        (= (select s_Sort yb_arg_9) s_L1Id)
+        (and
+          (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_8) yb_arg_9) s_GetX)
+          (and
+            (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_8) yb_arg_9) s_Invld)
+            (forall ((q_73_s_j Proc))
+              (=>
+                (and (not (= q_73_s_j yb_arg_8)) (not (= q_73_s_j yb_arg_9)))
+                (and
+                  (or
+                    (= (select s_Sort q_73_s_j) s_CId)
+                    (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_8) q_73_s_j) s_Invld))
+                  (and
+                    (= (select s_Clusters_5f_L2_5f_State yb_arg_8) s_Invld)
+                    (= (select s_Clusters_5f_L2_5f_pending yb_arg_8) false)))))))))
+    (= s_Clusters_5f_L2_5f_pending_next (store s_Clusters_5f_L2_5f_pending yb_arg_8 true))
+    (= s_Clusters_5f_ifInReq_next (store s_Clusters_5f_ifInReq yb_arg_8 true))
+    (=
+      s_Clusters_5f_ReqCmd_next
+      (store
+        s_Clusters_5f_ReqCmd
+        yb_arg_8
+        (select (select s_Clusters_5f_L1s_5f_Req yb_arg_8) yb_arg_9)))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_8
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_8) yb_arg_9 s_None)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t6
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (not (= yb_arg_10 yb_arg_11))
+    (and
+      (= (select s_Sort yb_arg_10) s_CId)
+      (and
+        (= (select s_Sort yb_arg_11) s_L1Id)
+        (and
+          (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_10) yb_arg_11) s_Get)
+          (= (select s_Clusters_5f_L2_5f_pending yb_arg_10) true))))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_10
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_10) yb_arg_11 s_None)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t6_x
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (not (= yb_arg_12 yb_arg_13))
+    (and
+      (= (select s_Sort yb_arg_12) s_CId)
+      (and
+        (= (select s_Sort yb_arg_13) s_L1Id)
+        (and
+          (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_12) yb_arg_13) s_GetX)
+          (= (select s_Clusters_5f_L2_5f_pending yb_arg_12) true))))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_12
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_12) yb_arg_13 s_None)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t7
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (not (= yb_arg_14 yb_arg_15))
+    (and
+      (= (select s_Sort yb_arg_14) s_CId)
+      (and
+        (= (select s_Sort yb_arg_15) s_L1Id)
+        (and
+          (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_14) yb_arg_15) s_Get)
+          (and
+            (= (select s_Clusters_5f_L2_5f_State yb_arg_14) s_Shrd)
+            (= (select s_Clusters_5f_L2_5f_pending yb_arg_14) false)))))
+    (=
+      s_Clusters_5f_L1s_5f_State_next
+      (store
+        s_Clusters_5f_L1s_5f_State
+        yb_arg_14
+        (store (select s_Clusters_5f_L1s_5f_State yb_arg_14) yb_arg_15 s_Shrd)))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_14
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_14) yb_arg_15 s_None)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t8
+(define-fun .yb_pick_8 () Bool (! yb_pick_8 :action 0))
+(define-fun action_8 () Bool
+  (and
+    (and (not (= yb_arg_16 yb_arg_17)) (not (= yb_arg_16 yb_arg_18)) (not (= yb_arg_17 yb_arg_18)))
+    (and
+      (= (select s_Sort yb_arg_16) s_CId)
+      (and
+        (= (select s_Sort yb_arg_17) s_L1Id)
+        (and
+          (= (select s_Sort yb_arg_18) s_L1Id)
+          (and
+            (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_16) yb_arg_17) s_Get)
+            (and
+              (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_16) yb_arg_18) s_Shrd)
+              (and
+                (= (select s_Clusters_5f_L2_5f_State yb_arg_16) s_Invld)
+                (= (select s_Clusters_5f_L2_5f_pending yb_arg_16) false)))))))
+    (=
+      s_Clusters_5f_L1s_5f_State_next
+      (store
+        s_Clusters_5f_L1s_5f_State
+        yb_arg_16
+        (store (select s_Clusters_5f_L1s_5f_State yb_arg_16) yb_arg_17 s_Shrd)))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_16
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_16) yb_arg_17 s_None)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t9
+(define-fun .yb_pick_9 () Bool (! yb_pick_9 :action 0))
+(define-fun action_9 () Bool
+  (and
+    (not (= yb_arg_19 yb_arg_20))
+    (and
+      (= (select s_Sort yb_arg_19) s_CId)
+      (and
+        (= (select s_Sort yb_arg_20) s_L1Id)
+        (and
+          (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_19) yb_arg_20) s_GetX)
+          (and
+            (= (select s_Clusters_5f_L2_5f_State yb_arg_19) s_Excl)
+            (= (select s_Clusters_5f_L2_5f_pending yb_arg_19) false)))))
+    (=
+      s_Clusters_5f_L1s_5f_State_next
+      (store
+        s_Clusters_5f_L1s_5f_State
+        yb_arg_19
+        (store (select s_Clusters_5f_L1s_5f_State yb_arg_19) yb_arg_20 s_Excl)))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_19
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_19) yb_arg_20 s_None)))
+    (= s_Clusters_5f_L2_5f_State_next (store s_Clusters_5f_L2_5f_State yb_arg_19 s_Invld))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t10
+(define-fun .yb_pick_10 () Bool (! yb_pick_10 :action 0))
+(define-fun action_10 () Bool
+  (and
+    (and (not (= yb_arg_21 yb_arg_22)) (not (= yb_arg_21 yb_arg_23)) (not (= yb_arg_22 yb_arg_23)))
+    (and
+      (= (select s_Sort yb_arg_21) s_CId)
+      (and
+        (= (select s_Sort yb_arg_22) s_L1Id)
+        (and
+          (= (select s_Sort yb_arg_23) s_L1Id)
+          (and
+            (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_21) yb_arg_22) s_GetX)
+            (and
+              (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_21) yb_arg_23) s_Excl)
+              (and
+                (= (select s_Clusters_5f_L2_5f_State yb_arg_21) s_Invld)
+                (= (select s_Clusters_5f_L2_5f_pending yb_arg_21) false)))))))
+    (forall ((q_110_s_oc Proc) (q_111_s_x Proc))
+      (=
+        (select (select s_Clusters_5f_L1s_5f_State_next q_110_s_oc) q_111_s_x)
+        (ite
+          (and (= q_110_s_oc yb_arg_21) (= q_111_s_x yb_arg_22))
+          s_Excl
+          (ite
+            (and (= q_110_s_oc yb_arg_21) (= q_111_s_x yb_arg_23))
+            s_Invld
+            (select (select s_Clusters_5f_L1s_5f_State q_110_s_oc) q_111_s_x)))))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_21
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_21) yb_arg_22 s_None)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t11
+(define-fun .yb_pick_11 () Bool (! yb_pick_11 :action 0))
+(define-fun action_11 () Bool
+  (and
+    (not (= yb_arg_24 yb_arg_25))
+    (and
+      (= (select s_Sort yb_arg_24) s_CId)
+      (and
+        (= (select s_Sort yb_arg_25) s_L1Id)
+        (and
+          (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_24) yb_arg_25) s_GetX)
+          (and
+            (= (select s_Clusters_5f_L2_5f_State yb_arg_24) s_Shrd)
+            (and
+              (= (select s_Clusters_5f_OnlyCopy yb_arg_24) true)
+              (= (select s_Clusters_5f_L2_5f_pending yb_arg_24) false))))))
+    (forall ((q_116_s_oc Proc) (q_117_s_j Proc))
+      (=
+        (select (select s_Clusters_5f_L1s_5f_State_next q_116_s_oc) q_117_s_j)
+        (ite
+          (and (= q_116_s_oc yb_arg_24) (not (= q_117_s_j yb_arg_25)))
+          s_Invld
+          (ite
+            (and (= q_116_s_oc yb_arg_24) (= q_117_s_j yb_arg_25))
+            s_Excl
+            (select (select s_Clusters_5f_L1s_5f_State q_116_s_oc) q_117_s_j)))))
+    (= s_Clusters_5f_L2_5f_State_next (store s_Clusters_5f_L2_5f_State yb_arg_24 s_Invld))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t12
+(define-fun .yb_pick_12 () Bool (! yb_pick_12 :action 0))
+(define-fun action_12 () Bool
+  (and
+    (not (= yb_arg_26 yb_arg_27))
+    (and
+      (= (select s_Sort yb_arg_26) s_CId)
+      (and
+        (= (select s_Sort yb_arg_27) s_L1Id)
+        (and
+          (= (select (select s_Clusters_5f_L1s_5f_Req yb_arg_26) yb_arg_27) s_GetX)
+          (and
+            (= (select s_Clusters_5f_OnlyCopy yb_arg_26) false)
+            (= (select s_Clusters_5f_L2_5f_pending yb_arg_26) false)))))
+    (forall ((q_121_s_oc Proc) (q_122_s_j Proc))
+      (=
+        (select (select s_Clusters_5f_L1s_5f_State_next q_121_s_oc) q_122_s_j)
+        (ite
+          (and
+            (= q_121_s_oc yb_arg_26)
+            (= (select (select s_Clusters_5f_L1s_5f_State q_121_s_oc) q_122_s_j) s_Shrd))
+          s_Invld
+          (select (select s_Clusters_5f_L1s_5f_State q_121_s_oc) q_122_s_j))))
+    (= s_Clusters_5f_L2_5f_State_next (store s_Clusters_5f_L2_5f_State yb_arg_26 s_Invld))
+    (= s_Clusters_5f_L2_5f_pending_next (store s_Clusters_5f_L2_5f_pending yb_arg_26 true))
+    (= s_Clusters_5f_ifInReq_next (store s_Clusters_5f_ifInReq yb_arg_26 true))
+    (=
+      s_Clusters_5f_ReqCmd_next
+      (store
+        s_Clusters_5f_ReqCmd
+        yb_arg_26
+        (select (select s_Clusters_5f_L1s_5f_Req yb_arg_26) yb_arg_27)))
+    (=
+      s_Clusters_5f_L1s_5f_Req_next
+      (store
+        s_Clusters_5f_L1s_5f_Req
+        yb_arg_26
+        (store (select s_Clusters_5f_L1s_5f_Req yb_arg_26) yb_arg_27 s_None)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t13
+(define-fun .yb_pick_13 () Bool (! yb_pick_13 :action 0))
+(define-fun action_13 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_28) s_CId)
+      (and
+        (= (select s_Clusters_5f_ifInReq yb_arg_28) true)
+        (and
+          (= (select s_Clusters_5f_RAC_5f_Cmd yb_arg_28) s_None)
+          (= (select s_Clusters_5f_WbReq_5f_Cmd yb_arg_28) s_None))))
+    (=
+      s_Clusters_5f_RAC_5f_Cmd_next
+      (store s_Clusters_5f_RAC_5f_Cmd yb_arg_28 (select s_Clusters_5f_ReqCmd yb_arg_28)))
+    (=
+      s_GUniMsg_5f_Cmd_next
+      (store s_GUniMsg_5f_Cmd yb_arg_28 (select s_Clusters_5f_ReqCmd yb_arg_28)))
+    (=
+      s_GUniMsg_5f_Cluster_next
+      (store s_GUniMsg_5f_Cluster yb_arg_28 (select s__5f__5f_proc_5f_rank yb_arg_28)))
+    (= s_Clusters_5f_ifInReq_next (store s_Clusters_5f_ifInReq yb_arg_28 false))
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t14
+(define-fun .yb_pick_14 () Bool (! yb_pick_14 :action 0))
+(define-fun action_14 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_29) s_CId)
+      (and
+        (= (select s_GUniMsg_5f_Cmd yb_arg_29) s_Get)
+        (and
+          (= (select s_GUniMsg_5f_Cluster yb_arg_29) (select s__5f__5f_proc_5f_rank yb_arg_29))
+          (and (not (= s_GDir_5f_State s_Excl)) (= s_GDir_5f_pending false)))))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_29 s_Putt))
+    (= s_GDir_5f_ShrSet_next (store s_GDir_5f_ShrSet yb_arg_29 true))
+    (= s_GDir_5f_State_next s_Shrd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t15
+(define-fun .yb_pick_15 () Bool (! yb_pick_15 :action 0))
+(define-fun action_15 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_30) s_CId)
+      (and
+        (= (select s_GUniMsg_5f_Cmd yb_arg_30) s_GetX)
+        (and
+          (= (select s_GUniMsg_5f_Cluster yb_arg_30) (select s__5f__5f_proc_5f_rank yb_arg_30))
+          (and (= s_GDir_5f_State s_Invld) (= s_GDir_5f_pending false)))))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_30 s_PutX))
+    (forall ((q_139_s_oc Proc) (q_140_s_x Proc))
+      (=
+        (select (select s_GUniMsg_5f_ToInv_next q_139_s_oc) q_140_s_x)
+        (ite
+          (= q_139_s_oc yb_arg_30)
+          false
+          (select (select s_GUniMsg_5f_ToInv q_139_s_oc) q_140_s_x))))
+    (= s_GDir_5f_Owner_next (select s__5f__5f_proc_5f_rank yb_arg_30))
+    (= s_GDir_5f_State_next s_Excl)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t16_o
+(define-fun .yb_pick_16 () Bool (! yb_pick_16 :action 0))
+(define-fun action_16 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_31) s_CId)
+      (and
+        (= (select s_GUniMsg_5f_Cmd yb_arg_31) s_Get)
+        (and
+          (= (select s_GUniMsg_5f_Cluster yb_arg_31) (select s__5f__5f_proc_5f_rank yb_arg_31))
+          (and
+            (= s_GDir_5f_State s_Excl)
+            (and
+              (= s_GDir_5f_pending false)
+              (= s_GDir_5f_Owner (select s__5f__5f_proc_5f_rank yb_arg_31)))))))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_31 s_NAck))
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t16_no
+(define-fun .yb_pick_17 () Bool (! yb_pick_17 :action 0))
+(define-fun action_17 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_32) s_CId)
+      (and
+        (= (select s_GUniMsg_5f_Cmd yb_arg_32) s_Get)
+        (and
+          (= (select s_GUniMsg_5f_Cluster yb_arg_32) (select s__5f__5f_proc_5f_rank yb_arg_32))
+          (and
+            (= s_GDir_5f_State s_Excl)
+            (and
+              (= s_GDir_5f_pending false)
+              (not (= s_GDir_5f_Owner (select s__5f__5f_proc_5f_rank yb_arg_32))))))))
+    (= s_GDir_5f_pending_next true)
+    (= s_GUniMsg_5f_Cluster_next (store s_GUniMsg_5f_Cluster yb_arg_32 s_GDir_5f_Owner))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t16_x_o
+(define-fun .yb_pick_18 () Bool (! yb_pick_18 :action 0))
+(define-fun action_18 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_33) s_CId)
+      (and
+        (= (select s_GUniMsg_5f_Cmd yb_arg_33) s_GetX)
+        (and
+          (= (select s_GUniMsg_5f_Cluster yb_arg_33) (select s__5f__5f_proc_5f_rank yb_arg_33))
+          (and
+            (= s_GDir_5f_State s_Excl)
+            (and
+              (= s_GDir_5f_pending false)
+              (= s_GDir_5f_Owner (select s__5f__5f_proc_5f_rank yb_arg_33)))))))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_33 s_NAck))
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t16_x_no
+(define-fun .yb_pick_19 () Bool (! yb_pick_19 :action 0))
+(define-fun action_19 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_34) s_CId)
+      (and
+        (= (select s_GUniMsg_5f_Cmd yb_arg_34) s_GetX)
+        (and
+          (= (select s_GUniMsg_5f_Cluster yb_arg_34) (select s__5f__5f_proc_5f_rank yb_arg_34))
+          (and
+            (= s_GDir_5f_State s_Excl)
+            (and
+              (= s_GDir_5f_pending false)
+              (not (= s_GDir_5f_Owner (select s__5f__5f_proc_5f_rank yb_arg_34))))))))
+    (= s_GDir_5f_pending_next true)
+    (= s_GUniMsg_5f_Cluster_next (store s_GUniMsg_5f_Cluster yb_arg_34 s_GDir_5f_Owner))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t17
+(define-fun .yb_pick_20 () Bool (! yb_pick_20 :action 0))
+(define-fun action_20 () Bool
+  (and
+    (not (= yb_arg_35 yb_arg_36))
+    (and
+      (= (select s_Sort yb_arg_35) s_CId)
+      (and
+        (= (select s_Sort yb_arg_36) s_CId)
+        (and
+          (= (select s_GUniMsg_5f_Cmd yb_arg_35) s_Get)
+          (and
+            (= (select s_GUniMsg_5f_Cluster yb_arg_35) (select s__5f__5f_proc_5f_rank yb_arg_36))
+            (not (= (select s_Clusters_5f_RAC_5f_Cmd yb_arg_36) s_None))))))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_35 s_NAck))
+    (= s_GShWbMsg_5f_Cmd_next s_NAck)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t17_x
+(define-fun .yb_pick_21 () Bool (! yb_pick_21 :action 0))
+(define-fun action_21 () Bool
+  (and
+    (not (= yb_arg_37 yb_arg_38))
+    (and
+      (= (select s_Sort yb_arg_37) s_CId)
+      (and
+        (= (select s_Sort yb_arg_38) s_CId)
+        (and
+          (= (select s_GUniMsg_5f_Cmd yb_arg_37) s_GetX)
+          (and
+            (= (select s_GUniMsg_5f_Cluster yb_arg_37) (select s__5f__5f_proc_5f_rank yb_arg_38))
+            (not (= (select s_Clusters_5f_RAC_5f_Cmd yb_arg_38) s_None))))))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_37 s_NAck))
+    (= s_GShWbMsg_5f_Cmd_next s_NAck)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t18
+(define-fun .yb_pick_22 () Bool (! yb_pick_22 :action 0))
+(define-fun action_22 () Bool
+  (and
+    (and (= s_GShWbMsg_5f_Cmd s_NAck) (= s_GDir_5f_pending true))
+    (= s_GShWbMsg_5f_Cmd_next s_None)
+    (= s_GDir_5f_pending_next false)
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t19
+(define-fun .yb_pick_23 () Bool (! yb_pick_23 :action 0))
+(define-fun action_23 () Bool
+  (and
+    (not (= yb_arg_39 yb_arg_40))
+    (and
+      (= (select s_Sort yb_arg_39) s_CId)
+      (and
+        (= (select s_Sort yb_arg_40) s_CId)
+        (and
+          (= (select s_GUniMsg_5f_Cmd yb_arg_39) s_Get)
+          (and
+            (= (select s_GUniMsg_5f_Cluster yb_arg_39) (select s__5f__5f_proc_5f_rank yb_arg_40))
+            (= (select s_Clusters_5f_RAC_5f_Cmd yb_arg_40) s_None)))))
+    (=
+      s_Clusters_5f_outReq_5f_Cmd_next
+      (store s_Clusters_5f_outReq_5f_Cmd yb_arg_40 (select s_GUniMsg_5f_Cmd yb_arg_39)))
+    (=
+      s_Clusters_5f_outReq_5f_Cluster_next
+      (store s_Clusters_5f_outReq_5f_Cluster yb_arg_40 (select s__5f__5f_proc_5f_rank yb_arg_39)))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_39 s_None))
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t19_x
+(define-fun .yb_pick_24 () Bool (! yb_pick_24 :action 0))
+(define-fun action_24 () Bool
+  (and
+    (not (= yb_arg_41 yb_arg_42))
+    (and
+      (= (select s_Sort yb_arg_41) s_CId)
+      (and
+        (= (select s_Sort yb_arg_42) s_CId)
+        (and
+          (= (select s_GUniMsg_5f_Cmd yb_arg_41) s_GetX)
+          (and
+            (= (select s_GUniMsg_5f_Cluster yb_arg_41) (select s__5f__5f_proc_5f_rank yb_arg_42))
+            (= (select s_Clusters_5f_RAC_5f_Cmd yb_arg_42) s_None)))))
+    (=
+      s_Clusters_5f_outReq_5f_Cmd_next
+      (store s_Clusters_5f_outReq_5f_Cmd yb_arg_42 (select s_GUniMsg_5f_Cmd yb_arg_41)))
+    (=
+      s_Clusters_5f_outReq_5f_Cluster_next
+      (store s_Clusters_5f_outReq_5f_Cluster yb_arg_42 (select s__5f__5f_proc_5f_rank yb_arg_41)))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_41 s_None))
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t20
+(define-fun .yb_pick_25 () Bool (! yb_pick_25 :action 0))
+(define-fun action_25 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_43) s_CId)
+      (and
+        (= (select s_Clusters_5f_outReq_5f_Cmd yb_arg_43) s_Get)
+        (= (select s_Clusters_5f_L2_5f_pending yb_arg_43) true)))
+    (= s_Clusters_5f_inRpy_5f_Cmd_next (store s_Clusters_5f_inRpy_5f_Cmd yb_arg_43 s_NAck))
+    (=
+      s_Clusters_5f_inRpy_5f_Dest_next
+      (store
+        s_Clusters_5f_inRpy_5f_Dest
+        yb_arg_43
+        (select s_Clusters_5f_outReq_5f_Cluster yb_arg_43)))
+    (= s_Clusters_5f_outReq_5f_Cmd_next (store s_Clusters_5f_outReq_5f_Cmd yb_arg_43 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t20_x
+(define-fun .yb_pick_26 () Bool (! yb_pick_26 :action 0))
+(define-fun action_26 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_44) s_CId)
+      (and
+        (= (select s_Clusters_5f_outReq_5f_Cmd yb_arg_44) s_GetX)
+        (= (select s_Clusters_5f_L2_5f_pending yb_arg_44) true)))
+    (= s_Clusters_5f_inRpy_5f_Cmd_next (store s_Clusters_5f_inRpy_5f_Cmd yb_arg_44 s_NAck))
+    (=
+      s_Clusters_5f_inRpy_5f_Dest_next
+      (store
+        s_Clusters_5f_inRpy_5f_Dest
+        yb_arg_44
+        (select s_Clusters_5f_outReq_5f_Cluster yb_arg_44)))
+    (= s_Clusters_5f_outReq_5f_Cmd_next (store s_Clusters_5f_outReq_5f_Cmd yb_arg_44 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t21
+(define-fun .yb_pick_27 () Bool (! yb_pick_27 :action 0))
+(define-fun action_27 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_45) s_CId)
+      (and
+        (= (select s_Clusters_5f_outReq_5f_Cmd yb_arg_45) s_Get)
+        (and
+          (= (select s_Clusters_5f_L2_5f_pending yb_arg_45) false)
+          (= (select s_Clusters_5f_L2_5f_State yb_arg_45) s_Shrd))))
+    (= s_Clusters_5f_inRpy_5f_Cmd_next (store s_Clusters_5f_inRpy_5f_Cmd yb_arg_45 s_Putt))
+    (=
+      s_Clusters_5f_inRpy_5f_Dest_next
+      (store
+        s_Clusters_5f_inRpy_5f_Dest
+        yb_arg_45
+        (select s_Clusters_5f_outReq_5f_Cluster yb_arg_45)))
+    (= s_Clusters_5f_OnlyCopy_next (store s_Clusters_5f_OnlyCopy yb_arg_45 false))
+    (= s_Clusters_5f_outReq_5f_Cmd_next (store s_Clusters_5f_outReq_5f_Cmd yb_arg_45 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t22
+(define-fun .yb_pick_28 () Bool (! yb_pick_28 :action 0))
+(define-fun action_28 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_46) s_CId)
+      (and
+        (= (select s_Clusters_5f_outReq_5f_Cmd yb_arg_46) s_GetX)
+        (and
+          (= (select s_Clusters_5f_L2_5f_pending yb_arg_46) false)
+          (= (select s_Clusters_5f_L2_5f_State yb_arg_46) s_Excl))))
+    (= s_Clusters_5f_inRpy_5f_Cmd_next (store s_Clusters_5f_inRpy_5f_Cmd yb_arg_46 s_PutX))
+    (=
+      s_Clusters_5f_inRpy_5f_Dest_next
+      (store
+        s_Clusters_5f_inRpy_5f_Dest
+        yb_arg_46
+        (select s_Clusters_5f_outReq_5f_Cluster yb_arg_46)))
+    (= s_Clusters_5f_OnlyCopy_next (store s_Clusters_5f_OnlyCopy yb_arg_46 false))
+    (= s_Clusters_5f_L2_5f_State_next (store s_Clusters_5f_L2_5f_State yb_arg_46 s_Invld))
+    (= s_Clusters_5f_outReq_5f_Cmd_next (store s_Clusters_5f_outReq_5f_Cmd yb_arg_46 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t23
+(define-fun .yb_pick_29 () Bool (! yb_pick_29 :action 0))
+(define-fun action_29 () Bool
+  (and
+    (not (= yb_arg_47 yb_arg_48))
+    (and
+      (= (select s_Sort yb_arg_47) s_CId)
+      (and
+        (= (select s_Sort yb_arg_48) s_L1Id)
+        (and
+          (= (select s_Clusters_5f_outReq_5f_Cmd yb_arg_47) s_GetX)
+          (and
+            (= (select s_Clusters_5f_L2_5f_pending yb_arg_47) false)
+            (and
+              (= (select s_Clusters_5f_L2_5f_State yb_arg_47) s_Invld)
+              (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_47) yb_arg_48) s_Excl))))))
+    (= s_Clusters_5f_inRpy_5f_Cmd_next (store s_Clusters_5f_inRpy_5f_Cmd yb_arg_47 s_PutX))
+    (=
+      s_Clusters_5f_inRpy_5f_Dest_next
+      (store
+        s_Clusters_5f_inRpy_5f_Dest
+        yb_arg_47
+        (select s_Clusters_5f_outReq_5f_Cluster yb_arg_47)))
+    (= s_Clusters_5f_OnlyCopy_next (store s_Clusters_5f_OnlyCopy yb_arg_47 false))
+    (=
+      s_Clusters_5f_L1s_5f_State_next
+      (store
+        s_Clusters_5f_L1s_5f_State
+        yb_arg_47
+        (store (select s_Clusters_5f_L1s_5f_State yb_arg_47) yb_arg_48 s_Invld)))
+    (= s_Clusters_5f_outReq_5f_Cmd_next (store s_Clusters_5f_outReq_5f_Cmd yb_arg_47 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t24
+(define-fun .yb_pick_30 () Bool (! yb_pick_30 :action 0))
+(define-fun action_30 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_49) s_CId)
+      (and
+        (= (select s_Clusters_5f_outReq_5f_Cmd yb_arg_49) s_GetX)
+        (and
+          (= (select s_Clusters_5f_L2_5f_pending yb_arg_49) false)
+          (= (select s_Clusters_5f_L2_5f_State yb_arg_49) s_Shrd))))
+    (= s_Clusters_5f_inRpy_5f_Cmd_next (store s_Clusters_5f_inRpy_5f_Cmd yb_arg_49 s_PutX))
+    (=
+      s_Clusters_5f_inRpy_5f_Dest_next
+      (store
+        s_Clusters_5f_inRpy_5f_Dest
+        yb_arg_49
+        (select s_Clusters_5f_outReq_5f_Cluster yb_arg_49)))
+    (= s_Clusters_5f_OnlyCopy_next (store s_Clusters_5f_OnlyCopy yb_arg_49 false))
+    (= s_Clusters_5f_L2_5f_State_next (store s_Clusters_5f_L2_5f_State yb_arg_49 s_Invld))
+    (forall ((q_197_s_oc Proc) (q_198_s_i Proc))
+      (=
+        (select (select s_Clusters_5f_L1s_5f_State_next q_197_s_oc) q_198_s_i)
+        (ite
+          (= q_197_s_oc yb_arg_49)
+          s_Invld
+          (select (select s_Clusters_5f_L1s_5f_State q_197_s_oc) q_198_s_i))))
+    (= s_Clusters_5f_outReq_5f_Cmd_next (store s_Clusters_5f_outReq_5f_Cmd yb_arg_49 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t25
+(define-fun .yb_pick_31 () Bool (! yb_pick_31 :action 0))
+(define-fun action_31 () Bool
+  (and
+    (not (= yb_arg_50 yb_arg_51))
+    (and
+      (= (select s_Sort yb_arg_50) s_CId)
+      (and
+        (= (select s_Sort yb_arg_51) s_L1Id)
+        (and
+          (= (select s_Clusters_5f_outReq_5f_Cmd yb_arg_50) s_Get)
+          (and
+            (= (select s_Clusters_5f_L2_5f_pending yb_arg_50) false)
+            (and
+              (= (select s_Clusters_5f_L2_5f_State yb_arg_50) s_Invld)
+              (= (select (select s_Clusters_5f_L1s_5f_State yb_arg_50) yb_arg_51) s_Shrd))))))
+    (= s_Clusters_5f_inRpy_5f_Cmd_next (store s_Clusters_5f_inRpy_5f_Cmd yb_arg_50 s_Putt))
+    (=
+      s_Clusters_5f_inRpy_5f_Dest_next
+      (store
+        s_Clusters_5f_inRpy_5f_Dest
+        yb_arg_50
+        (select s_Clusters_5f_outReq_5f_Cluster yb_arg_50)))
+    (= s_Clusters_5f_OnlyCopy_next (store s_Clusters_5f_OnlyCopy yb_arg_50 false))
+    (= s_Clusters_5f_outReq_5f_Cmd_next (store s_Clusters_5f_outReq_5f_Cmd yb_arg_50 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t30
+(define-fun .yb_pick_32 () Bool (! yb_pick_32 :action 0))
+(define-fun action_32 () Bool
+  (and
+    (not (= yb_arg_52 yb_arg_53))
+    (and
+      (= (select s_Sort yb_arg_52) s_CId)
+      (and
+        (= (select s_Sort yb_arg_53) s_CId)
+        (and
+          (= (select s_Clusters_5f_inRpy_5f_Cmd yb_arg_52) s_NAck)
+          (=
+            (select s_Clusters_5f_inRpy_5f_Dest yb_arg_52)
+            (select s__5f__5f_proc_5f_rank yb_arg_53)))))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_53 s_NAck))
+    (= s_GShWbMsg_5f_Cmd_next s_NAck)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t31
+(define-fun .yb_pick_33 () Bool (! yb_pick_33 :action 0))
+(define-fun action_33 () Bool
+  (and
+    (and (= (select s_Sort yb_arg_54) s_CId) (= (select s_GUniMsg_5f_Cmd yb_arg_54) s_NAck))
+    (= s_Clusters_5f_RAC_5f_Cmd_next (store s_Clusters_5f_RAC_5f_Cmd yb_arg_54 s_None))
+    (= s_Clusters_5f_outRpy_5f_Cmd_next (store s_Clusters_5f_outRpy_5f_Cmd yb_arg_54 s_NAck))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_54 s_None))
+    (= s_Clusters_5f_ReqCmd_next (store s_Clusters_5f_ReqCmd yb_arg_54 s_None))
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t32
+(define-fun .yb_pick_34 () Bool (! yb_pick_34 :action 0))
+(define-fun action_34 () Bool
+  (and
+    (and (= (select s_Sort yb_arg_55) s_CId) (= (select s_GUniMsg_5f_Cmd yb_arg_55) s_Putt))
+    (= s_Clusters_5f_RAC_5f_Cmd_next (store s_Clusters_5f_RAC_5f_Cmd yb_arg_55 s_None))
+    (=
+      s_Clusters_5f_outRpy_5f_Cmd_next
+      (store s_Clusters_5f_outRpy_5f_Cmd yb_arg_55 (select s_GUniMsg_5f_Cmd yb_arg_55)))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_55 s_None))
+    (= s_Clusters_5f_ReqCmd_next (store s_Clusters_5f_ReqCmd yb_arg_55 s_None))
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t33_then
+(define-fun .yb_pick_35 () Bool (! yb_pick_35 :action 0))
+(define-fun action_35 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_56) s_CId)
+      (and
+        (= (select s_GUniMsg_5f_Cmd yb_arg_56) s_PutX)
+        (forall ((q_220_s_i Proc))
+          (=>
+            (not (= q_220_s_i yb_arg_56))
+            (or
+              (not (= (select s_Sort q_220_s_i) s_CId))
+              (or
+                (= (select (select s_GUniMsg_5f_ToInv yb_arg_56) q_220_s_i) false)
+                (= (select (select s_Clusters_5f_RAC_5f_Inved yb_arg_56) q_220_s_i) true)))))))
+    (= s_Clusters_5f_RAC_5f_Cmd_next (store s_Clusters_5f_RAC_5f_Cmd yb_arg_56 s_None))
+    (=
+      s_Clusters_5f_outRpy_5f_Cmd_next
+      (store s_Clusters_5f_outRpy_5f_Cmd yb_arg_56 (select s_GUniMsg_5f_Cmd yb_arg_56)))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_56 s_None))
+    (= s_Clusters_5f_ReqCmd_next (store s_Clusters_5f_ReqCmd yb_arg_56 s_None))
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t33_else
+(define-fun .yb_pick_36 () Bool (! yb_pick_36 :action 0))
+(define-fun action_36 () Bool
+  (and
+    (not (= yb_arg_57 yb_arg_58))
+    (and
+      (= (select s_Sort yb_arg_57) s_CId)
+      (and
+        (= (select s_Sort yb_arg_58) s_CId)
+        (and
+          (= (select s_GUniMsg_5f_Cmd yb_arg_57) s_PutX)
+          (and
+            (= (select (select s_GUniMsg_5f_ToInv yb_arg_57) yb_arg_58) true)
+            (= (select (select s_Clusters_5f_RAC_5f_Inved yb_arg_57) yb_arg_58) false)))))
+    (forall ((q_227_s_x Proc) (q_228_s_y Proc))
+      (=
+        (select (select s_Clusters_5f_RAC_5f_ToInv_next q_227_s_x) q_228_s_y)
+        (ite
+          (and
+            (= q_227_s_x yb_arg_57)
+            (and
+              (= (select (select s_GUniMsg_5f_ToInv yb_arg_57) q_228_s_y) true)
+              (= (select (select s_Clusters_5f_RAC_5f_Inved yb_arg_57) q_228_s_y) false)))
+          true
+          (ite
+            (= q_227_s_x yb_arg_57)
+            false
+            (select (select s_Clusters_5f_RAC_5f_ToInv q_227_s_x) q_228_s_y)))))
+    (forall ((q_229_s_x Proc) (q_230_s_y Proc))
+      (=
+        (select (select s_Clusters_5f_RAC_5f_Inved_next q_229_s_x) q_230_s_y)
+        (ite
+          (= q_229_s_x yb_arg_57)
+          false
+          (select (select s_Clusters_5f_RAC_5f_ToInv q_229_s_x) q_230_s_y))))
+    (= s_Clusters_5f_RAC_5f_Cmd_next (store s_Clusters_5f_RAC_5f_Cmd yb_arg_57 s_WINV))
+    (=
+      s_Clusters_5f_outRpy_5f_Cmd_next
+      (store s_Clusters_5f_outRpy_5f_Cmd yb_arg_57 (select s_GUniMsg_5f_Cmd yb_arg_57)))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_57 s_None))
+    (= s_Clusters_5f_ReqCmd_next (store s_Clusters_5f_ReqCmd yb_arg_57 s_None))
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Sort_next s_Sort)))
+; action: t34
+(define-fun .yb_pick_37 () Bool (! yb_pick_37 :action 0))
+(define-fun action_37 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_59) s_CId)
+      (= (select s_Clusters_5f_outRpy_5f_Cmd yb_arg_59) s_NAck))
+    (= s_Clusters_5f_L2_5f_pending_next (store s_Clusters_5f_L2_5f_pending yb_arg_59 false))
+    (= s_Clusters_5f_outRpy_5f_Cmd_next (store s_Clusters_5f_outRpy_5f_Cmd yb_arg_59 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t35
+(define-fun .yb_pick_38 () Bool (! yb_pick_38 :action 0))
+(define-fun action_38 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_60) s_CId)
+      (= (select s_Clusters_5f_outRpy_5f_Cmd yb_arg_60) s_Putt))
+    (= s_Clusters_5f_L2_5f_pending_next (store s_Clusters_5f_L2_5f_pending yb_arg_60 false))
+    (= s_Clusters_5f_L2_5f_State_next (store s_Clusters_5f_L2_5f_State yb_arg_60 s_Shrd))
+    (= s_Clusters_5f_OnlyCopy_next (store s_Clusters_5f_OnlyCopy yb_arg_60 false))
+    (= s_Clusters_5f_outRpy_5f_Cmd_next (store s_Clusters_5f_outRpy_5f_Cmd yb_arg_60 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t36
+(define-fun .yb_pick_39 () Bool (! yb_pick_39 :action 0))
+(define-fun action_39 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_61) s_CId)
+      (= (select s_Clusters_5f_outRpy_5f_Cmd yb_arg_61) s_PutX))
+    (= s_Clusters_5f_L2_5f_pending_next (store s_Clusters_5f_L2_5f_pending yb_arg_61 false))
+    (= s_Clusters_5f_L2_5f_State_next (store s_Clusters_5f_L2_5f_State yb_arg_61 s_Excl))
+    (= s_Clusters_5f_OnlyCopy_next (store s_Clusters_5f_OnlyCopy yb_arg_61 true))
+    (= s_Clusters_5f_outRpy_5f_Cmd_next (store s_Clusters_5f_outRpy_5f_Cmd yb_arg_61 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t37
+(define-fun .yb_pick_40 () Bool (! yb_pick_40 :action 0))
+(define-fun action_40 () Bool
+  (and
+    (not (= yb_arg_62 yb_arg_63))
+    (and
+      (= (select s_Sort yb_arg_62) s_CId)
+      (and
+        (= (select s_Sort yb_arg_63) s_CId)
+        (and
+          (= (select s_GUniMsg_5f_Cmd yb_arg_62) s_GetX)
+          (and
+            (= s_GDir_5f_pending false)
+            (and (= s_GDir_5f_State s_Shrd) (= (select s_GDir_5f_ShrSet yb_arg_63) true))))))
+    (= s_GUniMsg_5f_Cmd_next (store s_GUniMsg_5f_Cmd yb_arg_62 s_PutX))
+    (= s_GDir_5f_State_next s_Excl)
+    (= s_GDir_5f_Owner_next (select s__5f__5f_proc_5f_rank yb_arg_62))
+    (forall ((q_251_s_y Proc))
+      (=
+        (select s_GDir_5f_ShrSet_next q_251_s_y)
+        (ite
+          (and (= (select s_Sort q_251_s_y) s_CId) (= (select s_GDir_5f_ShrSet q_251_s_y) true))
+          false
+          (select s_GDir_5f_ShrSet q_251_s_y))))
+    (forall ((q_252_s_y Proc))
+      (=
+        (select s_GInvMsg_5f_Cmd_next q_252_s_y)
+        (ite
+          (and
+            (= (select s_Sort q_252_s_y) s_CId)
+            (and (= (select s_GDir_5f_ShrSet q_252_s_y) true) (not (= q_252_s_y yb_arg_62))))
+          s_Inv
+          (select s_GInvMsg_5f_Cmd q_252_s_y))))
+    (forall ((q_253_s_y Proc))
+      (=
+        (select s_GInvMsg_5f_Cluster_next q_253_s_y)
+        (ite
+          (and
+            (= (select s_Sort q_253_s_y) s_CId)
+            (and (= (select s_GDir_5f_ShrSet q_253_s_y) true) (not (= q_253_s_y yb_arg_62))))
+          (select s__5f__5f_proc_5f_rank yb_arg_62)
+          (select s_GInvMsg_5f_Cluster q_253_s_y))))
+    (forall ((q_254_s_oc Proc) (q_255_s_y Proc))
+      (=
+        (select (select s_GUniMsg_5f_ToInv_next q_254_s_oc) q_255_s_y)
+        (ite
+          (and
+            (= q_254_s_oc yb_arg_62)
+            (and
+              (= (select s_Sort q_255_s_y) s_CId)
+              (and (= (select s_GDir_5f_ShrSet q_255_s_y) true) (not (= q_255_s_y yb_arg_62)))))
+          true
+          (ite
+            (= q_254_s_oc yb_arg_62)
+            false
+            (select (select s_GUniMsg_5f_ToInv q_254_s_oc) q_255_s_y)))))
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t38
+(define-fun .yb_pick_41 () Bool (! yb_pick_41 :action 0))
+(define-fun action_41 () Bool
+  (and
+    (and (= (select s_Sort yb_arg_64) s_CId) (= (select s_GInvMsg_5f_Cmd yb_arg_64) s_Inv))
+    (= s_GInvMsg_5f_Cmd_next (store s_GInvMsg_5f_Cmd yb_arg_64 s_None))
+    (= s_Clusters_5f_outReq_5f_Cmd_next (store s_Clusters_5f_outReq_5f_Cmd yb_arg_64 s_Inv))
+    (=
+      s_Clusters_5f_outReq_5f_Cluster_next
+      (store s_Clusters_5f_outReq_5f_Cluster yb_arg_64 (select s_GInvMsg_5f_Cluster yb_arg_64)))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t38_1
+(define-fun .yb_pick_42 () Bool (! yb_pick_42 :action 0))
+(define-fun action_42 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_65) s_CId)
+      (= (select s_Clusters_5f_inRpy_5f_Cmd yb_arg_65) s_InvAck))
+    (= s_GInvMsg_5f_Cmd_next (store s_GInvMsg_5f_Cmd yb_arg_65 s_InvAck))
+    (=
+      s_GInvMsg_5f_Cluster_next
+      (store s_GInvMsg_5f_Cluster yb_arg_65 (select s_Clusters_5f_inRpy_5f_Dest yb_arg_65)))
+    (= s_Clusters_5f_inRpy_5f_Cmd_next (store s_Clusters_5f_inRpy_5f_Cmd yb_arg_65 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t39
+(define-fun .yb_pick_43 () Bool (! yb_pick_43 :action 0))
+(define-fun action_43 () Bool
+  (and
+    (not (= yb_arg_66 yb_arg_67))
+    (and
+      (= (select s_Sort yb_arg_66) s_CId)
+      (and
+        (= (select s_Sort yb_arg_67) s_CId)
+        (and
+          (= (select s_GInvMsg_5f_Cmd yb_arg_66) s_InvAck)
+          (and
+            (= (select s_GInvMsg_5f_Cluster_5f_defined yb_arg_66) true)
+            (and
+              (= (select s_GInvMsg_5f_Cluster yb_arg_66) (select s__5f__5f_proc_5f_rank yb_arg_67))
+              (not (= (select s_Clusters_5f_RAC_5f_Cmd yb_arg_67) s_WINV)))))))
+    (=
+      s_Clusters_5f_RAC_5f_Inved_next
+      (store
+        s_Clusters_5f_RAC_5f_Inved
+        yb_arg_67
+        (store (select s_Clusters_5f_RAC_5f_Inved yb_arg_67) yb_arg_66 true)))
+    (= s_GInvMsg_5f_Cmd_next (store s_GInvMsg_5f_Cmd yb_arg_66 s_None))
+    (= s_GInvMsg_5f_Cluster_5f_defined_next (store s_GInvMsg_5f_Cluster_5f_defined yb_arg_66 false))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+; action: t40_then
+(define-fun .yb_pick_44 () Bool (! yb_pick_44 :action 0))
+(define-fun action_44 () Bool
+  (and
+    (not (= yb_arg_68 yb_arg_69))
+    (and
+      (= (select s_Sort yb_arg_68) s_CId)
+      (and
+        (= (select s_Sort yb_arg_69) s_CId)
+        (and
+          (= (select s_GInvMsg_5f_Cmd yb_arg_68) s_InvAck)
+          (and
+            (= (select s_GInvMsg_5f_Cluster yb_arg_68) (select s__5f__5f_proc_5f_rank yb_arg_69))
+            (and
+              (= (select s_Clusters_5f_RAC_5f_Cmd yb_arg_69) s_WINV)
+              (forall ((q_272_s_j Proc))
+                (=>
+                  (and (not (= q_272_s_j yb_arg_68)) (not (= q_272_s_j yb_arg_69)))
+                  (or
+                    (not (= (select s_Sort q_272_s_j) s_CId))
+                    (= (select (select s_Clusters_5f_RAC_5f_ToInv yb_arg_69) q_272_s_j) false)))))))))
+    (=
+      s_Clusters_5f_RAC_5f_ToInv_next
+      (store
+        s_Clusters_5f_RAC_5f_ToInv
+        yb_arg_69
+        (store (select s_Clusters_5f_RAC_5f_ToInv yb_arg_69) yb_arg_68 false)))
+    (= s_Clusters_5f_RAC_5f_Cmd_next (store s_Clusters_5f_RAC_5f_Cmd yb_arg_69 s_None))
+    (= s_GInvMsg_5f_Cmd_next (store s_GInvMsg_5f_Cmd yb_arg_68 s_None))
+    (= s_GInvMsg_5f_Cluster_5f_defined_next (store s_GInvMsg_5f_Cluster_5f_defined yb_arg_68 false))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Sort_next s_Sort)))
+; action: t40_more
+(define-fun .yb_pick_45 () Bool (! yb_pick_45 :action 0))
+(define-fun action_45 () Bool
+  (and
+    (and (not (= yb_arg_70 yb_arg_71)) (not (= yb_arg_70 yb_arg_72)) (not (= yb_arg_71 yb_arg_72)))
+    (and
+      (= (select s_Sort yb_arg_70) s_CId)
+      (and
+        (= (select s_Sort yb_arg_71) s_CId)
+        (and
+          (= (select s_Sort yb_arg_72) s_CId)
+          (and
+            (= (select s_GInvMsg_5f_Cmd yb_arg_70) s_InvAck)
+            (and
+              (= (select s_GInvMsg_5f_Cluster yb_arg_70) (select s__5f__5f_proc_5f_rank yb_arg_71))
+              (and
+                (= (select s_Clusters_5f_RAC_5f_Cmd yb_arg_71) s_WINV)
+                (= (select (select s_Clusters_5f_RAC_5f_ToInv yb_arg_71) yb_arg_72) true)))))))
+    (=
+      s_Clusters_5f_RAC_5f_ToInv_next
+      (store
+        s_Clusters_5f_RAC_5f_ToInv
+        yb_arg_71
+        (store (select s_Clusters_5f_RAC_5f_ToInv yb_arg_71) yb_arg_70 false)))
+    (= s_GInvMsg_5f_Cmd_next (store s_GInvMsg_5f_Cmd yb_arg_70 s_None))
+    (= s_GInvMsg_5f_Cluster_5f_defined_next (store s_GInvMsg_5f_Cluster_5f_defined yb_arg_70 false))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_State_next s_Clusters_5f_L1s_5f_State)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_State_next s_Clusters_5f_L2_5f_State)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cmd_next s_Clusters_5f_outReq_5f_Cmd)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_inRpy_5f_Cmd_next s_Clusters_5f_inRpy_5f_Cmd)
+    (= s_Clusters_5f_inRpy_5f_Dest_next s_Clusters_5f_inRpy_5f_Dest)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Sort_next s_Sort)))
+; action: t44
+(define-fun .yb_pick_46 () Bool (! yb_pick_46 :action 0))
+(define-fun action_46 () Bool
+  (and
+    (and
+      (= (select s_Sort yb_arg_73) s_CId)
+      (= (select s_Clusters_5f_outReq_5f_Cmd yb_arg_73) s_Inv))
+    (forall ((q_286_s_oc Proc) (q_287_s_i Proc))
+      (=
+        (select (select s_Clusters_5f_L1s_5f_State_next q_286_s_oc) q_287_s_i)
+        (ite
+          (and (= q_286_s_oc yb_arg_73) (= (select s_Sort q_287_s_i) s_L1Id))
+          s_Invld
+          (select (select s_Clusters_5f_L1s_5f_State q_286_s_oc) q_287_s_i))))
+    (= s_Clusters_5f_L2_5f_State_next (store s_Clusters_5f_L2_5f_State yb_arg_73 s_Invld))
+    (= s_Clusters_5f_inRpy_5f_Cmd_next (store s_Clusters_5f_inRpy_5f_Cmd yb_arg_73 s_InvAck))
+    (=
+      s_Clusters_5f_inRpy_5f_Dest_next
+      (store
+        s_Clusters_5f_inRpy_5f_Dest
+        yb_arg_73
+        (select s_Clusters_5f_outReq_5f_Cluster yb_arg_73)))
+    (= s_Clusters_5f_outReq_5f_Cmd_next (store s_Clusters_5f_outReq_5f_Cmd yb_arg_73 s_None))
+    (= s_GUniMsg_5f_Cmd_next s_GUniMsg_5f_Cmd)
+    (= s_GUniMsg_5f_Cluster_next s_GUniMsg_5f_Cluster)
+    (= s_GUniMsg_5f_ToInv_next s_GUniMsg_5f_ToInv)
+    (= s_GInvMsg_5f_Cmd_next s_GInvMsg_5f_Cmd)
+    (= s_GInvMsg_5f_Cluster_next s_GInvMsg_5f_Cluster)
+    (= s_GInvMsg_5f_Cluster_5f_defined_next s_GInvMsg_5f_Cluster_5f_defined)
+    (= s_GShWbMsg_5f_Cmd_next s_GShWbMsg_5f_Cmd)
+    (= s_GShWbMsg_5f_Cluster_next s_GShWbMsg_5f_Cluster)
+    (= s_GWbMsg_5f_Cmd_next s_GWbMsg_5f_Cmd)
+    (= s_GWbMsg_5f_Cluster_next s_GWbMsg_5f_Cluster)
+    (= s_GDir_5f_State_next s_GDir_5f_State)
+    (= s_GDir_5f_ShrSet_next s_GDir_5f_ShrSet)
+    (= s_GDir_5f_Owner_next s_GDir_5f_Owner)
+    (= s_GDir_5f_Owner_5f_defined_next s_GDir_5f_Owner_5f_defined)
+    (= s_GDir_5f_pending_next s_GDir_5f_pending)
+    (= s_Clusters_5f_L1s_5f_Req_next s_Clusters_5f_L1s_5f_Req)
+    (= s_Clusters_5f_L2_5f_pending_next s_Clusters_5f_L2_5f_pending)
+    (= s_Clusters_5f_OnlyCopy_next s_Clusters_5f_OnlyCopy)
+    (= s_Clusters_5f_ifInReq_next s_Clusters_5f_ifInReq)
+    (= s_Clusters_5f_ReqCmd_next s_Clusters_5f_ReqCmd)
+    (= s_Clusters_5f_ifOutRpy_next s_Clusters_5f_ifOutRpy)
+    (= s_Clusters_5f_outRpy_5f_Cmd_next s_Clusters_5f_outRpy_5f_Cmd)
+    (= s_Clusters_5f_ifOutReq_next s_Clusters_5f_ifOutReq)
+    (= s_Clusters_5f_outReq_5f_Cluster_next s_Clusters_5f_outReq_5f_Cluster)
+    (= s_Clusters_5f_ifInRpy_next s_Clusters_5f_ifInRpy)
+    (= s_Clusters_5f_WbReq_5f_Cmd_next s_Clusters_5f_WbReq_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Cmd_next s_Clusters_5f_RAC_5f_Cmd)
+    (= s_Clusters_5f_RAC_5f_Inved_next s_Clusters_5f_RAC_5f_Inved)
+    (= s_Clusters_5f_RAC_5f_ToInv_next s_Clusters_5f_RAC_5f_ToInv)
+    (= s_Sort_next s_Sort)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_4_s_c Proc) (q_5_s_i Proc))
+        (and
+          (= (select (select s_Clusters_5f_L1s_5f_State q_4_s_c) q_5_s_i) s_Invld)
+          (and
+            (= (select (select s_Clusters_5f_L1s_5f_Req q_4_s_c) q_5_s_i) s_None)
+            (and
+              (= (select s_Clusters_5f_L2_5f_State q_4_s_c) s_Invld)
+              (and
+                (= (select s_Clusters_5f_L2_5f_pending q_4_s_c) false)
+                (and
+                  (= (select s_Clusters_5f_OnlyCopy q_4_s_c) false)
+                  (and
+                    (= (select s_Clusters_5f_ifInReq q_4_s_c) false)
+                    (and
+                      (= (select s_Clusters_5f_ReqCmd q_4_s_c) s_None)
+                      (and
+                        (= (select s_Clusters_5f_ifOutRpy q_4_s_c) false)
+                        (and
+                          (= (select s_Clusters_5f_outRpy_5f_Cmd q_4_s_c) s_None)
+                          (and
+                            (= (select s_Clusters_5f_ifOutReq q_4_s_c) false)
+                            (and
+                              (= (select s_Clusters_5f_outReq_5f_Cmd q_4_s_c) s_None)
+                              (and
+                                (= (select s_Clusters_5f_ifInRpy q_4_s_c) false)
+                                (and
+                                  (= (select s_Clusters_5f_inRpy_5f_Cmd q_4_s_c) s_None)
+                                  (and
+                                    (= (select s_Clusters_5f_WbReq_5f_Cmd q_4_s_c) s_None)
+                                    (and
+                                      (= (select s_Clusters_5f_RAC_5f_Cmd q_4_s_c) s_None)
+                                      (and
+                                        (=
+                                          (select
+                                            (select s_Clusters_5f_RAC_5f_Inved q_4_s_c)
+                                            q_5_s_i)
+                                          false)
+                                        (and
+                                          (=
+                                            (select
+                                              (select s_Clusters_5f_RAC_5f_ToInv q_4_s_c)
+                                              q_5_s_i)
+                                            false)
+                                          (and
+                                            (= (select s_GUniMsg_5f_Cmd q_4_s_c) s_None)
+                                            (and
+                                              (=
+                                                (select (select s_GUniMsg_5f_ToInv q_4_s_c) q_5_s_i)
+                                                false)
+                                              (and
+                                                (= (select s_GInvMsg_5f_Cmd q_4_s_c) s_None)
+                                                (and
+                                                  (=
+                                                    (select s_GInvMsg_5f_Cluster_5f_defined q_4_s_c)
+                                                    false)
+                                                  (and
+                                                    (= s_GShWbMsg_5f_Cmd s_None)
+                                                    (and
+                                                      (= s_GWbMsg_5f_Cmd s_None)
+                                                      (and
+                                                        (= s_GDir_5f_Owner_5f_defined false)
+                                                        (and
+                                                          (= s_GDir_5f_State s_Invld)
+                                                          (and
+                                                            (= s_GDir_5f_pending false)
+                                                            (=
+                                                              (select s_GDir_5f_ShrSet q_4_s_c)
+                                                              false))))))))))))))))))))))))))))
+      (not (= s_L1Id s_CId))
+      (forall ((q_1_s_enum s_proc_5f_type)) (or (= q_1_s_enum s_L1Id) (= q_1_s_enum s_CId)))
+      (and (not (= s_Invld s_Shrd)) (not (= s_Invld s_Excl)) (not (= s_Shrd s_Excl)))
+      (forall ((q_2_s_enum s_cache_5f_state))
+        (or (= q_2_s_enum s_Invld) (= q_2_s_enum s_Shrd) (= q_2_s_enum s_Excl)))
+      (and
+        (not (= s_None s_Get))
+        (not (= s_None s_GetX))
+        (not (= s_None s_Putt))
+        (not (= s_None s_PutX))
+        (not (= s_None s_NAck))
+        (not (= s_None s_Inv))
+        (not (= s_None s_InvAck))
+        (not (= s_None s_WINV))
+        (not (= s_None s_WB))
+        (not (= s_Get s_GetX))
+        (not (= s_Get s_Putt))
+        (not (= s_Get s_PutX))
+        (not (= s_Get s_NAck))
+        (not (= s_Get s_Inv))
+        (not (= s_Get s_InvAck))
+        (not (= s_Get s_WINV))
+        (not (= s_Get s_WB))
+        (not (= s_GetX s_Putt))
+        (not (= s_GetX s_PutX))
+        (not (= s_GetX s_NAck))
+        (not (= s_GetX s_Inv))
+        (not (= s_GetX s_InvAck))
+        (not (= s_GetX s_WINV))
+        (not (= s_GetX s_WB))
+        (not (= s_Putt s_PutX))
+        (not (= s_Putt s_NAck))
+        (not (= s_Putt s_Inv))
+        (not (= s_Putt s_InvAck))
+        (not (= s_Putt s_WINV))
+        (not (= s_Putt s_WB))
+        (not (= s_PutX s_NAck))
+        (not (= s_PutX s_Inv))
+        (not (= s_PutX s_InvAck))
+        (not (= s_PutX s_WINV))
+        (not (= s_PutX s_WB))
+        (not (= s_NAck s_Inv))
+        (not (= s_NAck s_InvAck))
+        (not (= s_NAck s_WINV))
+        (not (= s_NAck s_WB))
+        (not (= s_Inv s_InvAck))
+        (not (= s_Inv s_WINV))
+        (not (= s_Inv s_WB))
+        (not (= s_InvAck s_WINV))
+        (not (= s_InvAck s_WB))
+        (not (= s_WINV s_WB)))
+      (forall ((q_3_s_enum s_command))
+        (or
+          (= q_3_s_enum s_None)
+          (= q_3_s_enum s_Get)
+          (= q_3_s_enum s_GetX)
+          (= q_3_s_enum s_Putt)
+          (= q_3_s_enum s_PutX)
+          (= q_3_s_enum s_NAck)
+          (= q_3_s_enum s_Inv)
+          (= q_3_s_enum s_InvAck)
+          (= q_3_s_enum s_WINV)
+          (= q_3_s_enum s_WB)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (=> yb_pick_6 action_6)
+        (=> yb_pick_7 action_7)
+        (=> yb_pick_8 action_8)
+        (=> yb_pick_9 action_9)
+        (=> yb_pick_10 action_10)
+        (=> yb_pick_11 action_11)
+        (=> yb_pick_12 action_12)
+        (=> yb_pick_13 action_13)
+        (=> yb_pick_14 action_14)
+        (=> yb_pick_15 action_15)
+        (=> yb_pick_16 action_16)
+        (=> yb_pick_17 action_17)
+        (=> yb_pick_18 action_18)
+        (=> yb_pick_19 action_19)
+        (=> yb_pick_20 action_20)
+        (=> yb_pick_21 action_21)
+        (=> yb_pick_22 action_22)
+        (=> yb_pick_23 action_23)
+        (=> yb_pick_24 action_24)
+        (=> yb_pick_25 action_25)
+        (=> yb_pick_26 action_26)
+        (=> yb_pick_27 action_27)
+        (=> yb_pick_28 action_28)
+        (=> yb_pick_29 action_29)
+        (=> yb_pick_30 action_30)
+        (=> yb_pick_31 action_31)
+        (=> yb_pick_32 action_32)
+        (=> yb_pick_33 action_33)
+        (=> yb_pick_34 action_34)
+        (=> yb_pick_35 action_35)
+        (=> yb_pick_36 action_36)
+        (=> yb_pick_37 action_37)
+        (=> yb_pick_38 action_38)
+        (=> yb_pick_39 action_39)
+        (=> yb_pick_40 action_40)
+        (=> yb_pick_41 action_41)
+        (=> yb_pick_42 action_42)
+        (=> yb_pick_43 action_43)
+        (=> yb_pick_44 action_44)
+        (=> yb_pick_45 action_45)
+        (=> yb_pick_46 action_46)
+        (or
+          yb_pick_0
+          yb_pick_1
+          yb_pick_2
+          yb_pick_3
+          yb_pick_4
+          yb_pick_5
+          yb_pick_6
+          yb_pick_7
+          yb_pick_8
+          yb_pick_9
+          yb_pick_10
+          yb_pick_11
+          yb_pick_12
+          yb_pick_13
+          yb_pick_14
+          yb_pick_15
+          yb_pick_16
+          yb_pick_17
+          yb_pick_18
+          yb_pick_19
+          yb_pick_20
+          yb_pick_21
+          yb_pick_22
+          yb_pick_23
+          yb_pick_24
+          yb_pick_25
+          yb_pick_26
+          yb_pick_27
+          yb_pick_28
+          yb_pick_29
+          yb_pick_30
+          yb_pick_31
+          yb_pick_32
+          yb_pick_33
+          yb_pick_34
+          yb_pick_35
+          yb_pick_36
+          yb_pick_37
+          yb_pick_38
+          yb_pick_39
+          yb_pick_40
+          yb_pick_41
+          yb_pick_42
+          yb_pick_43
+          yb_pick_44
+          yb_pick_45
+          yb_pick_46)
+        (not
+          (and
+            (or
+              yb_pick_0
+              yb_pick_1
+              yb_pick_2
+              yb_pick_3
+              yb_pick_4
+              yb_pick_5
+              yb_pick_6
+              yb_pick_7
+              yb_pick_8
+              yb_pick_9
+              yb_pick_10
+              yb_pick_11
+              yb_pick_12
+              yb_pick_13
+              yb_pick_14
+              yb_pick_15
+              yb_pick_16
+              yb_pick_17
+              yb_pick_18
+              yb_pick_19
+              yb_pick_20
+              yb_pick_21
+              yb_pick_22)
+            (or
+              yb_pick_23
+              yb_pick_24
+              yb_pick_25
+              yb_pick_26
+              yb_pick_27
+              yb_pick_28
+              yb_pick_29
+              yb_pick_30
+              yb_pick_31
+              yb_pick_32
+              yb_pick_33
+              yb_pick_34
+              yb_pick_35
+              yb_pick_36
+              yb_pick_37
+              yb_pick_38
+              yb_pick_39
+              yb_pick_40
+              yb_pick_41
+              yb_pick_42
+              yb_pick_43
+              yb_pick_44
+              yb_pick_45
+              yb_pick_46)))
+        (not
+          (and
+            (or
+              yb_pick_0
+              yb_pick_1
+              yb_pick_2
+              yb_pick_3
+              yb_pick_4
+              yb_pick_5
+              yb_pick_6
+              yb_pick_7
+              yb_pick_8
+              yb_pick_9
+              yb_pick_10)
+            (or
+              yb_pick_11
+              yb_pick_12
+              yb_pick_13
+              yb_pick_14
+              yb_pick_15
+              yb_pick_16
+              yb_pick_17
+              yb_pick_18
+              yb_pick_19
+              yb_pick_20
+              yb_pick_21
+              yb_pick_22)))
+        (not
+          (and
+            (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4)
+            (or yb_pick_5 yb_pick_6 yb_pick_7 yb_pick_8 yb_pick_9 yb_pick_10)))
+        (not (and (or yb_pick_0 yb_pick_1) (or yb_pick_2 yb_pick_3 yb_pick_4)))
+        (not (and yb_pick_0 yb_pick_1))
+        (not (and yb_pick_2 (or yb_pick_3 yb_pick_4)))
+        (not (and yb_pick_3 yb_pick_4))
+        (not (and (or yb_pick_5 yb_pick_6 yb_pick_7) (or yb_pick_8 yb_pick_9 yb_pick_10)))
+        (not (and yb_pick_5 (or yb_pick_6 yb_pick_7)))
+        (not (and yb_pick_6 yb_pick_7))
+        (not (and yb_pick_8 (or yb_pick_9 yb_pick_10)))
+        (not (and yb_pick_9 yb_pick_10))
+        (not
+          (and
+            (or yb_pick_11 yb_pick_12 yb_pick_13 yb_pick_14 yb_pick_15 yb_pick_16)
+            (or yb_pick_17 yb_pick_18 yb_pick_19 yb_pick_20 yb_pick_21 yb_pick_22)))
+        (not (and (or yb_pick_11 yb_pick_12 yb_pick_13) (or yb_pick_14 yb_pick_15 yb_pick_16)))
+        (not (and yb_pick_11 (or yb_pick_12 yb_pick_13)))
+        (not (and yb_pick_12 yb_pick_13))
+        (not (and yb_pick_14 (or yb_pick_15 yb_pick_16)))
+        (not (and yb_pick_15 yb_pick_16))
+        (not (and (or yb_pick_17 yb_pick_18 yb_pick_19) (or yb_pick_20 yb_pick_21 yb_pick_22)))
+        (not (and yb_pick_17 (or yb_pick_18 yb_pick_19)))
+        (not (and yb_pick_18 yb_pick_19))
+        (not (and yb_pick_20 (or yb_pick_21 yb_pick_22)))
+        (not (and yb_pick_21 yb_pick_22))
+        (not
+          (and
+            (or
+              yb_pick_23
+              yb_pick_24
+              yb_pick_25
+              yb_pick_26
+              yb_pick_27
+              yb_pick_28
+              yb_pick_29
+              yb_pick_30
+              yb_pick_31
+              yb_pick_32
+              yb_pick_33
+              yb_pick_34)
+            (or
+              yb_pick_35
+              yb_pick_36
+              yb_pick_37
+              yb_pick_38
+              yb_pick_39
+              yb_pick_40
+              yb_pick_41
+              yb_pick_42
+              yb_pick_43
+              yb_pick_44
+              yb_pick_45
+              yb_pick_46)))
+        (not
+          (and
+            (or yb_pick_23 yb_pick_24 yb_pick_25 yb_pick_26 yb_pick_27 yb_pick_28)
+            (or yb_pick_29 yb_pick_30 yb_pick_31 yb_pick_32 yb_pick_33 yb_pick_34)))
+        (not (and (or yb_pick_23 yb_pick_24 yb_pick_25) (or yb_pick_26 yb_pick_27 yb_pick_28)))
+        (not (and yb_pick_23 (or yb_pick_24 yb_pick_25)))
+        (not (and yb_pick_24 yb_pick_25))
+        (not (and yb_pick_26 (or yb_pick_27 yb_pick_28)))
+        (not (and yb_pick_27 yb_pick_28))
+        (not (and (or yb_pick_29 yb_pick_30 yb_pick_31) (or yb_pick_32 yb_pick_33 yb_pick_34)))
+        (not (and yb_pick_29 (or yb_pick_30 yb_pick_31)))
+        (not (and yb_pick_30 yb_pick_31))
+        (not (and yb_pick_32 (or yb_pick_33 yb_pick_34)))
+        (not (and yb_pick_33 yb_pick_34))
+        (not
+          (and
+            (or yb_pick_35 yb_pick_36 yb_pick_37 yb_pick_38 yb_pick_39 yb_pick_40)
+            (or yb_pick_41 yb_pick_42 yb_pick_43 yb_pick_44 yb_pick_45 yb_pick_46)))
+        (not (and (or yb_pick_35 yb_pick_36 yb_pick_37) (or yb_pick_38 yb_pick_39 yb_pick_40)))
+        (not (and yb_pick_35 (or yb_pick_36 yb_pick_37)))
+        (not (and yb_pick_36 yb_pick_37))
+        (not (and yb_pick_38 (or yb_pick_39 yb_pick_40)))
+        (not (and yb_pick_39 yb_pick_40))
+        (not (and (or yb_pick_41 yb_pick_42 yb_pick_43) (or yb_pick_44 yb_pick_45 yb_pick_46)))
+        (not (and yb_pick_41 (or yb_pick_42 yb_pick_43)))
+        (not (and yb_pick_42 yb_pick_43))
+        (not (and yb_pick_44 (or yb_pick_45 yb_pick_46)))
+        (not (and yb_pick_45 yb_pick_46)))
+      (= s_L1Id_next s_L1Id)
+      (= s_CId_next s_CId)
+      (= s_Invld_next s_Invld)
+      (= s_Shrd_next s_Shrd)
+      (= s_Excl_next s_Excl)
+      (= s_None_next s_None)
+      (= s_Get_next s_Get)
+      (= s_GetX_next s_GetX)
+      (= s_Putt_next s_Putt)
+      (= s_PutX_next s_PutX)
+      (= s_NAck_next s_NAck)
+      (= s_Inv_next s_Inv)
+      (= s_InvAck_next s_InvAck)
+      (= s_WINV_next s_WINV)
+      (= s_WB_next s_WB)
+      (= s__5f__5f_proc_5f_rank_next s__5f__5f_proc_5f_rank)
+      (not (= s_L1Id s_CId))
+      (forall ((q_1_s_enum s_proc_5f_type)) (or (= q_1_s_enum s_L1Id) (= q_1_s_enum s_CId)))
+      (and (not (= s_Invld s_Shrd)) (not (= s_Invld s_Excl)) (not (= s_Shrd s_Excl)))
+      (forall ((q_2_s_enum s_cache_5f_state))
+        (or (= q_2_s_enum s_Invld) (= q_2_s_enum s_Shrd) (= q_2_s_enum s_Excl)))
+      (and
+        (not (= s_None s_Get))
+        (not (= s_None s_GetX))
+        (not (= s_None s_Putt))
+        (not (= s_None s_PutX))
+        (not (= s_None s_NAck))
+        (not (= s_None s_Inv))
+        (not (= s_None s_InvAck))
+        (not (= s_None s_WINV))
+        (not (= s_None s_WB))
+        (not (= s_Get s_GetX))
+        (not (= s_Get s_Putt))
+        (not (= s_Get s_PutX))
+        (not (= s_Get s_NAck))
+        (not (= s_Get s_Inv))
+        (not (= s_Get s_InvAck))
+        (not (= s_Get s_WINV))
+        (not (= s_Get s_WB))
+        (not (= s_GetX s_Putt))
+        (not (= s_GetX s_PutX))
+        (not (= s_GetX s_NAck))
+        (not (= s_GetX s_Inv))
+        (not (= s_GetX s_InvAck))
+        (not (= s_GetX s_WINV))
+        (not (= s_GetX s_WB))
+        (not (= s_Putt s_PutX))
+        (not (= s_Putt s_NAck))
+        (not (= s_Putt s_Inv))
+        (not (= s_Putt s_InvAck))
+        (not (= s_Putt s_WINV))
+        (not (= s_Putt s_WB))
+        (not (= s_PutX s_NAck))
+        (not (= s_PutX s_Inv))
+        (not (= s_PutX s_InvAck))
+        (not (= s_PutX s_WINV))
+        (not (= s_PutX s_WB))
+        (not (= s_NAck s_Inv))
+        (not (= s_NAck s_InvAck))
+        (not (= s_NAck s_WINV))
+        (not (= s_NAck s_WB))
+        (not (= s_Inv s_InvAck))
+        (not (= s_Inv s_WINV))
+        (not (= s_Inv s_WB))
+        (not (= s_InvAck s_WINV))
+        (not (= s_InvAck s_WB))
+        (not (= s_WINV s_WB)))
+      (forall ((q_3_s_enum s_command))
+        (or
+          (= q_3_s_enum s_None)
+          (= q_3_s_enum s_Get)
+          (= q_3_s_enum s_GetX)
+          (= q_3_s_enum s_Putt)
+          (= q_3_s_enum s_PutX)
+          (= q_3_s_enum s_NAck)
+          (= q_3_s_enum s_Inv)
+          (= q_3_s_enum s_InvAck)
+          (= q_3_s_enum s_WINV)
+          (= q_3_s_enum s_WB)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b)))
+      (not (= s_L1Id s_CId))
+      (forall ((q_1_s_enum s_proc_5f_type)) (or (= q_1_s_enum s_L1Id) (= q_1_s_enum s_CId)))
+      (and (not (= s_Invld s_Shrd)) (not (= s_Invld s_Excl)) (not (= s_Shrd s_Excl)))
+      (forall ((q_2_s_enum s_cache_5f_state))
+        (or (= q_2_s_enum s_Invld) (= q_2_s_enum s_Shrd) (= q_2_s_enum s_Excl)))
+      (and
+        (not (= s_None s_Get))
+        (not (= s_None s_GetX))
+        (not (= s_None s_Putt))
+        (not (= s_None s_PutX))
+        (not (= s_None s_NAck))
+        (not (= s_None s_Inv))
+        (not (= s_None s_InvAck))
+        (not (= s_None s_WINV))
+        (not (= s_None s_WB))
+        (not (= s_Get s_GetX))
+        (not (= s_Get s_Putt))
+        (not (= s_Get s_PutX))
+        (not (= s_Get s_NAck))
+        (not (= s_Get s_Inv))
+        (not (= s_Get s_InvAck))
+        (not (= s_Get s_WINV))
+        (not (= s_Get s_WB))
+        (not (= s_GetX s_Putt))
+        (not (= s_GetX s_PutX))
+        (not (= s_GetX s_NAck))
+        (not (= s_GetX s_Inv))
+        (not (= s_GetX s_InvAck))
+        (not (= s_GetX s_WINV))
+        (not (= s_GetX s_WB))
+        (not (= s_Putt s_PutX))
+        (not (= s_Putt s_NAck))
+        (not (= s_Putt s_Inv))
+        (not (= s_Putt s_InvAck))
+        (not (= s_Putt s_WINV))
+        (not (= s_Putt s_WB))
+        (not (= s_PutX s_NAck))
+        (not (= s_PutX s_Inv))
+        (not (= s_PutX s_InvAck))
+        (not (= s_PutX s_WINV))
+        (not (= s_PutX s_WB))
+        (not (= s_NAck s_Inv))
+        (not (= s_NAck s_InvAck))
+        (not (= s_NAck s_WINV))
+        (not (= s_NAck s_WB))
+        (not (= s_Inv s_InvAck))
+        (not (= s_Inv s_WINV))
+        (not (= s_Inv s_WB))
+        (not (= s_InvAck s_WINV))
+        (not (= s_InvAck s_WB))
+        (not (= s_WINV s_WB)))
+      (forall ((q_3_s_enum s_command))
+        (or
+          (= q_3_s_enum s_None)
+          (= q_3_s_enum s_Get)
+          (= q_3_s_enum s_GetX)
+          (= q_3_s_enum s_Putt)
+          (= q_3_s_enum s_PutX)
+          (= q_3_s_enum s_NAck)
+          (= q_3_s_enum s_Inv)
+          (= q_3_s_enum s_InvAck)
+          (= q_3_s_enum s_WINV)
+          (= q_3_s_enum s_WB)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_38_s_c Proc) (q_39_s_i Proc) (q_40_s_j Proc))
+        (=>
+          (and (not (= q_38_s_c q_39_s_i)) (not (= q_38_s_c q_40_s_j)) (not (= q_39_s_i q_40_s_j)))
+          (not
+            (and
+              (= (select s_Sort q_38_s_c) s_CId)
+              (and
+                (= (select s_Sort q_39_s_i) s_L1Id)
+                (and
+                  (= (select s_Sort q_40_s_j) s_L1Id)
+                  (and
+                    (= (select (select s_Clusters_5f_L1s_5f_State q_38_s_c) q_39_s_i) s_Excl)
+                    (= (select (select s_Clusters_5f_L1s_5f_State q_38_s_c) q_40_s_j) s_Excl))))))))
+      (forall ((q_41_s_c1 Proc) (q_42_s_c2 Proc) (q_43_s_i Proc) (q_44_s_j Proc))
+        (=>
+          (and
+            (not (= q_41_s_c1 q_42_s_c2))
+            (not (= q_41_s_c1 q_43_s_i))
+            (not (= q_41_s_c1 q_44_s_j))
+            (not (= q_42_s_c2 q_43_s_i))
+            (not (= q_42_s_c2 q_44_s_j))
+            (not (= q_43_s_i q_44_s_j)))
+          (not
+            (and
+              (= (select s_Sort q_41_s_c1) s_CId)
+              (and
+                (= (select s_Sort q_42_s_c2) s_CId)
+                (and
+                  (= (select s_Sort q_43_s_i) s_L1Id)
+                  (and
+                    (= (select s_Sort q_44_s_j) s_L1Id)
+                    (and
+                      (= (select (select s_Clusters_5f_L1s_5f_State q_41_s_c1) q_43_s_i) s_Excl)
+                      (= (select (select s_Clusters_5f_L1s_5f_State q_42_s_c2) q_44_s_j) s_Excl)))))))))
+      (forall ((q_45_s_c1 Proc) (q_46_s_c2 Proc) (q_47_s_i Proc))
+        (=>
+          (and
+            (not (= q_45_s_c1 q_46_s_c2))
+            (not (= q_45_s_c1 q_47_s_i))
+            (not (= q_46_s_c2 q_47_s_i)))
+          (not
+            (and
+              (= (select s_Sort q_45_s_c1) s_CId)
+              (and
+                (= (select s_Sort q_46_s_c2) s_CId)
+                (and
+                  (= (select s_Sort q_47_s_i) s_L1Id)
+                  (and
+                    (= (select s_Clusters_5f_L2_5f_State q_45_s_c1) s_Excl)
+                    (= (select (select s_Clusters_5f_L1s_5f_State q_46_s_c2) q_47_s_i) s_Excl))))))))
+      (forall ((q_48_s_c1 Proc) (q_49_s_c2 Proc))
+        (=>
+          (not (= q_48_s_c1 q_49_s_c2))
+          (not
+            (and
+              (= (select s_Sort q_48_s_c1) s_CId)
+              (and
+                (= (select s_Sort q_49_s_c2) s_CId)
+                (and
+                  (= (select s_Clusters_5f_L2_5f_State q_48_s_c1) s_Excl)
+                  (= (select s_Clusters_5f_L2_5f_State q_49_s_c2) s_Excl))))))))
+    :invar-property
+    0))

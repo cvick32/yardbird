@@ -262,6 +262,11 @@ pub struct YardbirdOptions {
     #[serde(default)]
     pub source_tuple_work: Option<usize>,
 
+    /// Include typed binder witnesses in bounded source-tuple search.
+    #[arg(long, requires = "policy")]
+    #[serde(default)]
+    pub source_tuple_witnesses: bool,
+
     /// Try exact instances inside the binder work selected by guided search.
     /// Preserves the guided operation schedule; requires --policy countermodel-guided.
     #[arg(long, requires = "policy")]
@@ -409,6 +414,7 @@ impl Default for YardbirdOptions {
             guidance_schedule: None,
             guidance_work: None,
             source_tuple_work: None,
+            source_tuple_witnesses: false,
             guided_exact_grounding: false,
             guided_read_frontiers: false,
             guided_read_support: false,
@@ -636,6 +642,11 @@ impl YardbirdOptions {
     /// Reject unsupported counter-model tracing modes instead of silently ignoring the option.
     pub fn validate_countermodel_trace_options(&self) -> anyhow::Result<()> {
         let guided = self.resolve_guidance()?.is_some();
+        anyhow::ensure!(
+            !self.source_tuple_witnesses
+                || (guided && self.policy.is_some_and(|p| p.source_tuple_work(self) > 0)),
+            "--source-tuple-witnesses requires a positive source-tuple work budget"
+        );
         anyhow::ensure!(
             self.policy.is_none_or(|p| p.source_tuple_work(self) == 0) || !self.guided_read_support,
             "source-tuples and guided-read-support require different effort schedules"
@@ -1455,6 +1466,25 @@ mod option_tests {
                 .unwrap()
                 .reuse_proved_properties
         );
+    }
+
+    #[test]
+    fn source_tuple_witnesses_require_an_enabled_tuple_page() {
+        let mut run = YardbirdOptions {
+            filename: Some("test.vmt".into()),
+            policy: Some(policy::NamedPolicy::SourceTuples),
+            ..Default::default()
+        };
+        assert!(!run.source_tuple_witnesses);
+        run.source_tuple_witnesses = true;
+        run.validate_countermodel_trace_options().unwrap();
+        run.source_tuple_work = Some(0);
+        assert!(run.validate_countermodel_trace_options().is_err());
+        run.policy = Some(policy::NamedPolicy::CountermodelGuided);
+        run.source_tuple_work = Some(1);
+        run.validate_countermodel_trace_options().unwrap();
+        run.policy = Some(policy::NamedPolicy::GermanFast);
+        assert!(run.validate_countermodel_trace_options().is_err());
     }
 
     #[test]

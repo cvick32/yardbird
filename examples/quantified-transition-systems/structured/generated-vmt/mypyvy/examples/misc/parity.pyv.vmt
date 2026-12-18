@@ -1,0 +1,95 @@
+; Generated offline from mypyvy/examples/misc/parity.pyv
+; Source SHA-256: 79a16b69e51e2e17c9b390100bee04faeff2f473c5f9d4a2d4e96224d6f4f9cf
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_node 0)
+(declare-fun s_tail () s_node)
+(declare-fun s_tail_next () s_node)
+(declare-fun s_head () s_node)
+(declare-fun s_head_next () s_node)
+(declare-fun s_n () (Array s_node (Array s_node Bool)))
+(declare-fun s_n_next () (Array s_node (Array s_node Bool)))
+(declare-fun s_even () (Array s_node Bool))
+(declare-fun s_even_next () (Array s_node Bool))
+(declare-fun yb_arg_0 () s_node)
+(declare-fun yb_arg_1 () s_node)
+(declare-fun yb_arg_2 () s_node)
+(declare-fun yb_arg_3 () s_node)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+; source symbol: tail
+(define-fun link_0 () s_node (! s_tail :next s_tail_next))
+; source symbol: head
+(define-fun link_1 () s_node (! s_head :next s_head_next))
+; source symbol: n
+(define-fun link_2 () (Array s_node (Array s_node Bool)) (! s_n :next s_n_next))
+; source symbol: even
+(define-fun link_3 () (Array s_node Bool) (! s_even :next s_even_next))
+; action: inc
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (forall ((q_6_s_X s_node))
+      (and
+        (not (select (select s_n yb_arg_0) q_6_s_X))
+        (not (select (select s_n q_6_s_X) yb_arg_0))
+        (not (= yb_arg_0 s_tail))
+        (not (= yb_arg_0 s_head))))
+    (forall ((q_7_s_X s_node))
+      (and
+        (not (select (select s_n yb_arg_1) q_7_s_X))
+        (not (select (select s_n q_7_s_X) yb_arg_1))
+        (not (= yb_arg_1 s_tail))
+        (not (= yb_arg_1 s_head))))
+    (not (= yb_arg_0 yb_arg_1))
+    (= s_head_next yb_arg_0)
+    (forall ((q_8_s_X s_node) (q_9_s_Y s_node))
+      (=
+        (select (select s_n_next q_8_s_X) q_9_s_Y)
+        (or
+          (select (select s_n q_8_s_X) q_9_s_Y)
+          (and (= q_8_s_X yb_arg_0) (= q_9_s_Y yb_arg_1))
+          (and (= q_8_s_X yb_arg_1) (= q_9_s_Y s_head)))))
+    (forall ((q_10_s_X s_node))
+      (=
+        (select s_even_next q_10_s_X)
+        (or
+          (and (select s_even q_10_s_X) (not (= q_10_s_X yb_arg_0)) (not (= q_10_s_X yb_arg_1)))
+          (= q_10_s_X yb_arg_0))))))
+; action: dec
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (select (select s_n s_head) yb_arg_2)
+      (select (select s_n yb_arg_2) yb_arg_3)
+      (= s_head_next yb_arg_3)
+      (forall ((q_13_s_X s_node) (q_14_s_Y s_node))
+        (=
+          (select (select s_n_next q_13_s_X) q_14_s_Y)
+          (and
+            (select (select s_n q_13_s_X) q_14_s_Y)
+            (not (= q_13_s_X s_head))
+            (not (= q_13_s_X yb_arg_2))))))
+    (= s_even_next s_even)))
+(define-fun init () Bool
+  (!
+    (and
+      (= s_head s_tail)
+      (forall ((q_1_s_X s_node) (q_2_s_Y s_node)) (not (select (select s_n q_1_s_X) q_2_s_Y)))
+      (forall ((q_3_s_X s_node)) (= (select s_even q_3_s_X) (= q_3_s_X s_tail))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (or yb_pick_0 yb_pick_1)
+        (not (and yb_pick_0 yb_pick_1)))
+      (= s_tail_next s_tail))
+    :trans
+    true))
+(define-fun property () Bool (! (not (select (select s_n s_head) s_tail)) :invar-property 0))

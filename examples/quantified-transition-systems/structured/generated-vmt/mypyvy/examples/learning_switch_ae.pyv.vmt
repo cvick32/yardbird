@@ -1,0 +1,112 @@
+; Generated offline from mypyvy/examples/learning_switch_ae.pyv
+; Source SHA-256: 263ac9313cceed203a17ff6341c267d01c0c14f146b1382e12cc4792109bd3fb
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_node 0)
+(declare-fun s_table () (Array s_node (Array s_node (Array s_node Bool))))
+(declare-fun s_table_next () (Array s_node (Array s_node (Array s_node Bool))))
+(declare-fun s_pending () (Array s_node (Array s_node (Array s_node (Array s_node Bool)))))
+(declare-fun s_pending_next () (Array s_node (Array s_node (Array s_node (Array s_node Bool)))))
+(declare-fun yb_arg_0 () s_node)
+(declare-fun yb_arg_1 () s_node)
+(declare-fun yb_arg_2 () s_node)
+(declare-fun yb_arg_3 () s_node)
+(declare-fun yb_arg_4 () s_node)
+(declare-fun yb_arg_5 () s_node)
+(declare-fun yb_arg_6 () s_node)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+; source symbol: table
+(define-fun link_0 () (Array s_node (Array s_node (Array s_node Bool))) (! s_table :next s_table_next))
+; source symbol: pending
+(define-fun link_1 () (Array s_node (Array s_node (Array s_node (Array s_node Bool)))) (! s_pending :next s_pending_next))
+; action: new_packet
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (=
+      s_pending_next
+      (store
+        s_pending
+        yb_arg_0
+        (store
+          (select s_pending yb_arg_0)
+          yb_arg_1
+          (store
+            (select (select s_pending yb_arg_0) yb_arg_1)
+            yb_arg_0
+            (store (select (select (select s_pending yb_arg_0) yb_arg_1) yb_arg_0) yb_arg_0 true)))))
+    (= s_table_next s_table)))
+; action: forward
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (select (select (select (select s_pending yb_arg_2) yb_arg_3) yb_arg_4) yb_arg_5)
+    (forall ((q_22_s_PS s_node) (q_23_s_PD s_node) (q_24_s_S s_node) (q_25_s_D s_node))
+      (=
+        (select (select (select (select s_pending_next q_22_s_PS) q_23_s_PD) q_24_s_S) q_25_s_D)
+        (or
+          (and
+            (select (select (select (select s_pending q_22_s_PS) q_23_s_PD) q_24_s_S) q_25_s_D)
+            (= q_22_s_PS yb_arg_6))
+          (and (= q_22_s_PS yb_arg_2) (= q_23_s_PD yb_arg_3) (= q_24_s_S yb_arg_5)))))
+    (forall ((q_26_s_T s_node) (q_27_s_N1 s_node) (q_28_s_N2 s_node))
+      (=
+        (select (select (select s_table_next q_26_s_T) q_27_s_N1) q_28_s_N2)
+        (or
+          (select (select (select s_table q_26_s_T) q_27_s_N1) q_28_s_N2)
+          (and
+            (= q_26_s_T yb_arg_2)
+            (not (= yb_arg_2 yb_arg_5))
+            (forall ((q_29_s_W s_node))
+              (=>
+                (not (= q_29_s_W yb_arg_5))
+                (not (select (select (select s_table q_26_s_T) yb_arg_5) q_29_s_W))))
+            (select (select (select s_table q_26_s_T) q_27_s_N1) yb_arg_5)
+            (select (select (select s_table q_26_s_T) yb_arg_4) q_28_s_N2)))))))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_T s_node) (q_2_s_N1 s_node) (q_3_s_N2 s_node))
+        (= (select (select (select s_table q_1_s_T) q_2_s_N1) q_3_s_N2) (= q_2_s_N1 q_3_s_N2)))
+      (forall ((q_4_s_PS s_node) (q_5_s_PD s_node) (q_6_s_S s_node) (q_7_s_D s_node))
+        (not (select (select (select (select s_pending q_4_s_PS) q_5_s_PD) q_6_s_S) q_7_s_D))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (=> yb_pick_0 action_0)
+      (=> yb_pick_1 action_1)
+      (or yb_pick_0 yb_pick_1)
+      (not (and yb_pick_0 yb_pick_1)))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_30_s_T s_node) (q_31_s_X s_node))
+        (select (select (select s_table q_30_s_T) q_31_s_X) q_31_s_X))
+      (forall ((q_32_s_T s_node) (q_33_s_X s_node) (q_34_s_Y s_node) (q_35_s_Z s_node))
+        (=>
+          (and
+            (select (select (select s_table q_32_s_T) q_33_s_X) q_34_s_Y)
+            (select (select (select s_table q_32_s_T) q_34_s_Y) q_35_s_Z))
+          (select (select (select s_table q_32_s_T) q_33_s_X) q_35_s_Z)))
+      (forall ((q_36_s_T s_node) (q_37_s_X s_node) (q_38_s_Y s_node))
+        (=>
+          (and
+            (select (select (select s_table q_36_s_T) q_37_s_X) q_38_s_Y)
+            (select (select (select s_table q_36_s_T) q_38_s_Y) q_37_s_X))
+          (= q_37_s_X q_38_s_Y)))
+      (forall ((q_39_s_T s_node) (q_40_s_X s_node) (q_41_s_Y s_node) (q_42_s_Z s_node))
+        (=>
+          (and
+            (select (select (select s_table q_39_s_T) q_40_s_X) q_41_s_Y)
+            (select (select (select s_table q_39_s_T) q_40_s_X) q_42_s_Z))
+          (or
+            (select (select (select s_table q_39_s_T) q_41_s_Y) q_42_s_Z)
+            (select (select (select s_table q_39_s_T) q_42_s_Z) q_41_s_Y)))))
+    :invar-property
+    0))

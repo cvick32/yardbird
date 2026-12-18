@@ -1,0 +1,1144 @@
+; Generated offline from mypyvy/examples/block_cache_system.pyv
+; Source SHA-256: 169a86aff9f63b45771f84050a0c4ac49669fb7b3c9dfa45374670fd3ff5756a
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_node 0)
+(declare-sort s_ref 0)
+(declare-sort s_location 0)
+(declare-sort s_req_5f_id 0)
+(declare-fun s_spec_5f_ephemeral () (Array s_ref (Array s_node Bool)))
+(declare-fun s_spec_5f_ephemeral_next () (Array s_ref (Array s_node Bool)))
+(declare-fun s_spec_5f_frozen () (Array s_ref (Array s_node Bool)))
+(declare-fun s_spec_5f_frozen_next () (Array s_ref (Array s_node Bool)))
+(declare-fun s_spec_5f_persistent () (Array s_ref (Array s_node Bool)))
+(declare-fun s_spec_5f_persistent_next () (Array s_ref (Array s_node Bool)))
+(declare-fun s_spec_5f_sync_5f_in_5f_progress () Bool)
+(declare-fun s_spec_5f_sync_5f_in_5f_progress_next () Bool)
+(declare-fun s_disk_5f_indirection_5f_tables () (Array s_location (Array s_ref (Array s_location Bool))))
+(declare-fun s_disk_5f_indirection_5f_tables_next () (Array s_location (Array s_ref (Array s_location Bool))))
+(declare-fun s_disk_5f_nodes () (Array s_location (Array s_node Bool)))
+(declare-fun s_disk_5f_nodes_next () (Array s_location (Array s_node Bool)))
+(declare-fun s_disk_5f_req_5f_write_5f_indirection_5f_tables () (Array s_req_5f_id (Array s_location Bool)))
+(declare-fun s_disk_5f_req_5f_write_5f_indirection_5f_tables_next () (Array s_req_5f_id (Array s_location Bool)))
+(declare-fun s_disk_5f_req_5f_write_5f_nodes () (Array s_req_5f_id (Array s_location Bool)))
+(declare-fun s_disk_5f_req_5f_write_5f_nodes_next () (Array s_req_5f_id (Array s_location Bool)))
+(declare-fun s_disk_5f_req_5f_read_5f_nodes () (Array s_req_5f_id (Array s_location Bool)))
+(declare-fun s_disk_5f_req_5f_read_5f_nodes_next () (Array s_req_5f_id (Array s_location Bool)))
+(declare-fun s_cache () (Array s_ref (Array s_node Bool)))
+(declare-fun s_cache_next () (Array s_ref (Array s_node Bool)))
+(declare-fun s_ephemeral_5f_clean () (Array s_ref (Array s_location Bool)))
+(declare-fun s_ephemeral_5f_clean_next () (Array s_ref (Array s_location Bool)))
+(declare-fun s_ephemeral_5f_dirty () (Array s_ref Bool))
+(declare-fun s_ephemeral_5f_dirty_next () (Array s_ref Bool))
+(declare-fun s_frozen_5f_clean () (Array s_ref (Array s_location Bool)))
+(declare-fun s_frozen_5f_clean_next () (Array s_ref (Array s_location Bool)))
+(declare-fun s_frozen_5f_dirty () (Array s_ref Bool))
+(declare-fun s_frozen_5f_dirty_next () (Array s_ref Bool))
+(declare-fun s_persistent () (Array s_ref (Array s_location Bool)))
+(declare-fun s_persistent_next () (Array s_ref (Array s_location Bool)))
+(declare-fun s_sync_5f_in_5f_progress () Bool)
+(declare-fun s_sync_5f_in_5f_progress_next () Bool)
+(declare-fun s_persistent_5f_indirection_5f_table_5f_loc () s_location)
+(declare-fun s_persistent_5f_indirection_5f_table_5f_loc_next () s_location)
+(declare-fun s_frozen_5f_indirection_5f_table_5f_loc () s_location)
+(declare-fun s_frozen_5f_indirection_5f_table_5f_loc_next () s_location)
+(declare-fun s_frozen_5f_indirection_5f_table_5f_loc_5f_some () Bool)
+(declare-fun s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next () Bool)
+(declare-fun s_outstanding_5f_indirection_5f_table_5f_write () (Array s_req_5f_id Bool))
+(declare-fun s_outstanding_5f_indirection_5f_table_5f_write_next () (Array s_req_5f_id Bool))
+(declare-fun s_outstanding_5f_block_5f_writes () (Array s_req_5f_id (Array s_ref (Array s_location Bool))))
+(declare-fun s_outstanding_5f_block_5f_writes_next () (Array s_req_5f_id (Array s_ref (Array s_location Bool))))
+(declare-fun s_outstanding_5f_block_5f_reads () (Array s_req_5f_id (Array s_ref Bool)))
+(declare-fun s_outstanding_5f_block_5f_reads_next () (Array s_req_5f_id (Array s_ref Bool)))
+(declare-fun yb_arg_0 () s_req_5f_id)
+(declare-fun yb_arg_1 () s_location)
+(declare-fun yb_arg_2 () s_req_5f_id)
+(declare-fun yb_arg_3 () s_ref)
+(declare-fun yb_arg_4 () s_node)
+(declare-fun yb_arg_5 () s_node)
+(declare-fun yb_arg_6 () s_ref)
+(declare-fun yb_arg_7 () s_node)
+(declare-fun yb_arg_8 () s_req_5f_id)
+(declare-fun yb_arg_9 () s_ref)
+(declare-fun yb_arg_10 () s_location)
+(declare-fun yb_arg_11 () s_req_5f_id)
+(declare-fun yb_arg_12 () s_ref)
+(declare-fun yb_arg_13 () s_location)
+(declare-fun yb_arg_14 () s_node)
+(declare-fun yb_arg_15 () s_req_5f_id)
+(declare-fun yb_arg_16 () s_ref)
+(declare-fun yb_arg_17 () s_node)
+(declare-fun yb_arg_18 () s_location)
+(declare-fun yb_arg_19 () s_req_5f_id)
+(declare-fun yb_arg_20 () s_ref)
+(declare-fun yb_arg_21 () s_node)
+(declare-fun yb_arg_22 () s_location)
+(declare-fun yb_arg_23 () s_req_5f_id)
+(declare-fun yb_arg_24 () s_ref)
+(declare-fun yb_arg_25 () s_node)
+(declare-fun yb_arg_26 () s_location)
+(declare-fun yb_arg_27 () s_req_5f_id)
+(declare-fun yb_arg_28 () s_ref)
+(declare-fun yb_arg_29 () s_node)
+(declare-fun yb_arg_30 () s_location)
+(declare-fun yb_arg_31 () s_req_5f_id)
+(declare-fun yb_arg_32 () s_location)
+(declare-fun yb_arg_33 () s_ref)
+(declare-fun yb_arg_34 () s_location)
+(declare-fun yb_arg_35 () s_ref)
+(declare-fun yb_arg_36 () s_node)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+(declare-fun yb_pick_8 () Bool)
+(declare-fun yb_pick_9 () Bool)
+(declare-fun yb_pick_10 () Bool)
+(declare-fun yb_pick_11 () Bool)
+(declare-fun yb_pick_12 () Bool)
+(declare-fun yb_pick_13 () Bool)
+(declare-fun yb_pick_14 () Bool)
+; source symbol: spec_ephemeral
+(define-fun link_0 () (Array s_ref (Array s_node Bool)) (! s_spec_5f_ephemeral :next s_spec_5f_ephemeral_next))
+; source symbol: spec_frozen
+(define-fun link_1 () (Array s_ref (Array s_node Bool)) (! s_spec_5f_frozen :next s_spec_5f_frozen_next))
+; source symbol: spec_persistent
+(define-fun link_2 () (Array s_ref (Array s_node Bool)) (! s_spec_5f_persistent :next s_spec_5f_persistent_next))
+; source symbol: spec_sync_in_progress
+(define-fun link_3 () Bool (! s_spec_5f_sync_5f_in_5f_progress :next s_spec_5f_sync_5f_in_5f_progress_next))
+; source symbol: disk_indirection_tables
+(define-fun link_4 () (Array s_location (Array s_ref (Array s_location Bool))) (! s_disk_5f_indirection_5f_tables :next s_disk_5f_indirection_5f_tables_next))
+; source symbol: disk_nodes
+(define-fun link_5 () (Array s_location (Array s_node Bool)) (! s_disk_5f_nodes :next s_disk_5f_nodes_next))
+; source symbol: disk_req_write_indirection_tables
+(define-fun link_6 () (Array s_req_5f_id (Array s_location Bool)) (! s_disk_5f_req_5f_write_5f_indirection_5f_tables :next s_disk_5f_req_5f_write_5f_indirection_5f_tables_next))
+; source symbol: disk_req_write_nodes
+(define-fun link_7 () (Array s_req_5f_id (Array s_location Bool)) (! s_disk_5f_req_5f_write_5f_nodes :next s_disk_5f_req_5f_write_5f_nodes_next))
+; source symbol: disk_req_read_nodes
+(define-fun link_8 () (Array s_req_5f_id (Array s_location Bool)) (! s_disk_5f_req_5f_read_5f_nodes :next s_disk_5f_req_5f_read_5f_nodes_next))
+; source symbol: cache
+(define-fun link_9 () (Array s_ref (Array s_node Bool)) (! s_cache :next s_cache_next))
+; source symbol: ephemeral_clean
+(define-fun link_10 () (Array s_ref (Array s_location Bool)) (! s_ephemeral_5f_clean :next s_ephemeral_5f_clean_next))
+; source symbol: ephemeral_dirty
+(define-fun link_11 () (Array s_ref Bool) (! s_ephemeral_5f_dirty :next s_ephemeral_5f_dirty_next))
+; source symbol: frozen_clean
+(define-fun link_12 () (Array s_ref (Array s_location Bool)) (! s_frozen_5f_clean :next s_frozen_5f_clean_next))
+; source symbol: frozen_dirty
+(define-fun link_13 () (Array s_ref Bool) (! s_frozen_5f_dirty :next s_frozen_5f_dirty_next))
+; source symbol: persistent
+(define-fun link_14 () (Array s_ref (Array s_location Bool)) (! s_persistent :next s_persistent_next))
+; source symbol: sync_in_progress
+(define-fun link_15 () Bool (! s_sync_5f_in_5f_progress :next s_sync_5f_in_5f_progress_next))
+; source symbol: persistent_indirection_table_loc
+(define-fun link_16 () s_location (! s_persistent_5f_indirection_5f_table_5f_loc :next s_persistent_5f_indirection_5f_table_5f_loc_next))
+; source symbol: frozen_indirection_table_loc
+(define-fun link_17 () s_location (! s_frozen_5f_indirection_5f_table_5f_loc :next s_frozen_5f_indirection_5f_table_5f_loc_next))
+; source symbol: frozen_indirection_table_loc_some
+(define-fun link_18 () Bool (! s_frozen_5f_indirection_5f_table_5f_loc_5f_some :next s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next))
+; source symbol: outstanding_indirection_table_write
+(define-fun link_19 () (Array s_req_5f_id Bool) (! s_outstanding_5f_indirection_5f_table_5f_write :next s_outstanding_5f_indirection_5f_table_5f_write_next))
+; source symbol: outstanding_block_writes
+(define-fun link_20 () (Array s_req_5f_id (Array s_ref (Array s_location Bool))) (! s_outstanding_5f_block_5f_writes :next s_outstanding_5f_block_5f_writes_next))
+; source symbol: outstanding_block_reads
+(define-fun link_21 () (Array s_req_5f_id (Array s_ref Bool)) (! s_outstanding_5f_block_5f_reads :next s_outstanding_5f_block_5f_reads_next))
+; action: freeze
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (forall ((q_34_s_I s_req_5f_id))
+        (not (select s_outstanding_5f_indirection_5f_table_5f_write q_34_s_I)))
+      (forall ((q_35_s_R s_ref) (q_36_s_L s_location))
+        (=
+          (select (select s_frozen_5f_clean_next q_35_s_R) q_36_s_L)
+          (select (select s_ephemeral_5f_clean q_35_s_R) q_36_s_L)))
+      (forall ((q_37_s_R s_ref))
+        (= (select s_frozen_5f_dirty_next q_37_s_R) (select s_ephemeral_5f_dirty q_37_s_R)))
+      s_sync_5f_in_5f_progress_next
+      (not s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next)
+      (forall ((q_38_s_R s_ref) (q_39_s_N s_node))
+        (=
+          (select (select s_spec_5f_frozen_next q_38_s_R) q_39_s_N)
+          (select (select s_spec_5f_ephemeral q_38_s_R) q_39_s_N)))
+      s_spec_5f_sync_5f_in_5f_progress_next)
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (= s_disk_5f_nodes_next s_disk_5f_nodes)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_write_5f_nodes_next s_disk_5f_req_5f_write_5f_nodes)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_cache_next s_cache)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_ephemeral_5f_dirty_next s_ephemeral_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_writes_next s_outstanding_5f_block_5f_writes)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: write_back_indirection_table_req
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      s_sync_5f_in_5f_progress
+      (forall ((q_70_s_R s_ref)) (not (select s_frozen_5f_dirty q_70_s_R)))
+      (not s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+      (not (= yb_arg_1 s_persistent_5f_indirection_5f_table_5f_loc))
+      (forall ((q_71_s_I s_req_5f_id) (q_72_s_R s_ref) (q_73_s_L s_location))
+        (not (select (select (select s_outstanding_5f_block_5f_writes q_71_s_I) q_72_s_R) q_73_s_L)))
+      (forall ((q_74_s_L s_location))
+        (not (select (select s_disk_5f_req_5f_write_5f_indirection_5f_tables yb_arg_0) q_74_s_L)))
+      (forall ((q_75_s_L1 s_location) (q_76_s_R s_ref) (q_77_s_L2 s_location))
+        (=
+          (select
+            (select (select s_disk_5f_indirection_5f_tables_next q_75_s_L1) q_76_s_R)
+            q_77_s_L2)
+          (or
+            (and
+              (not (= q_75_s_L1 yb_arg_1))
+              (select
+                (select (select s_disk_5f_indirection_5f_tables q_75_s_L1) q_76_s_R)
+                q_77_s_L2))
+            (and (= q_75_s_L1 yb_arg_1) (select (select s_frozen_5f_clean q_76_s_R) q_77_s_L2)))))
+      (=
+        s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+        (store
+          s_disk_5f_req_5f_write_5f_indirection_5f_tables
+          yb_arg_0
+          (store (select s_disk_5f_req_5f_write_5f_indirection_5f_tables yb_arg_0) yb_arg_1 true)))
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      (= s_frozen_5f_indirection_5f_table_5f_loc_next yb_arg_1)
+      (=
+        s_outstanding_5f_indirection_5f_table_5f_write_next
+        (store s_outstanding_5f_indirection_5f_table_5f_write yb_arg_0 true)))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_nodes_next s_disk_5f_nodes)
+    (= s_disk_5f_req_5f_write_5f_nodes_next s_disk_5f_req_5f_write_5f_nodes)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_cache_next s_cache)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_ephemeral_5f_dirty_next s_ephemeral_5f_dirty)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (= s_outstanding_5f_block_5f_writes_next s_outstanding_5f_block_5f_writes)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)))
+; action: write_back_indirection_table_resp
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some
+      (select s_outstanding_5f_indirection_5f_table_5f_write yb_arg_2)
+      (=
+        s_outstanding_5f_indirection_5f_table_5f_write_next
+        (store s_outstanding_5f_indirection_5f_table_5f_write yb_arg_2 false))
+      (select
+        (select s_disk_5f_req_5f_write_5f_indirection_5f_tables yb_arg_2)
+        s_frozen_5f_indirection_5f_table_5f_loc)
+      (forall ((q_110_s_I s_req_5f_id) (q_111_s_L s_location))
+        (=
+          (select (select s_disk_5f_req_5f_write_5f_indirection_5f_tables_next q_110_s_I) q_111_s_L)
+          (and
+            (select (select s_disk_5f_req_5f_write_5f_indirection_5f_tables q_110_s_I) q_111_s_L)
+            (not (= q_110_s_I yb_arg_2))
+            (not (= q_111_s_L s_frozen_5f_indirection_5f_table_5f_loc))))))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (= s_disk_5f_nodes_next s_disk_5f_nodes)
+    (= s_disk_5f_req_5f_write_5f_nodes_next s_disk_5f_req_5f_write_5f_nodes)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_cache_next s_cache)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_ephemeral_5f_dirty_next s_ephemeral_5f_dirty)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (= s_outstanding_5f_block_5f_writes_next s_outstanding_5f_block_5f_writes)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: cleanup
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and
+      s_sync_5f_in_5f_progress
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some
+      (forall ((q_142_s_I s_req_5f_id))
+        (not (select s_outstanding_5f_indirection_5f_table_5f_write q_142_s_I)))
+      (forall ((q_143_s_R s_ref) (q_144_s_L s_location))
+        (=
+          (select (select s_persistent_next q_143_s_R) q_144_s_L)
+          (select (select s_frozen_5f_clean q_143_s_R) q_144_s_L)))
+      (= s_persistent_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)
+      (not s_sync_5f_in_5f_progress_next)
+      (not s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next)
+      (forall ((q_145_s_R s_ref) (q_146_s_N s_node))
+        (=
+          (select (select s_spec_5f_persistent_next q_145_s_R) q_146_s_N)
+          (select (select s_spec_5f_frozen q_145_s_R) q_146_s_N)))
+      (not s_spec_5f_sync_5f_in_5f_progress_next))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (= s_disk_5f_nodes_next s_disk_5f_nodes)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_write_5f_nodes_next s_disk_5f_req_5f_write_5f_nodes)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_cache_next s_cache)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_ephemeral_5f_dirty_next s_ephemeral_5f_dirty)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_writes_next s_outstanding_5f_block_5f_writes)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: crash
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (forall ((q_176_s_X s_ref) (q_177_s_Y s_node))
+        (not (select (select s_cache_next q_176_s_X) q_177_s_Y)))
+      (forall ((q_178_s_R s_ref) (q_179_s_L s_location))
+        (=
+          (select (select s_ephemeral_5f_clean_next q_178_s_R) q_179_s_L)
+          (select
+            (select
+              (select s_disk_5f_indirection_5f_tables s_persistent_5f_indirection_5f_table_5f_loc)
+              q_178_s_R)
+            q_179_s_L)))
+      (forall ((q_180_s_R s_ref) (q_181_s_L s_location))
+        (=
+          (select (select s_persistent_next q_180_s_R) q_181_s_L)
+          (select
+            (select
+              (select s_disk_5f_indirection_5f_tables s_persistent_5f_indirection_5f_table_5f_loc)
+              q_180_s_R)
+            q_181_s_L)))
+      (forall ((q_182_s_R s_ref)) (not (select s_ephemeral_5f_dirty_next q_182_s_R)))
+      (not s_sync_5f_in_5f_progress_next)
+      (not s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next)
+      (forall ((q_183_s_I s_req_5f_id))
+        (not (select s_outstanding_5f_indirection_5f_table_5f_write_next q_183_s_I)))
+      (forall ((q_184_s_I s_req_5f_id) (q_185_s_R s_ref))
+        (not (select (select s_outstanding_5f_block_5f_reads_next q_184_s_I) q_185_s_R)))
+      (forall ((q_186_s_I s_req_5f_id) (q_187_s_R s_ref) (q_188_s_L s_location))
+        (not
+          (select
+            (select (select s_outstanding_5f_block_5f_writes_next q_186_s_I) q_187_s_R)
+            q_188_s_L)))
+      (forall ((q_189_s_L s_location) (q_190_s_R s_ref) (q_191_s_X s_location) (q_192_s_Y s_location))
+        (=>
+          (and
+            (select
+              (select (select s_disk_5f_indirection_5f_tables_next q_189_s_L) q_190_s_R)
+              q_191_s_X)
+            (select
+              (select (select s_disk_5f_indirection_5f_tables_next q_189_s_L) q_190_s_R)
+              q_192_s_Y))
+          (= q_191_s_X q_192_s_Y)))
+      (forall ((q_193_s_L1 s_location))
+        (=>
+          (forall ((q_194_s_I s_req_5f_id))
+            (not
+              (select (select s_disk_5f_req_5f_write_5f_indirection_5f_tables q_194_s_I) q_193_s_L1)))
+          (forall ((q_195_s_R s_ref) (q_196_s_L2 s_location))
+            (=
+              (select
+                (select (select s_disk_5f_indirection_5f_tables_next q_193_s_L1) q_195_s_R)
+                q_196_s_L2)
+              (select
+                (select (select s_disk_5f_indirection_5f_tables q_193_s_L1) q_195_s_R)
+                q_196_s_L2)))))
+      (forall ((q_197_s_I s_req_5f_id) (q_198_s_L s_location))
+        (not
+          (select (select s_disk_5f_req_5f_write_5f_indirection_5f_tables_next q_197_s_I) q_198_s_L)))
+      (forall ((q_199_s_L s_location) (q_200_s_N1 s_node) (q_201_s_N2 s_node))
+        (=>
+          (and
+            (select (select s_disk_5f_nodes_next q_199_s_L) q_200_s_N1)
+            (select (select s_disk_5f_nodes_next q_199_s_L) q_201_s_N2))
+          (= q_200_s_N1 q_201_s_N2)))
+      (forall ((q_202_s_L s_location))
+        (=>
+          (forall ((q_203_s_I s_req_5f_id))
+            (not (select (select s_disk_5f_req_5f_write_5f_nodes q_203_s_I) q_202_s_L)))
+          (forall ((q_204_s_N s_node))
+            (=
+              (select (select s_disk_5f_nodes_next q_202_s_L) q_204_s_N)
+              (select (select s_disk_5f_nodes q_202_s_L) q_204_s_N)))))
+      (forall ((q_205_s_I s_req_5f_id) (q_206_s_L s_location))
+        (not (select (select s_disk_5f_req_5f_write_5f_nodes_next q_205_s_I) q_206_s_L)))
+      (forall ((q_207_s_I s_req_5f_id) (q_208_s_L s_location))
+        (not (select (select s_disk_5f_req_5f_read_5f_nodes_next q_207_s_I) q_208_s_L)))
+      (forall ((q_209_s_R s_ref) (q_210_s_N s_node))
+        (=
+          (select (select s_spec_5f_ephemeral_next q_209_s_R) q_210_s_N)
+          (select (select s_spec_5f_persistent q_209_s_R) q_210_s_N)))
+      (not s_spec_5f_sync_5f_in_5f_progress_next))
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: write_node
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (and
+      (=> s_sync_5f_in_5f_progress (not (select s_frozen_5f_dirty yb_arg_3)))
+      (select (select s_cache yb_arg_3) yb_arg_5)
+      (forall ((q_221_s_R s_ref) (q_222_s_N s_node))
+        (=
+          (select (select s_cache_next q_221_s_R) q_222_s_N)
+          (or
+            (and (not (= q_221_s_R yb_arg_3)) (select (select s_cache q_221_s_R) q_222_s_N))
+            (and (= q_221_s_R yb_arg_3) (= q_222_s_N yb_arg_4)))))
+      (forall ((q_223_s_R s_ref) (q_224_s_L s_location))
+        (=
+          (select (select s_ephemeral_5f_clean_next q_223_s_R) q_224_s_L)
+          (and
+            (select (select s_ephemeral_5f_clean q_223_s_R) q_224_s_L)
+            (not (= q_223_s_R yb_arg_3)))))
+      (= s_ephemeral_5f_dirty_next (store s_ephemeral_5f_dirty yb_arg_3 true))
+      (forall ((q_226_s_R s_ref) (q_227_s_N s_node))
+        (=
+          (select (select s_spec_5f_ephemeral_next q_226_s_R) q_227_s_N)
+          (or
+            (and
+              (not (= q_226_s_R yb_arg_3))
+              (select (select s_spec_5f_ephemeral q_226_s_R) q_227_s_N))
+            (and (= q_226_s_R yb_arg_3) (= q_227_s_N yb_arg_4))))))
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (= s_disk_5f_nodes_next s_disk_5f_nodes)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_write_5f_nodes_next s_disk_5f_req_5f_write_5f_nodes)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_writes_next s_outstanding_5f_block_5f_writes)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: alloc
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (and
+      (forall ((q_256_s_N s_node)) (not (select (select s_cache yb_arg_6) q_256_s_N)))
+      (forall ((q_257_s_L s_location))
+        (not (select (select s_ephemeral_5f_clean yb_arg_6) q_257_s_L)))
+      (not (select s_ephemeral_5f_dirty yb_arg_6))
+      (forall ((q_258_s_L s_location))
+        (=>
+          s_sync_5f_in_5f_progress
+          (and
+            (not (select (select s_frozen_5f_clean yb_arg_6) q_258_s_L))
+            (not (select s_frozen_5f_dirty yb_arg_6)))))
+      (= s_cache_next (store s_cache yb_arg_6 (store (select s_cache yb_arg_6) yb_arg_7 true)))
+      (= s_ephemeral_5f_dirty_next (store s_ephemeral_5f_dirty yb_arg_6 true))
+      (forall ((q_262_s_R s_ref) (q_263_s_N s_node))
+        (=
+          (select (select s_spec_5f_ephemeral_next q_262_s_R) q_263_s_N)
+          (or
+            (and
+              (not (= q_262_s_R yb_arg_6))
+              (select (select s_spec_5f_ephemeral q_262_s_R) q_263_s_N))
+            (and (= q_262_s_R yb_arg_6) (= q_263_s_N yb_arg_7))))))
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (= s_disk_5f_nodes_next s_disk_5f_nodes)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_write_5f_nodes_next s_disk_5f_req_5f_write_5f_nodes)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_writes_next s_outstanding_5f_block_5f_writes)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: page_in_node_req
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (and
+      (select (select s_ephemeral_5f_clean yb_arg_9) yb_arg_10)
+      (forall ((q_295_s_N s_node)) (not (select (select s_cache yb_arg_9) q_295_s_N)))
+      (forall ((q_296_s_I s_req_5f_id))
+        (not (select (select s_outstanding_5f_block_5f_reads q_296_s_I) yb_arg_9)))
+      (forall ((q_297_s_I s_req_5f_id) (q_298_s_R s_ref))
+        (=
+          (select (select s_outstanding_5f_block_5f_reads_next q_297_s_I) q_298_s_R)
+          (or
+            (and
+              (not (= q_297_s_I yb_arg_8))
+              (select (select s_outstanding_5f_block_5f_reads q_297_s_I) q_298_s_R))
+            (and (= q_297_s_I yb_arg_8) (= q_298_s_R yb_arg_9)))))
+      (forall ((q_299_s_L s_location))
+        (not (select (select s_disk_5f_req_5f_read_5f_nodes yb_arg_8) q_299_s_L)))
+      (forall ((q_300_s_I s_req_5f_id) (q_301_s_L s_location))
+        (=
+          (select (select s_disk_5f_req_5f_read_5f_nodes_next q_300_s_I) q_301_s_L)
+          (or
+            (and
+              (not (= q_300_s_I yb_arg_8))
+              (select (select s_disk_5f_req_5f_read_5f_nodes q_300_s_I) q_301_s_L))
+            (and (= q_300_s_I yb_arg_8) (= q_301_s_L yb_arg_10))))))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (= s_disk_5f_nodes_next s_disk_5f_nodes)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_write_5f_nodes_next s_disk_5f_req_5f_write_5f_nodes)
+    (= s_cache_next s_cache)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_ephemeral_5f_dirty_next s_ephemeral_5f_dirty)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_writes_next s_outstanding_5f_block_5f_writes)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: page_in_node_resp
+(define-fun .yb_pick_8 () Bool (! yb_pick_8 :action 0))
+(define-fun action_8 () Bool
+  (and
+    (and
+      (select (select s_outstanding_5f_block_5f_reads yb_arg_11) yb_arg_12)
+      (select (select s_disk_5f_req_5f_read_5f_nodes yb_arg_11) yb_arg_13)
+      (= s_cache_next (store s_cache yb_arg_12 (store (select s_cache yb_arg_12) yb_arg_14 true)))
+      (forall ((q_337_s_I s_req_5f_id) (q_338_s_R s_ref))
+        (=
+          (select (select s_outstanding_5f_block_5f_reads_next q_337_s_I) q_338_s_R)
+          (and
+            (select (select s_outstanding_5f_block_5f_reads q_337_s_I) q_338_s_R)
+            (not (= q_337_s_I yb_arg_11)))))
+      (select (select s_disk_5f_req_5f_read_5f_nodes yb_arg_11) yb_arg_13)
+      (select (select s_disk_5f_nodes yb_arg_13) yb_arg_14)
+      (forall ((q_339_s_I s_req_5f_id) (q_340_s_L s_location))
+        (=
+          (select (select s_disk_5f_req_5f_read_5f_nodes_next q_339_s_I) q_340_s_L)
+          (and
+            (not (= q_339_s_I yb_arg_11))
+            (select (select s_disk_5f_req_5f_read_5f_nodes q_339_s_I) q_340_s_L)))))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (= s_disk_5f_nodes_next s_disk_5f_nodes)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_write_5f_nodes_next s_disk_5f_req_5f_write_5f_nodes)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_ephemeral_5f_dirty_next s_ephemeral_5f_dirty)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_writes_next s_outstanding_5f_block_5f_writes)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: write_back_node_req_00
+(define-fun .yb_pick_9 () Bool (! yb_pick_9 :action 0))
+(define-fun action_9 () Bool
+  (and
+    (forall ((q_372_s_L s_location))
+      (and
+        (forall ((q_373_s_R s_ref))
+          (and
+            (not (select (select s_persistent q_373_s_R) yb_arg_18))
+            (not (select (select s_ephemeral_5f_clean q_373_s_R) yb_arg_18))
+            (not (select (select s_frozen_5f_clean q_373_s_R) yb_arg_18))))
+        (forall ((q_374_s_R s_ref))
+          (not
+            (select
+              (select (select s_outstanding_5f_block_5f_writes yb_arg_15) q_374_s_R)
+              q_372_s_L)))
+        (select (select s_cache yb_arg_16) yb_arg_17)
+        (forall ((q_375_s_L s_location))
+          (not (select (select s_disk_5f_req_5f_write_5f_nodes yb_arg_15) q_375_s_L)))
+        (forall ((q_376_s_L s_location) (q_377_s_N s_node))
+          (=
+            (select (select s_disk_5f_nodes_next q_376_s_L) q_377_s_N)
+            (or
+              (and
+                (not (= q_376_s_L yb_arg_18))
+                (select (select s_disk_5f_nodes q_376_s_L) q_377_s_N))
+              (and (= q_376_s_L yb_arg_18) (= q_377_s_N yb_arg_17)))))
+        (forall ((q_378_s_I s_req_5f_id) (q_379_s_L s_location))
+          (=
+            (select (select s_disk_5f_req_5f_write_5f_nodes_next q_378_s_I) q_379_s_L)
+            (or
+              (select (select s_disk_5f_req_5f_write_5f_nodes q_378_s_I) q_379_s_L)
+              (and (= q_378_s_I yb_arg_15) (= q_379_s_L yb_arg_18)))))
+        (select s_ephemeral_5f_dirty yb_arg_16)
+        (forall ((q_380_s_R s_ref))
+          (=
+            (select s_ephemeral_5f_dirty_next q_380_s_R)
+            (and (select s_ephemeral_5f_dirty q_380_s_R) (not (= q_380_s_R yb_arg_16)))))
+        (forall ((q_381_s_R s_ref) (q_382_s_L s_location))
+          (=
+            (select (select s_ephemeral_5f_clean_next q_381_s_R) q_382_s_L)
+            (or
+              (and
+                (not (= q_381_s_R yb_arg_16))
+                (select (select s_ephemeral_5f_clean q_381_s_R) q_382_s_L))
+              (and (= q_381_s_R yb_arg_16) (= q_382_s_L yb_arg_18)))))
+        (and s_sync_5f_in_5f_progress (select s_frozen_5f_dirty yb_arg_16))
+        (forall ((q_383_s_R s_ref))
+          (=
+            (select s_frozen_5f_dirty_next q_383_s_R)
+            (and (select s_frozen_5f_dirty q_383_s_R) (not (= q_383_s_R yb_arg_16)))))
+        (forall ((q_384_s_R s_ref) (q_385_s_L s_location))
+          (=
+            (select (select s_frozen_5f_clean_next q_384_s_R) q_385_s_L)
+            (or
+              (and
+                (not (= q_384_s_R yb_arg_16))
+                (select (select s_frozen_5f_clean q_384_s_R) q_385_s_L))
+              (and (= q_384_s_R yb_arg_16) (= q_385_s_L yb_arg_18)))))
+        (forall ((q_386_s_I s_req_5f_id) (q_387_s_R s_ref) (q_388_s_L s_location))
+          (=
+            (select
+              (select (select s_outstanding_5f_block_5f_writes_next q_386_s_I) q_387_s_R)
+              q_388_s_L)
+            (or
+              (select
+                (select (select s_outstanding_5f_block_5f_writes q_386_s_I) q_387_s_R)
+                q_388_s_L)
+              (and (= q_386_s_I yb_arg_15) (= q_387_s_R yb_arg_16) (= q_388_s_L yb_arg_18)))))))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_cache_next s_cache)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: write_back_node_req_01
+(define-fun .yb_pick_10 () Bool (! yb_pick_10 :action 0))
+(define-fun action_10 () Bool
+  (and
+    (forall ((q_413_s_L s_location))
+      (and
+        (forall ((q_414_s_R s_ref))
+          (and
+            (not (select (select s_persistent q_414_s_R) yb_arg_22))
+            (not (select (select s_ephemeral_5f_clean q_414_s_R) yb_arg_22))
+            (not (select (select s_frozen_5f_clean q_414_s_R) yb_arg_22))))
+        (forall ((q_415_s_R s_ref))
+          (not
+            (select
+              (select (select s_outstanding_5f_block_5f_writes yb_arg_19) q_415_s_R)
+              q_413_s_L)))
+        (select (select s_cache yb_arg_20) yb_arg_21)
+        (forall ((q_416_s_L s_location))
+          (not (select (select s_disk_5f_req_5f_write_5f_nodes yb_arg_19) q_416_s_L)))
+        (forall ((q_417_s_L s_location) (q_418_s_N s_node))
+          (=
+            (select (select s_disk_5f_nodes_next q_417_s_L) q_418_s_N)
+            (or
+              (and
+                (not (= q_417_s_L yb_arg_22))
+                (select (select s_disk_5f_nodes q_417_s_L) q_418_s_N))
+              (and (= q_417_s_L yb_arg_22) (= q_418_s_N yb_arg_21)))))
+        (forall ((q_419_s_I s_req_5f_id) (q_420_s_L s_location))
+          (=
+            (select (select s_disk_5f_req_5f_write_5f_nodes_next q_419_s_I) q_420_s_L)
+            (or
+              (select (select s_disk_5f_req_5f_write_5f_nodes q_419_s_I) q_420_s_L)
+              (and (= q_419_s_I yb_arg_19) (= q_420_s_L yb_arg_22)))))
+        (select s_ephemeral_5f_dirty yb_arg_20)
+        (forall ((q_421_s_R s_ref))
+          (=
+            (select s_ephemeral_5f_dirty_next q_421_s_R)
+            (and (select s_ephemeral_5f_dirty q_421_s_R) (not (= q_421_s_R yb_arg_20)))))
+        (forall ((q_422_s_R s_ref) (q_423_s_L s_location))
+          (=
+            (select (select s_ephemeral_5f_clean_next q_422_s_R) q_423_s_L)
+            (or
+              (and
+                (not (= q_422_s_R yb_arg_20))
+                (select (select s_ephemeral_5f_clean q_422_s_R) q_423_s_L))
+              (and (= q_422_s_R yb_arg_20) (= q_423_s_L yb_arg_22)))))
+        (not (and s_sync_5f_in_5f_progress (select s_frozen_5f_dirty yb_arg_20)))
+        (forall ((q_424_s_I s_req_5f_id) (q_425_s_R s_ref) (q_426_s_L s_location))
+          (=
+            (select
+              (select (select s_outstanding_5f_block_5f_writes_next q_424_s_I) q_425_s_R)
+              q_426_s_L)
+            (or
+              (select
+                (select (select s_outstanding_5f_block_5f_writes q_424_s_I) q_425_s_R)
+                q_426_s_L)
+              (and (= q_424_s_I yb_arg_19) (= q_425_s_R yb_arg_20) (= q_426_s_L yb_arg_22)))))))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_cache_next s_cache)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: write_back_node_req_10
+(define-fun .yb_pick_11 () Bool (! yb_pick_11 :action 0))
+(define-fun action_11 () Bool
+  (and
+    (forall ((q_454_s_L s_location))
+      (and
+        (forall ((q_455_s_R s_ref))
+          (and
+            (not (select (select s_persistent q_455_s_R) yb_arg_26))
+            (not (select (select s_ephemeral_5f_clean q_455_s_R) yb_arg_26))
+            (not (select (select s_frozen_5f_clean q_455_s_R) yb_arg_26))))
+        (forall ((q_456_s_R s_ref))
+          (not
+            (select
+              (select (select s_outstanding_5f_block_5f_writes yb_arg_23) q_456_s_R)
+              q_454_s_L)))
+        (select (select s_cache yb_arg_24) yb_arg_25)
+        (forall ((q_457_s_L s_location))
+          (not (select (select s_disk_5f_req_5f_write_5f_nodes yb_arg_23) q_457_s_L)))
+        (forall ((q_458_s_L s_location) (q_459_s_N s_node))
+          (=
+            (select (select s_disk_5f_nodes_next q_458_s_L) q_459_s_N)
+            (or
+              (and
+                (not (= q_458_s_L yb_arg_26))
+                (select (select s_disk_5f_nodes q_458_s_L) q_459_s_N))
+              (and (= q_458_s_L yb_arg_26) (= q_459_s_N yb_arg_25)))))
+        (forall ((q_460_s_I s_req_5f_id) (q_461_s_L s_location))
+          (=
+            (select (select s_disk_5f_req_5f_write_5f_nodes_next q_460_s_I) q_461_s_L)
+            (or
+              (select (select s_disk_5f_req_5f_write_5f_nodes q_460_s_I) q_461_s_L)
+              (and (= q_460_s_I yb_arg_23) (= q_461_s_L yb_arg_26)))))
+        (not (select s_ephemeral_5f_dirty yb_arg_24))
+        (and s_sync_5f_in_5f_progress (select s_frozen_5f_dirty yb_arg_24))
+        (forall ((q_462_s_R s_ref))
+          (=
+            (select s_frozen_5f_dirty_next q_462_s_R)
+            (and (select s_frozen_5f_dirty q_462_s_R) (not (= q_462_s_R yb_arg_24)))))
+        (forall ((q_463_s_R s_ref) (q_464_s_L s_location))
+          (=
+            (select (select s_frozen_5f_clean_next q_463_s_R) q_464_s_L)
+            (or
+              (and
+                (not (= q_463_s_R yb_arg_24))
+                (select (select s_frozen_5f_clean q_463_s_R) q_464_s_L))
+              (and (= q_463_s_R yb_arg_24) (= q_464_s_L yb_arg_26)))))
+        (forall ((q_465_s_I s_req_5f_id) (q_466_s_R s_ref) (q_467_s_L s_location))
+          (=
+            (select
+              (select (select s_outstanding_5f_block_5f_writes_next q_465_s_I) q_466_s_R)
+              q_467_s_L)
+            (or
+              (select
+                (select (select s_outstanding_5f_block_5f_writes q_465_s_I) q_466_s_R)
+                q_467_s_L)
+              (and (= q_465_s_I yb_arg_23) (= q_466_s_R yb_arg_24) (= q_467_s_L yb_arg_26)))))))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_cache_next s_cache)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_ephemeral_5f_dirty_next s_ephemeral_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: write_back_node_req_11
+(define-fun .yb_pick_12 () Bool (! yb_pick_12 :action 0))
+(define-fun action_12 () Bool
+  (and
+    (forall ((q_495_s_L s_location))
+      (and
+        (forall ((q_496_s_R s_ref))
+          (and
+            (not (select (select s_persistent q_496_s_R) yb_arg_30))
+            (not (select (select s_ephemeral_5f_clean q_496_s_R) yb_arg_30))
+            (not (select (select s_frozen_5f_clean q_496_s_R) yb_arg_30))))
+        (forall ((q_497_s_R s_ref))
+          (not
+            (select
+              (select (select s_outstanding_5f_block_5f_writes yb_arg_27) q_497_s_R)
+              q_495_s_L)))
+        (select (select s_cache yb_arg_28) yb_arg_29)
+        (forall ((q_498_s_L s_location))
+          (not (select (select s_disk_5f_req_5f_write_5f_nodes yb_arg_27) q_498_s_L)))
+        (forall ((q_499_s_L s_location) (q_500_s_N s_node))
+          (=
+            (select (select s_disk_5f_nodes_next q_499_s_L) q_500_s_N)
+            (or
+              (and
+                (not (= q_499_s_L yb_arg_30))
+                (select (select s_disk_5f_nodes q_499_s_L) q_500_s_N))
+              (and (= q_499_s_L yb_arg_30) (= q_500_s_N yb_arg_29)))))
+        (forall ((q_501_s_I s_req_5f_id) (q_502_s_L s_location))
+          (=
+            (select (select s_disk_5f_req_5f_write_5f_nodes_next q_501_s_I) q_502_s_L)
+            (or
+              (select (select s_disk_5f_req_5f_write_5f_nodes q_501_s_I) q_502_s_L)
+              (and (= q_501_s_I yb_arg_27) (= q_502_s_L yb_arg_30)))))
+        (not (select s_ephemeral_5f_dirty yb_arg_28))
+        (not (and s_sync_5f_in_5f_progress (select s_frozen_5f_dirty yb_arg_28)))
+        (forall ((q_503_s_I s_req_5f_id) (q_504_s_R s_ref) (q_505_s_L s_location))
+          (=
+            (select
+              (select (select s_outstanding_5f_block_5f_writes_next q_503_s_I) q_504_s_R)
+              q_505_s_L)
+            (or
+              (select
+                (select (select s_outstanding_5f_block_5f_writes q_503_s_I) q_504_s_R)
+                q_505_s_L)
+              (and (= q_503_s_I yb_arg_27) (= q_504_s_R yb_arg_28) (= q_505_s_L yb_arg_30)))))))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_cache_next s_cache)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_ephemeral_5f_dirty_next s_ephemeral_5f_dirty)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: write_back_node_resp
+(define-fun .yb_pick_13 () Bool (! yb_pick_13 :action 0))
+(define-fun action_13 () Bool
+  (and
+    (and
+      (select (select (select s_outstanding_5f_block_5f_writes yb_arg_31) yb_arg_33) yb_arg_34)
+      (select (select s_disk_5f_req_5f_write_5f_nodes yb_arg_31) yb_arg_32)
+      (forall ((q_536_s_I s_req_5f_id) (q_537_s_L s_location))
+        (=
+          (select (select s_disk_5f_req_5f_write_5f_nodes_next q_536_s_I) q_537_s_L)
+          (and
+            (select (select s_disk_5f_req_5f_write_5f_nodes q_536_s_I) q_537_s_L)
+            (or (not (= q_536_s_I yb_arg_31)) (not (= q_537_s_L yb_arg_32))))))
+      (forall ((q_538_s_I s_req_5f_id) (q_539_s_R s_ref) (q_540_s_L s_location))
+        (=
+          (select
+            (select (select s_outstanding_5f_block_5f_writes_next q_538_s_I) q_539_s_R)
+            q_540_s_L)
+          (and
+            (select
+              (select (select s_outstanding_5f_block_5f_writes q_538_s_I) q_539_s_R)
+              q_540_s_L)
+            (not (= q_538_s_I yb_arg_31))))))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (= s_disk_5f_nodes_next s_disk_5f_nodes)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_cache_next s_cache)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_ephemeral_5f_dirty_next s_ephemeral_5f_dirty)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+; action: evict
+(define-fun .yb_pick_14 () Bool (! yb_pick_14 :action 0))
+(define-fun action_14 () Bool
+  (and
+    (and
+      (select (select s_cache yb_arg_35) yb_arg_36)
+      (not (select s_ephemeral_5f_dirty yb_arg_35))
+      (forall ((q_571_s_R s_ref) (q_572_s_N s_node))
+        (=
+          (select (select s_cache_next q_571_s_R) q_572_s_N)
+          (and (select (select s_cache q_571_s_R) q_572_s_N) (not (= q_571_s_R yb_arg_35))))))
+    (= s_spec_5f_ephemeral_next s_spec_5f_ephemeral)
+    (= s_spec_5f_frozen_next s_spec_5f_frozen)
+    (= s_spec_5f_persistent_next s_spec_5f_persistent)
+    (= s_spec_5f_sync_5f_in_5f_progress_next s_spec_5f_sync_5f_in_5f_progress)
+    (= s_disk_5f_indirection_5f_tables_next s_disk_5f_indirection_5f_tables)
+    (= s_disk_5f_nodes_next s_disk_5f_nodes)
+    (=
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables_next
+      s_disk_5f_req_5f_write_5f_indirection_5f_tables)
+    (= s_disk_5f_req_5f_write_5f_nodes_next s_disk_5f_req_5f_write_5f_nodes)
+    (= s_disk_5f_req_5f_read_5f_nodes_next s_disk_5f_req_5f_read_5f_nodes)
+    (= s_ephemeral_5f_clean_next s_ephemeral_5f_clean)
+    (= s_ephemeral_5f_dirty_next s_ephemeral_5f_dirty)
+    (= s_frozen_5f_clean_next s_frozen_5f_clean)
+    (= s_frozen_5f_dirty_next s_frozen_5f_dirty)
+    (= s_persistent_next s_persistent)
+    (= s_sync_5f_in_5f_progress_next s_sync_5f_in_5f_progress)
+    (=
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some_next
+      s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+    (=
+      s_outstanding_5f_indirection_5f_table_5f_write_next
+      s_outstanding_5f_indirection_5f_table_5f_write)
+    (= s_outstanding_5f_block_5f_writes_next s_outstanding_5f_block_5f_writes)
+    (= s_outstanding_5f_block_5f_reads_next s_outstanding_5f_block_5f_reads)
+    (= s_persistent_5f_indirection_5f_table_5f_loc_next s_persistent_5f_indirection_5f_table_5f_loc)
+    (= s_frozen_5f_indirection_5f_table_5f_loc_next s_frozen_5f_indirection_5f_table_5f_loc)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_R s_ref) (q_2_s_N s_node))
+        (not (select (select s_spec_5f_ephemeral q_1_s_R) q_2_s_N)))
+      (forall ((q_3_s_R s_ref) (q_4_s_N s_node))
+        (not (select (select s_spec_5f_frozen q_3_s_R) q_4_s_N)))
+      (forall ((q_5_s_R s_ref) (q_6_s_N s_node))
+        (not (select (select s_spec_5f_persistent q_5_s_R) q_6_s_N)))
+      (not s_spec_5f_sync_5f_in_5f_progress)
+      (forall ((q_7_s_L s_location) (q_8_s_N s_node))
+        (not (select (select s_disk_5f_nodes q_7_s_L) q_8_s_N)))
+      (forall ((q_9_s_L1 s_location) (q_10_s_R s_ref) (q_11_s_L2 s_location))
+        (not (select (select (select s_disk_5f_indirection_5f_tables q_9_s_L1) q_10_s_R) q_11_s_L2)))
+      (forall ((q_12_s_I s_req_5f_id) (q_13_s_L s_location))
+        (not (select (select s_disk_5f_req_5f_write_5f_indirection_5f_tables q_12_s_I) q_13_s_L)))
+      (forall ((q_14_s_I s_req_5f_id) (q_15_s_L s_location))
+        (not (select (select s_disk_5f_req_5f_write_5f_nodes q_14_s_I) q_15_s_L)))
+      (forall ((q_16_s_I s_req_5f_id) (q_17_s_L s_location))
+        (not (select (select s_disk_5f_req_5f_read_5f_nodes q_16_s_I) q_17_s_L)))
+      (forall ((q_18_s_R s_ref) (q_19_s_N s_node))
+        (not (select (select s_cache q_18_s_R) q_19_s_N)))
+      (forall ((q_20_s_R s_ref) (q_21_s_L s_location))
+        (not (select (select s_ephemeral_5f_clean q_20_s_R) q_21_s_L)))
+      (forall ((q_22_s_R s_ref)) (not (select s_ephemeral_5f_dirty q_22_s_R)))
+      (forall ((q_23_s_R s_ref) (q_24_s_L s_location))
+        (not (select (select s_persistent q_23_s_R) q_24_s_L)))
+      (forall ((q_25_s_R s_ref)) (not (select s_frozen_5f_dirty q_25_s_R)))
+      (forall ((q_26_s_R s_ref) (q_27_s_L s_location))
+        (not (select (select s_frozen_5f_clean q_26_s_R) q_27_s_L)))
+      (not s_frozen_5f_indirection_5f_table_5f_loc_5f_some)
+      (forall ((q_28_s_I s_req_5f_id))
+        (not (select s_outstanding_5f_indirection_5f_table_5f_write q_28_s_I)))
+      (forall ((q_29_s_I s_req_5f_id) (q_30_s_R s_ref) (q_31_s_L s_location))
+        (not (select (select (select s_outstanding_5f_block_5f_writes q_29_s_I) q_30_s_R) q_31_s_L)))
+      (forall ((q_32_s_I s_req_5f_id) (q_33_s_R s_ref))
+        (not (select (select s_outstanding_5f_block_5f_reads q_32_s_I) q_33_s_R)))
+      (not s_sync_5f_in_5f_progress))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (=> yb_pick_0 action_0)
+      (=> yb_pick_1 action_1)
+      (=> yb_pick_2 action_2)
+      (=> yb_pick_3 action_3)
+      (=> yb_pick_4 action_4)
+      (=> yb_pick_5 action_5)
+      (=> yb_pick_6 action_6)
+      (=> yb_pick_7 action_7)
+      (=> yb_pick_8 action_8)
+      (=> yb_pick_9 action_9)
+      (=> yb_pick_10 action_10)
+      (=> yb_pick_11 action_11)
+      (=> yb_pick_12 action_12)
+      (=> yb_pick_13 action_13)
+      (=> yb_pick_14 action_14)
+      (or
+        yb_pick_0
+        yb_pick_1
+        yb_pick_2
+        yb_pick_3
+        yb_pick_4
+        yb_pick_5
+        yb_pick_6
+        yb_pick_7
+        yb_pick_8
+        yb_pick_9
+        yb_pick_10
+        yb_pick_11
+        yb_pick_12
+        yb_pick_13
+        yb_pick_14)
+      (not
+        (and
+          (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)
+          (or yb_pick_7 yb_pick_8 yb_pick_9 yb_pick_10 yb_pick_11 yb_pick_12 yb_pick_13 yb_pick_14)))
+      (not (and (or yb_pick_0 yb_pick_1 yb_pick_2) (or yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)))
+      (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+      (not (and yb_pick_1 yb_pick_2))
+      (not (and (or yb_pick_3 yb_pick_4) (or yb_pick_5 yb_pick_6)))
+      (not (and yb_pick_3 yb_pick_4))
+      (not (and yb_pick_5 yb_pick_6))
+      (not
+        (and
+          (or yb_pick_7 yb_pick_8 yb_pick_9 yb_pick_10)
+          (or yb_pick_11 yb_pick_12 yb_pick_13 yb_pick_14)))
+      (not (and (or yb_pick_7 yb_pick_8) (or yb_pick_9 yb_pick_10)))
+      (not (and yb_pick_7 yb_pick_8))
+      (not (and yb_pick_9 yb_pick_10))
+      (not (and (or yb_pick_11 yb_pick_12) (or yb_pick_13 yb_pick_14)))
+      (not (and yb_pick_11 yb_pick_12))
+      (not (and yb_pick_13 yb_pick_14)))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_604_s_R s_ref))
+        (=>
+          (and
+            (forall ((q_605_s_N s_node)) (not (select (select s_cache q_604_s_R) q_605_s_N)))
+            (forall ((q_606_s_L s_location))
+              (not (select (select s_ephemeral_5f_clean q_604_s_R) q_606_s_L))))
+          (forall ((q_607_s_N s_node))
+            (not (select (select s_spec_5f_ephemeral q_604_s_R) q_607_s_N)))))
+      (=>
+        (and
+          s_sync_5f_in_5f_progress
+          s_frozen_5f_indirection_5f_table_5f_loc_5f_some
+          (forall ((q_608_s_I s_req_5f_id))
+            (not (select s_outstanding_5f_indirection_5f_table_5f_write q_608_s_I))))
+        s_spec_5f_sync_5f_in_5f_progress)
+      (forall ((q_609_s_R s_ref) (q_610_s_N s_node))
+        (=>
+          (select (select s_cache q_609_s_R) q_610_s_N)
+          (select (select s_spec_5f_ephemeral q_609_s_R) q_610_s_N))))
+    :invar-property
+    0))

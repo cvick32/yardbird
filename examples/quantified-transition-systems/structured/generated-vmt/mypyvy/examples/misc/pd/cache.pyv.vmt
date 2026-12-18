@@ -1,0 +1,690 @@
+; Generated offline from mypyvy/examples/misc/pd/cache.pyv
+; Source SHA-256: a42f36e0994c92c38e1d2773ec587bab5846ad60caa7b05b489cf9ed62b67206
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_address 0)
+(declare-sort s_value 0)
+(declare-sort s_core 0)
+(declare-fun s_memory () (Array s_address s_value))
+(declare-fun s_memory_next () (Array s_address s_value))
+(declare-fun s_cache () (Array s_core (Array s_address s_value)))
+(declare-fun s_cache_next () (Array s_core (Array s_address s_value)))
+(declare-fun s_modified () (Array s_core (Array s_address Bool)))
+(declare-fun s_modified_next () (Array s_core (Array s_address Bool)))
+(declare-fun s_exclusive () (Array s_core (Array s_address Bool)))
+(declare-fun s_exclusive_next () (Array s_core (Array s_address Bool)))
+(declare-fun s_shared () (Array s_core (Array s_address Bool)))
+(declare-fun s_shared_next () (Array s_core (Array s_address Bool)))
+(declare-fun s_invalid () (Array s_core (Array s_address Bool)))
+(declare-fun s_invalid_next () (Array s_core (Array s_address Bool)))
+(declare-fun s_proc_5f_read () (Array s_core (Array s_address Bool)))
+(declare-fun s_proc_5f_read_next () (Array s_core (Array s_address Bool)))
+(declare-fun s_proc_5f_write () (Array s_core (Array s_address (Array s_value Bool))))
+(declare-fun s_proc_5f_write_next () (Array s_core (Array s_address (Array s_value Bool))))
+(declare-fun s_bus_5f_in_5f_use () Bool)
+(declare-fun s_bus_5f_in_5f_use_next () Bool)
+(declare-fun s_bus_5f_read () (Array s_core (Array s_address Bool)))
+(declare-fun s_bus_5f_read_next () (Array s_core (Array s_address Bool)))
+(declare-fun s_bus_5f_read_5f_for_5f_ownership () (Array s_core (Array s_address Bool)))
+(declare-fun s_bus_5f_read_5f_for_5f_ownership_next () (Array s_core (Array s_address Bool)))
+(declare-fun s_bus_5f_upgrade () (Array s_core (Array s_address Bool)))
+(declare-fun s_bus_5f_upgrade_next () (Array s_core (Array s_address Bool)))
+(declare-fun s_bus_5f_transfer () (Array s_value Bool))
+(declare-fun s_bus_5f_transfer_next () (Array s_value Bool))
+(declare-fun yb_arg_0 () s_core)
+(declare-fun yb_arg_1 () s_address)
+(declare-fun yb_arg_2 () s_core)
+(declare-fun yb_arg_3 () s_address)
+(declare-fun yb_arg_4 () s_core)
+(declare-fun yb_arg_5 () s_address)
+(declare-fun yb_arg_6 () s_value)
+(declare-fun yb_arg_7 () s_core)
+(declare-fun yb_arg_8 () s_address)
+(declare-fun yb_arg_9 () s_value)
+(declare-fun yb_arg_10 () s_core)
+(declare-fun yb_arg_11 () s_address)
+(declare-fun yb_arg_12 () s_value)
+(declare-fun yb_arg_13 () s_core)
+(declare-fun yb_arg_14 () s_address)
+(declare-fun yb_arg_15 () s_value)
+(declare-fun yb_arg_16 () s_core)
+(declare-fun yb_arg_17 () s_address)
+(declare-fun yb_arg_18 () s_core)
+(declare-fun yb_arg_19 () s_address)
+(declare-fun yb_arg_20 () s_value)
+(declare-fun yb_arg_21 () s_core)
+(declare-fun yb_arg_22 () s_address)
+(declare-fun yb_arg_23 () s_value)
+(declare-fun yb_arg_24 () s_core)
+(declare-fun yb_arg_25 () s_address)
+(declare-fun yb_arg_26 () s_value)
+(declare-fun yb_arg_27 () s_core)
+(declare-fun yb_arg_28 () s_address)
+(declare-fun yb_arg_29 () s_value)
+(declare-fun yb_arg_30 () s_core)
+(declare-fun yb_arg_31 () s_address)
+(declare-fun yb_arg_32 () s_core)
+(declare-fun yb_arg_33 () s_address)
+(declare-fun yb_arg_34 () s_value)
+(declare-fun yb_arg_35 () s_core)
+(declare-fun yb_arg_36 () s_address)
+(declare-fun yb_arg_37 () s_core)
+(declare-fun yb_arg_38 () s_address)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+(declare-fun yb_pick_8 () Bool)
+(declare-fun yb_pick_9 () Bool)
+(declare-fun yb_pick_10 () Bool)
+(declare-fun yb_pick_11 () Bool)
+(declare-fun yb_pick_12 () Bool)
+(declare-fun yb_pick_13 () Bool)
+(declare-fun yb_pick_14 () Bool)
+; source symbol: memory
+(define-fun link_0 () (Array s_address s_value) (! s_memory :next s_memory_next))
+; source symbol: cache
+(define-fun link_1 () (Array s_core (Array s_address s_value)) (! s_cache :next s_cache_next))
+; source symbol: modified
+(define-fun link_2 () (Array s_core (Array s_address Bool)) (! s_modified :next s_modified_next))
+; source symbol: exclusive
+(define-fun link_3 () (Array s_core (Array s_address Bool)) (! s_exclusive :next s_exclusive_next))
+; source symbol: shared
+(define-fun link_4 () (Array s_core (Array s_address Bool)) (! s_shared :next s_shared_next))
+; source symbol: invalid
+(define-fun link_5 () (Array s_core (Array s_address Bool)) (! s_invalid :next s_invalid_next))
+; source symbol: proc_read
+(define-fun link_6 () (Array s_core (Array s_address Bool)) (! s_proc_5f_read :next s_proc_5f_read_next))
+; source symbol: proc_write
+(define-fun link_7 () (Array s_core (Array s_address (Array s_value Bool))) (! s_proc_5f_write :next s_proc_5f_write_next))
+; source symbol: bus_in_use
+(define-fun link_8 () Bool (! s_bus_5f_in_5f_use :next s_bus_5f_in_5f_use_next))
+; source symbol: bus_read
+(define-fun link_9 () (Array s_core (Array s_address Bool)) (! s_bus_5f_read :next s_bus_5f_read_next))
+; source symbol: bus_read_for_ownership
+(define-fun link_10 () (Array s_core (Array s_address Bool)) (! s_bus_5f_read_5f_for_5f_ownership :next s_bus_5f_read_5f_for_5f_ownership_next))
+; source symbol: bus_upgrade
+(define-fun link_11 () (Array s_core (Array s_address Bool)) (! s_bus_5f_upgrade :next s_bus_5f_upgrade_next))
+; source symbol: bus_transfer
+(define-fun link_12 () (Array s_value Bool) (! s_bus_5f_transfer :next s_bus_5f_transfer_next))
+; action: issue_proc_read_invalid
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (select (select s_invalid yb_arg_0) yb_arg_1)
+      (not s_bus_5f_in_5f_use)
+      s_bus_5f_in_5f_use_next
+      (=
+        s_proc_5f_read_next
+        (store s_proc_5f_read yb_arg_0 (store (select s_proc_5f_read yb_arg_0) yb_arg_1 true)))
+      (forall ((q_25_s_C s_core) (q_26_s_A s_address))
+        (=
+          (select (select s_bus_5f_read_next q_25_s_C) q_26_s_A)
+          (or
+            (select (select s_bus_5f_read q_25_s_C) q_26_s_A)
+            (and (not (= q_25_s_C yb_arg_0)) (= q_26_s_A yb_arg_1))))))
+    (= s_modified_next s_modified)
+    (= s_exclusive_next s_exclusive)
+    (= s_shared_next s_shared)
+    (= s_invalid_next s_invalid)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_memory_next s_memory)
+    (= s_cache_next s_cache)))
+; action: do_bus_read_invalid
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (select (select s_bus_5f_read yb_arg_2) yb_arg_3)
+      (select (select s_invalid yb_arg_2) yb_arg_3)
+      (=
+        s_bus_5f_read_next
+        (store s_bus_5f_read yb_arg_2 (store (select s_bus_5f_read yb_arg_2) yb_arg_3 false))))
+    (= s_modified_next s_modified)
+    (= s_exclusive_next s_exclusive)
+    (= s_shared_next s_shared)
+    (= s_invalid_next s_invalid)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_in_5f_use_next s_bus_5f_in_5f_use)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_memory_next s_memory)
+    (= s_cache_next s_cache)))
+; action: do_bus_read_valid
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (select (select s_bus_5f_read yb_arg_4) yb_arg_5)
+      (not (select (select s_invalid yb_arg_4) yb_arg_5))
+      (= (select (select s_cache yb_arg_4) yb_arg_5) yb_arg_6)
+      (=
+        s_bus_5f_read_next
+        (store s_bus_5f_read yb_arg_4 (store (select s_bus_5f_read yb_arg_4) yb_arg_5 false)))
+      (= s_shared_next (store s_shared yb_arg_4 (store (select s_shared yb_arg_4) yb_arg_5 true)))
+      (=
+        s_modified_next
+        (store s_modified yb_arg_4 (store (select s_modified yb_arg_4) yb_arg_5 false)))
+      (=
+        s_exclusive_next
+        (store s_exclusive yb_arg_4 (store (select s_exclusive yb_arg_4) yb_arg_5 false)))
+      (=>
+        (select (select s_modified yb_arg_4) yb_arg_5)
+        (and
+          (forall ((q_82_s_A s_address))
+            (=>
+              (not (= q_82_s_A yb_arg_5))
+              (= (select s_memory_next q_82_s_A) (select s_memory q_82_s_A))))
+          (= (select s_memory_next yb_arg_5) yb_arg_6)))
+      (=>
+        (not (select (select s_modified yb_arg_4) yb_arg_5))
+        (forall ((q_83_s_A s_address))
+          (= (select s_memory_next q_83_s_A) (select s_memory q_83_s_A))))
+      (= s_bus_5f_transfer_next (store s_bus_5f_transfer yb_arg_6 true)))
+    (= s_invalid_next s_invalid)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_in_5f_use_next s_bus_5f_in_5f_use)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_cache_next s_cache)))
+; action: complete_proc_read_invalid_shared
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and
+      (select (select s_invalid yb_arg_7) yb_arg_8)
+      (select (select s_proc_5f_read yb_arg_7) yb_arg_8)
+      (select s_bus_5f_transfer yb_arg_9)
+      (forall ((q_101_s_C s_core) (q_102_s_A s_address))
+        (not (select (select s_bus_5f_read q_101_s_C) q_102_s_A)))
+      (forall ((q_103_s_V s_value)) (not (select s_bus_5f_transfer_next q_103_s_V)))
+      (=
+        s_invalid_next
+        (store s_invalid yb_arg_7 (store (select s_invalid yb_arg_7) yb_arg_8 false)))
+      (= s_shared_next (store s_shared yb_arg_7 (store (select s_shared yb_arg_7) yb_arg_8 true)))
+      (forall ((q_108_s_C s_core) (q_109_s_A s_address))
+        (=>
+          (not (and (= q_108_s_C yb_arg_7) (= q_109_s_A yb_arg_8)))
+          (=
+            (select (select s_cache_next q_108_s_C) q_109_s_A)
+            (select (select s_cache q_108_s_C) q_109_s_A))))
+      (= (select (select s_cache_next yb_arg_7) yb_arg_8) yb_arg_9)
+      (not s_bus_5f_in_5f_use_next)
+      (=
+        s_proc_5f_read_next
+        (store s_proc_5f_read yb_arg_7 (store (select s_proc_5f_read yb_arg_7) yb_arg_8 false))))
+    (= s_modified_next s_modified)
+    (= s_exclusive_next s_exclusive)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_memory_next s_memory)))
+; action: complete_proc_read_invalid_exclusive
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (select (select s_invalid yb_arg_10) yb_arg_11)
+      (select (select s_proc_5f_read yb_arg_10) yb_arg_11)
+      (forall ((q_129_s_V s_value)) (not (select s_bus_5f_transfer q_129_s_V)))
+      (forall ((q_130_s_C s_core) (q_131_s_A s_address))
+        (not (select (select s_bus_5f_read q_130_s_C) q_131_s_A)))
+      (= (select s_memory yb_arg_11) yb_arg_12)
+      (=
+        s_invalid_next
+        (store s_invalid yb_arg_10 (store (select s_invalid yb_arg_10) yb_arg_11 false)))
+      (=
+        s_exclusive_next
+        (store s_exclusive yb_arg_10 (store (select s_exclusive yb_arg_10) yb_arg_11 true)))
+      (forall ((q_136_s_C s_core) (q_137_s_A s_address))
+        (=>
+          (not (and (= q_136_s_C yb_arg_10) (= q_137_s_A yb_arg_11)))
+          (=
+            (select (select s_cache_next q_136_s_C) q_137_s_A)
+            (select (select s_cache q_136_s_C) q_137_s_A))))
+      (= (select (select s_cache_next yb_arg_10) yb_arg_11) yb_arg_12)
+      (not s_bus_5f_in_5f_use_next)
+      (=
+        s_proc_5f_read_next
+        (store s_proc_5f_read yb_arg_10 (store (select s_proc_5f_read yb_arg_10) yb_arg_11 false))))
+    (= s_modified_next s_modified)
+    (= s_shared_next s_shared)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_memory_next s_memory)))
+; action: issue_proc_write_invalid
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (and
+      (select (select s_invalid yb_arg_13) yb_arg_14)
+      (not s_bus_5f_in_5f_use)
+      s_bus_5f_in_5f_use_next
+      (=
+        s_proc_5f_write_next
+        (store
+          s_proc_5f_write
+          yb_arg_13
+          (store
+            (select s_proc_5f_write yb_arg_13)
+            yb_arg_14
+            (store (select (select s_proc_5f_write yb_arg_13) yb_arg_14) yb_arg_15 true))))
+      (forall ((q_161_s_C s_core) (q_162_s_A s_address))
+        (=
+          (select (select s_bus_5f_read_5f_for_5f_ownership_next q_161_s_C) q_162_s_A)
+          (or
+            (select (select s_bus_5f_read_5f_for_5f_ownership q_161_s_C) q_162_s_A)
+            (and (not (= q_161_s_C yb_arg_13)) (= q_162_s_A yb_arg_14))))))
+    (= s_modified_next s_modified)
+    (= s_exclusive_next s_exclusive)
+    (= s_shared_next s_shared)
+    (= s_invalid_next s_invalid)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_memory_next s_memory)
+    (= s_cache_next s_cache)))
+; action: do_bus_read_for_ownership_invalid
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (and
+      (select (select s_bus_5f_read_5f_for_5f_ownership yb_arg_16) yb_arg_17)
+      (select (select s_invalid yb_arg_16) yb_arg_17)
+      (=
+        s_bus_5f_read_5f_for_5f_ownership_next
+        (store
+          s_bus_5f_read_5f_for_5f_ownership
+          yb_arg_16
+          (store (select s_bus_5f_read_5f_for_5f_ownership yb_arg_16) yb_arg_17 false))))
+    (= s_modified_next s_modified)
+    (= s_exclusive_next s_exclusive)
+    (= s_shared_next s_shared)
+    (= s_invalid_next s_invalid)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_in_5f_use_next s_bus_5f_in_5f_use)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_memory_next s_memory)
+    (= s_cache_next s_cache)))
+; action: do_bus_read_for_ownership_valid
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (and
+      (select (select s_bus_5f_read_5f_for_5f_ownership yb_arg_18) yb_arg_19)
+      (not (select (select s_invalid yb_arg_18) yb_arg_19))
+      (= (select (select s_cache yb_arg_18) yb_arg_19) yb_arg_20)
+      (=
+        s_bus_5f_read_5f_for_5f_ownership_next
+        (store
+          s_bus_5f_read_5f_for_5f_ownership
+          yb_arg_18
+          (store (select s_bus_5f_read_5f_for_5f_ownership yb_arg_18) yb_arg_19 false)))
+      (=
+        s_invalid_next
+        (store s_invalid yb_arg_18 (store (select s_invalid yb_arg_18) yb_arg_19 true)))
+      (=
+        s_shared_next
+        (store s_shared yb_arg_18 (store (select s_shared yb_arg_18) yb_arg_19 false)))
+      (=
+        s_modified_next
+        (store s_modified yb_arg_18 (store (select s_modified yb_arg_18) yb_arg_19 false)))
+      (=
+        s_exclusive_next
+        (store s_exclusive yb_arg_18 (store (select s_exclusive yb_arg_18) yb_arg_19 false)))
+      (=>
+        (select (select s_modified yb_arg_18) yb_arg_19)
+        (and
+          (forall ((q_219_s_A s_address))
+            (=>
+              (not (= q_219_s_A yb_arg_19))
+              (= (select s_memory_next q_219_s_A) (select s_memory q_219_s_A))))
+          (= (select s_memory_next yb_arg_19) yb_arg_20)))
+      (=>
+        (not (select (select s_modified yb_arg_18) yb_arg_19))
+        (forall ((q_220_s_A s_address))
+          (= (select s_memory_next q_220_s_A) (select s_memory q_220_s_A))))
+      (= s_bus_5f_transfer_next (store s_bus_5f_transfer yb_arg_20 true)))
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_in_5f_use_next s_bus_5f_in_5f_use)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_cache_next s_cache)))
+; action: complete_proc_write_invalid
+(define-fun .yb_pick_8 () Bool (! yb_pick_8 :action 0))
+(define-fun action_8 () Bool
+  (and
+    (and
+      (select (select s_invalid yb_arg_21) yb_arg_22)
+      (select (select (select s_proc_5f_write yb_arg_21) yb_arg_22) yb_arg_23)
+      (forall ((q_236_s_C s_core) (q_237_s_A s_address))
+        (not (select (select s_bus_5f_read_5f_for_5f_ownership q_236_s_C) q_237_s_A)))
+      (forall ((q_238_s_V s_value)) (not (select s_bus_5f_transfer_next q_238_s_V)))
+      (=
+        s_invalid_next
+        (store s_invalid yb_arg_21 (store (select s_invalid yb_arg_21) yb_arg_22 false)))
+      (=
+        s_modified_next
+        (store s_modified yb_arg_21 (store (select s_modified yb_arg_21) yb_arg_22 true)))
+      (forall ((q_243_s_C s_core) (q_244_s_A s_address))
+        (=>
+          (not (and (= q_243_s_C yb_arg_21) (= q_244_s_A yb_arg_22)))
+          (=
+            (select (select s_cache_next q_243_s_C) q_244_s_A)
+            (select (select s_cache q_243_s_C) q_244_s_A))))
+      (= (select (select s_cache_next yb_arg_21) yb_arg_22) yb_arg_23)
+      (not s_bus_5f_in_5f_use_next)
+      (=
+        s_proc_5f_write_next
+        (store
+          s_proc_5f_write
+          yb_arg_21
+          (store
+            (select s_proc_5f_write yb_arg_21)
+            yb_arg_22
+            (store (select (select s_proc_5f_write yb_arg_21) yb_arg_22) yb_arg_23 false)))))
+    (= s_exclusive_next s_exclusive)
+    (= s_shared_next s_shared)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_memory_next s_memory)))
+; action: proc_write_exclusive
+(define-fun .yb_pick_9 () Bool (! yb_pick_9 :action 0))
+(define-fun action_9 () Bool
+  (and
+    (and
+      (select (select s_exclusive yb_arg_24) yb_arg_25)
+      (not s_bus_5f_in_5f_use)
+      (=
+        s_exclusive_next
+        (store s_exclusive yb_arg_24 (store (select s_exclusive yb_arg_24) yb_arg_25 false)))
+      (=
+        s_modified_next
+        (store s_modified yb_arg_24 (store (select s_modified yb_arg_24) yb_arg_25 true)))
+      (forall ((q_268_s_C s_core) (q_269_s_A s_address))
+        (=>
+          (not (and (= q_268_s_C yb_arg_24) (= q_269_s_A yb_arg_25)))
+          (=
+            (select (select s_cache_next q_268_s_C) q_269_s_A)
+            (select (select s_cache q_268_s_C) q_269_s_A))))
+      (= (select (select s_cache_next yb_arg_24) yb_arg_25) yb_arg_26))
+    (= s_shared_next s_shared)
+    (= s_invalid_next s_invalid)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_in_5f_use_next s_bus_5f_in_5f_use)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_memory_next s_memory)))
+; action: issue_proc_write_shared
+(define-fun .yb_pick_10 () Bool (! yb_pick_10 :action 0))
+(define-fun action_10 () Bool
+  (and
+    (and
+      (select (select s_shared yb_arg_27) yb_arg_28)
+      (not s_bus_5f_in_5f_use)
+      s_bus_5f_in_5f_use_next
+      (=
+        s_proc_5f_write_next
+        (store
+          s_proc_5f_write
+          yb_arg_27
+          (store
+            (select s_proc_5f_write yb_arg_27)
+            yb_arg_28
+            (store (select (select s_proc_5f_write yb_arg_27) yb_arg_28) yb_arg_29 true))))
+      (forall ((q_293_s_C s_core) (q_294_s_A s_address))
+        (=
+          (select (select s_bus_5f_upgrade_next q_293_s_C) q_294_s_A)
+          (or
+            (select (select s_bus_5f_upgrade q_293_s_C) q_294_s_A)
+            (and (not (= q_293_s_C yb_arg_27)) (= q_294_s_A yb_arg_28))))))
+    (= s_modified_next s_modified)
+    (= s_exclusive_next s_exclusive)
+    (= s_shared_next s_shared)
+    (= s_invalid_next s_invalid)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_memory_next s_memory)
+    (= s_cache_next s_cache)))
+; action: do_bus_upgrade
+(define-fun .yb_pick_11 () Bool (! yb_pick_11 :action 0))
+(define-fun action_11 () Bool
+  (and
+    (and
+      (select (select s_bus_5f_upgrade yb_arg_30) yb_arg_31)
+      (=
+        s_bus_5f_upgrade_next
+        (store
+          s_bus_5f_upgrade
+          yb_arg_30
+          (store (select s_bus_5f_upgrade yb_arg_30) yb_arg_31 false)))
+      (=
+        s_invalid_next
+        (store s_invalid yb_arg_30 (store (select s_invalid yb_arg_30) yb_arg_31 true)))
+      (=
+        s_shared_next
+        (store s_shared yb_arg_30 (store (select s_shared yb_arg_30) yb_arg_31 false))))
+    (= s_modified_next s_modified)
+    (= s_exclusive_next s_exclusive)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_in_5f_use_next s_bus_5f_in_5f_use)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_memory_next s_memory)
+    (= s_cache_next s_cache)))
+; action: complete_proc_write_shared
+(define-fun .yb_pick_12 () Bool (! yb_pick_12 :action 0))
+(define-fun action_12 () Bool
+  (and
+    (and
+      (select (select s_shared yb_arg_32) yb_arg_33)
+      (select (select (select s_proc_5f_write yb_arg_32) yb_arg_33) yb_arg_34)
+      (forall ((q_341_s_C s_core) (q_342_s_A s_address))
+        (not (select (select s_bus_5f_upgrade q_341_s_C) q_342_s_A)))
+      (=
+        s_shared_next
+        (store s_shared yb_arg_32 (store (select s_shared yb_arg_32) yb_arg_33 false)))
+      (=
+        s_modified_next
+        (store s_modified yb_arg_32 (store (select s_modified yb_arg_32) yb_arg_33 true)))
+      (forall ((q_347_s_C s_core) (q_348_s_A s_address))
+        (=>
+          (not (and (= q_347_s_C yb_arg_32) (= q_348_s_A yb_arg_33)))
+          (=
+            (select (select s_cache_next q_347_s_C) q_348_s_A)
+            (select (select s_cache q_347_s_C) q_348_s_A))))
+      (= (select (select s_cache_next yb_arg_32) yb_arg_33) yb_arg_34)
+      (=
+        s_proc_5f_write_next
+        (store
+          s_proc_5f_write
+          yb_arg_32
+          (store
+            (select s_proc_5f_write yb_arg_32)
+            yb_arg_33
+            (store (select (select s_proc_5f_write yb_arg_32) yb_arg_33) yb_arg_34 false))))
+      (not s_bus_5f_in_5f_use_next))
+    (= s_exclusive_next s_exclusive)
+    (= s_invalid_next s_invalid)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_memory_next s_memory)))
+; action: evict_modified
+(define-fun .yb_pick_13 () Bool (! yb_pick_13 :action 0))
+(define-fun action_13 () Bool
+  (and
+    (and
+      (not s_bus_5f_in_5f_use)
+      (select (select s_modified yb_arg_35) yb_arg_36)
+      (forall ((q_368_s_A s_address))
+        (=>
+          (not (= q_368_s_A yb_arg_36))
+          (= (select s_memory_next q_368_s_A) (select s_memory q_368_s_A))))
+      (= (select s_memory_next yb_arg_36) (select (select s_cache yb_arg_35) yb_arg_36))
+      (=
+        s_modified_next
+        (store s_modified yb_arg_35 (store (select s_modified yb_arg_35) yb_arg_36 false)))
+      (=
+        s_invalid_next
+        (store s_invalid yb_arg_35 (store (select s_invalid yb_arg_35) yb_arg_36 true))))
+    (= s_exclusive_next s_exclusive)
+    (= s_shared_next s_shared)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_in_5f_use_next s_bus_5f_in_5f_use)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_cache_next s_cache)))
+; action: evict_exclusive_or_shared
+(define-fun .yb_pick_14 () Bool (! yb_pick_14 :action 0))
+(define-fun action_14 () Bool
+  (and
+    (and
+      (not s_bus_5f_in_5f_use)
+      (or
+        (select (select s_exclusive yb_arg_37) yb_arg_38)
+        (select (select s_shared yb_arg_37) yb_arg_38))
+      (=
+        s_exclusive_next
+        (store s_exclusive yb_arg_37 (store (select s_exclusive yb_arg_37) yb_arg_38 false)))
+      (=
+        s_shared_next
+        (store s_shared yb_arg_37 (store (select s_shared yb_arg_37) yb_arg_38 false)))
+      (=
+        s_invalid_next
+        (store s_invalid yb_arg_37 (store (select s_invalid yb_arg_37) yb_arg_38 true))))
+    (= s_modified_next s_modified)
+    (= s_proc_5f_read_next s_proc_5f_read)
+    (= s_proc_5f_write_next s_proc_5f_write)
+    (= s_bus_5f_in_5f_use_next s_bus_5f_in_5f_use)
+    (= s_bus_5f_read_next s_bus_5f_read)
+    (= s_bus_5f_read_5f_for_5f_ownership_next s_bus_5f_read_5f_for_5f_ownership)
+    (= s_bus_5f_upgrade_next s_bus_5f_upgrade)
+    (= s_bus_5f_transfer_next s_bus_5f_transfer)
+    (= s_memory_next s_memory)
+    (= s_cache_next s_cache)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_C s_core) (q_2_s_A s_address))
+        (not (select (select s_modified q_1_s_C) q_2_s_A)))
+      (forall ((q_3_s_C s_core) (q_4_s_A s_address))
+        (not (select (select s_exclusive q_3_s_C) q_4_s_A)))
+      (forall ((q_5_s_C s_core) (q_6_s_A s_address))
+        (not (select (select s_shared q_5_s_C) q_6_s_A)))
+      (forall ((q_7_s_C s_core) (q_8_s_A s_address)) (select (select s_invalid q_7_s_C) q_8_s_A))
+      (forall ((q_9_s_C s_core) (q_10_s_A s_address))
+        (not (select (select s_proc_5f_read q_9_s_C) q_10_s_A)))
+      (forall ((q_11_s_C s_core) (q_12_s_A s_address) (q_13_s_V s_value))
+        (not (select (select (select s_proc_5f_write q_11_s_C) q_12_s_A) q_13_s_V)))
+      (not s_bus_5f_in_5f_use)
+      (forall ((q_14_s_C s_core) (q_15_s_A s_address))
+        (not (select (select s_bus_5f_read q_14_s_C) q_15_s_A)))
+      (forall ((q_16_s_C s_core) (q_17_s_A s_address))
+        (not (select (select s_bus_5f_read_5f_for_5f_ownership q_16_s_C) q_17_s_A)))
+      (forall ((q_18_s_C s_core) (q_19_s_A s_address))
+        (not (select (select s_bus_5f_upgrade q_18_s_C) q_19_s_A)))
+      (forall ((q_20_s_V s_value)) (not (select s_bus_5f_transfer q_20_s_V))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (=> yb_pick_0 action_0)
+      (=> yb_pick_1 action_1)
+      (=> yb_pick_2 action_2)
+      (=> yb_pick_3 action_3)
+      (=> yb_pick_4 action_4)
+      (=> yb_pick_5 action_5)
+      (=> yb_pick_6 action_6)
+      (=> yb_pick_7 action_7)
+      (=> yb_pick_8 action_8)
+      (=> yb_pick_9 action_9)
+      (=> yb_pick_10 action_10)
+      (=> yb_pick_11 action_11)
+      (=> yb_pick_12 action_12)
+      (=> yb_pick_13 action_13)
+      (=> yb_pick_14 action_14)
+      (or
+        yb_pick_0
+        yb_pick_1
+        yb_pick_2
+        yb_pick_3
+        yb_pick_4
+        yb_pick_5
+        yb_pick_6
+        yb_pick_7
+        yb_pick_8
+        yb_pick_9
+        yb_pick_10
+        yb_pick_11
+        yb_pick_12
+        yb_pick_13
+        yb_pick_14)
+      (not
+        (and
+          (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)
+          (or yb_pick_7 yb_pick_8 yb_pick_9 yb_pick_10 yb_pick_11 yb_pick_12 yb_pick_13 yb_pick_14)))
+      (not (and (or yb_pick_0 yb_pick_1 yb_pick_2) (or yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)))
+      (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+      (not (and yb_pick_1 yb_pick_2))
+      (not (and (or yb_pick_3 yb_pick_4) (or yb_pick_5 yb_pick_6)))
+      (not (and yb_pick_3 yb_pick_4))
+      (not (and yb_pick_5 yb_pick_6))
+      (not
+        (and
+          (or yb_pick_7 yb_pick_8 yb_pick_9 yb_pick_10)
+          (or yb_pick_11 yb_pick_12 yb_pick_13 yb_pick_14)))
+      (not (and (or yb_pick_7 yb_pick_8) (or yb_pick_9 yb_pick_10)))
+      (not (and yb_pick_7 yb_pick_8))
+      (not (and yb_pick_9 yb_pick_10))
+      (not (and (or yb_pick_11 yb_pick_12) (or yb_pick_13 yb_pick_14)))
+      (not (and yb_pick_11 yb_pick_12))
+      (not (and yb_pick_13 yb_pick_14)))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_416_s_C s_core) (q_417_s_A s_address))
+      (=>
+        (and
+          (not (select (select s_invalid q_416_s_C) q_417_s_A))
+          (not (select (select s_modified q_416_s_C) q_417_s_A)))
+        (= (select (select s_cache q_416_s_C) q_417_s_A) (select s_memory q_417_s_A))))
+    :invar-property
+    0))

@@ -1,0 +1,378 @@
+; Generated offline from cubicle/examples/szymanski_at.cub
+; Source SHA-256: 085f33a0852fe7aa92f154e154d7bcde8612b8c40c93aba95eb4d91a3383e206
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Process witnesses form an uninterpreted sort with injective integer rank; stored proc values are integers and may lie outside its image.
+; First-order encoding admits infinite domains; no finiteness axiom is added.
+; Action and unsafe parameters are distinct. Init parameters need not be distinct.
+; Updates are simultaneous; the last case branch is unconditional.
+(declare-sort Proc 0)
+(declare-sort s_location 0)
+(declare-fun s_L0 () s_location)
+(declare-fun s_L0_next () s_location)
+(declare-fun s_L1 () s_location)
+(declare-fun s_L1_next () s_location)
+(declare-fun s_L2 () s_location)
+(declare-fun s_L2_next () s_location)
+(declare-fun s_L3 () s_location)
+(declare-fun s_L3_next () s_location)
+(declare-fun s_L4 () s_location)
+(declare-fun s_L4_next () s_location)
+(declare-fun s_L5 () s_location)
+(declare-fun s_L5_next () s_location)
+(declare-fun s_L6 () s_location)
+(declare-fun s_L6_next () s_location)
+(declare-fun s_L7 () s_location)
+(declare-fun s_L7_next () s_location)
+(declare-fun s_A () (Array Proc s_location))
+(declare-fun s_A_next () (Array Proc s_location))
+(declare-fun s_B () (Array Proc Bool))
+(declare-fun s_B_next () (Array Proc Bool))
+(declare-fun s_S () (Array Proc Bool))
+(declare-fun s_S_next () (Array Proc Bool))
+(declare-fun s_W () (Array Proc Bool))
+(declare-fun s_W_next () (Array Proc Bool))
+(declare-fun s__5f__5f_proc_5f_rank () (Array Proc Int))
+(declare-fun s__5f__5f_proc_5f_rank_next () (Array Proc Int))
+(declare-fun yb_arg_0 () Proc)
+(declare-fun yb_arg_1 () Proc)
+(declare-fun yb_arg_2 () Proc)
+(declare-fun yb_arg_3 () Proc)
+(declare-fun yb_arg_4 () Proc)
+(declare-fun yb_arg_5 () Proc)
+(declare-fun yb_arg_6 () Proc)
+(declare-fun yb_arg_7 () Proc)
+(declare-fun yb_arg_8 () Proc)
+(declare-fun yb_arg_9 () Proc)
+(declare-fun yb_arg_10 () Proc)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+(declare-fun yb_pick_8 () Bool)
+; source symbol: L0
+(define-fun link_0 () s_location (! s_L0 :next s_L0_next))
+; source symbol: L1
+(define-fun link_1 () s_location (! s_L1 :next s_L1_next))
+; source symbol: L2
+(define-fun link_2 () s_location (! s_L2 :next s_L2_next))
+; source symbol: L3
+(define-fun link_3 () s_location (! s_L3 :next s_L3_next))
+; source symbol: L4
+(define-fun link_4 () s_location (! s_L4 :next s_L4_next))
+; source symbol: L5
+(define-fun link_5 () s_location (! s_L5 :next s_L5_next))
+; source symbol: L6
+(define-fun link_6 () s_location (! s_L6 :next s_L6_next))
+; source symbol: L7
+(define-fun link_7 () s_location (! s_L7 :next s_L7_next))
+; source symbol: A
+(define-fun link_8 () (Array Proc s_location) (! s_A :next s_A_next))
+; source symbol: B
+(define-fun link_9 () (Array Proc Bool) (! s_B :next s_B_next))
+; source symbol: S
+(define-fun link_10 () (Array Proc Bool) (! s_S :next s_S_next))
+; source symbol: W
+(define-fun link_11 () (Array Proc Bool) (! s_W :next s_W_next))
+; source symbol: __proc_rank
+(define-fun link_12 () (Array Proc Int) (! s__5f__5f_proc_5f_rank :next s__5f__5f_proc_5f_rank_next))
+; action: t0
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (= (select s_A yb_arg_0) s_L0)
+    (= s_A_next (store s_A yb_arg_0 s_L1))
+    (= s_B_next (store s_B yb_arg_0 true))
+    (= s_S_next s_S)
+    (= s_W_next s_W)))
+; action: t1
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (= (select s_A yb_arg_1) s_L1)
+      (forall ((q_9_s_y Proc)) (=> (not (= q_9_s_y yb_arg_1)) (= (select s_S q_9_s_y) false))))
+    (= s_A_next (store s_A yb_arg_1 s_L2))
+    (= s_B_next (store s_B yb_arg_1 false))
+    (= s_S_next s_S)
+    (= s_W_next s_W)))
+; action: t2
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (= (select s_A yb_arg_2) s_L2)
+    (= s_A_next (store s_A yb_arg_2 s_L3))
+    (= s_S_next (store s_S yb_arg_2 true))
+    (= s_W_next (store s_W yb_arg_2 true))
+    (= s_B_next s_B)))
+; action: t3_then
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (not (= yb_arg_3 yb_arg_4))
+    (and
+      (= (select s_A yb_arg_3) s_L3)
+      (and (= (select s_B yb_arg_4) false) (= (select s_W yb_arg_4) false)))
+    (= s_A_next (store s_A yb_arg_3 s_L4))
+    (= s_S_next (store s_S yb_arg_3 false))
+    (= s_B_next s_B)
+    (= s_W_next s_W)))
+; action: t3_else
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (= (select s_A yb_arg_5) s_L3)
+      (forall ((q_21_s_y Proc))
+        (=>
+          (not (= q_21_s_y yb_arg_5))
+          (or (= (select s_B q_21_s_y) true) (= (select s_W q_21_s_y) true)))))
+    (= s_A_next (store s_A yb_arg_5 s_L5))
+    (= s_W_next (store s_W yb_arg_5 false))
+    (= s_B_next s_B)
+    (= s_S_next s_S)))
+; action: t4
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (not (= yb_arg_6 yb_arg_7))
+    (and
+      (= (select s_A yb_arg_6) s_L4)
+      (and (= (select s_S yb_arg_7) true) (= (select s_W yb_arg_7) false)))
+    (= s_A_next (store s_A yb_arg_6 s_L5))
+    (= s_S_next (store s_S yb_arg_6 true))
+    (= s_W_next (store s_W yb_arg_6 false))
+    (= s_B_next s_B)))
+; action: t5
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (and
+      (= (select s_A yb_arg_8) s_L5)
+      (forall ((q_30_s_y Proc)) (=> (not (= q_30_s_y yb_arg_8)) (= (select s_W q_30_s_y) false))))
+    (= s_A_next (store s_A yb_arg_8 s_L6))
+    (= s_B_next s_B)
+    (= s_S_next s_S)
+    (= s_W_next s_W)))
+; action: t6
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (and
+      (= (select s_A yb_arg_9) s_L6)
+      (forall ((q_33_s_j Proc))
+        (=>
+          (not (= q_33_s_j yb_arg_9))
+          (or
+            (<= (select s__5f__5f_proc_5f_rank yb_arg_9) (select s__5f__5f_proc_5f_rank q_33_s_j))
+            (= (select s_S q_33_s_j) false)))))
+    (= s_A_next (store s_A yb_arg_9 s_L7))
+    (= s_B_next s_B)
+    (= s_S_next s_S)
+    (= s_W_next s_W)))
+; action: t7
+(define-fun .yb_pick_8 () Bool (! yb_pick_8 :action 0))
+(define-fun action_8 () Bool
+  (and
+    (= (select s_A yb_arg_10) s_L7)
+    (= s_A_next (store s_A yb_arg_10 s_L0))
+    (= s_S_next (store s_S yb_arg_10 false))
+    (= s_B_next s_B)
+    (= s_W_next s_W)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_2_s_x Proc))
+        (and
+          (= (select s_A q_2_s_x) s_L0)
+          (and
+            (= (select s_S q_2_s_x) false)
+            (and (= (select s_W q_2_s_x) false) (= (select s_B q_2_s_x) false)))))
+      (and
+        (not (= s_L0 s_L1))
+        (not (= s_L0 s_L2))
+        (not (= s_L0 s_L3))
+        (not (= s_L0 s_L4))
+        (not (= s_L0 s_L5))
+        (not (= s_L0 s_L6))
+        (not (= s_L0 s_L7))
+        (not (= s_L1 s_L2))
+        (not (= s_L1 s_L3))
+        (not (= s_L1 s_L4))
+        (not (= s_L1 s_L5))
+        (not (= s_L1 s_L6))
+        (not (= s_L1 s_L7))
+        (not (= s_L2 s_L3))
+        (not (= s_L2 s_L4))
+        (not (= s_L2 s_L5))
+        (not (= s_L2 s_L6))
+        (not (= s_L2 s_L7))
+        (not (= s_L3 s_L4))
+        (not (= s_L3 s_L5))
+        (not (= s_L3 s_L6))
+        (not (= s_L3 s_L7))
+        (not (= s_L4 s_L5))
+        (not (= s_L4 s_L6))
+        (not (= s_L4 s_L7))
+        (not (= s_L5 s_L6))
+        (not (= s_L5 s_L7))
+        (not (= s_L6 s_L7)))
+      (forall ((q_1_s_enum s_location))
+        (or
+          (= q_1_s_enum s_L0)
+          (= q_1_s_enum s_L1)
+          (= q_1_s_enum s_L2)
+          (= q_1_s_enum s_L3)
+          (= q_1_s_enum s_L4)
+          (= q_1_s_enum s_L5)
+          (= q_1_s_enum s_L6)
+          (= q_1_s_enum s_L7)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (=> yb_pick_6 action_6)
+        (=> yb_pick_7 action_7)
+        (=> yb_pick_8 action_8)
+        (or
+          yb_pick_0
+          yb_pick_1
+          yb_pick_2
+          yb_pick_3
+          yb_pick_4
+          yb_pick_5
+          yb_pick_6
+          yb_pick_7
+          yb_pick_8)
+        (not
+          (and
+            (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3)
+            (or yb_pick_4 yb_pick_5 yb_pick_6 yb_pick_7 yb_pick_8)))
+        (not (and (or yb_pick_0 yb_pick_1) (or yb_pick_2 yb_pick_3)))
+        (not (and yb_pick_0 yb_pick_1))
+        (not (and yb_pick_2 yb_pick_3))
+        (not (and (or yb_pick_4 yb_pick_5) (or yb_pick_6 yb_pick_7 yb_pick_8)))
+        (not (and yb_pick_4 yb_pick_5))
+        (not (and yb_pick_6 (or yb_pick_7 yb_pick_8)))
+        (not (and yb_pick_7 yb_pick_8)))
+      (= s_L0_next s_L0)
+      (= s_L1_next s_L1)
+      (= s_L2_next s_L2)
+      (= s_L3_next s_L3)
+      (= s_L4_next s_L4)
+      (= s_L5_next s_L5)
+      (= s_L6_next s_L6)
+      (= s_L7_next s_L7)
+      (= s__5f__5f_proc_5f_rank_next s__5f__5f_proc_5f_rank)
+      (and
+        (not (= s_L0 s_L1))
+        (not (= s_L0 s_L2))
+        (not (= s_L0 s_L3))
+        (not (= s_L0 s_L4))
+        (not (= s_L0 s_L5))
+        (not (= s_L0 s_L6))
+        (not (= s_L0 s_L7))
+        (not (= s_L1 s_L2))
+        (not (= s_L1 s_L3))
+        (not (= s_L1 s_L4))
+        (not (= s_L1 s_L5))
+        (not (= s_L1 s_L6))
+        (not (= s_L1 s_L7))
+        (not (= s_L2 s_L3))
+        (not (= s_L2 s_L4))
+        (not (= s_L2 s_L5))
+        (not (= s_L2 s_L6))
+        (not (= s_L2 s_L7))
+        (not (= s_L3 s_L4))
+        (not (= s_L3 s_L5))
+        (not (= s_L3 s_L6))
+        (not (= s_L3 s_L7))
+        (not (= s_L4 s_L5))
+        (not (= s_L4 s_L6))
+        (not (= s_L4 s_L7))
+        (not (= s_L5 s_L6))
+        (not (= s_L5 s_L7))
+        (not (= s_L6 s_L7)))
+      (forall ((q_1_s_enum s_location))
+        (or
+          (= q_1_s_enum s_L0)
+          (= q_1_s_enum s_L1)
+          (= q_1_s_enum s_L2)
+          (= q_1_s_enum s_L3)
+          (= q_1_s_enum s_L4)
+          (= q_1_s_enum s_L5)
+          (= q_1_s_enum s_L6)
+          (= q_1_s_enum s_L7)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b)))
+      (and
+        (not (= s_L0 s_L1))
+        (not (= s_L0 s_L2))
+        (not (= s_L0 s_L3))
+        (not (= s_L0 s_L4))
+        (not (= s_L0 s_L5))
+        (not (= s_L0 s_L6))
+        (not (= s_L0 s_L7))
+        (not (= s_L1 s_L2))
+        (not (= s_L1 s_L3))
+        (not (= s_L1 s_L4))
+        (not (= s_L1 s_L5))
+        (not (= s_L1 s_L6))
+        (not (= s_L1 s_L7))
+        (not (= s_L2 s_L3))
+        (not (= s_L2 s_L4))
+        (not (= s_L2 s_L5))
+        (not (= s_L2 s_L6))
+        (not (= s_L2 s_L7))
+        (not (= s_L3 s_L4))
+        (not (= s_L3 s_L5))
+        (not (= s_L3 s_L6))
+        (not (= s_L3 s_L7))
+        (not (= s_L4 s_L5))
+        (not (= s_L4 s_L6))
+        (not (= s_L4 s_L7))
+        (not (= s_L5 s_L6))
+        (not (= s_L5 s_L7))
+        (not (= s_L6 s_L7)))
+      (forall ((q_1_s_enum s_location))
+        (or
+          (= q_1_s_enum s_L0)
+          (= q_1_s_enum s_L1)
+          (= q_1_s_enum s_L2)
+          (= q_1_s_enum s_L3)
+          (= q_1_s_enum s_L4)
+          (= q_1_s_enum s_L5)
+          (= q_1_s_enum s_L6)
+          (= q_1_s_enum s_L7)))
+      (forall ((rank_a Proc) (rank_b Proc))
+        (=>
+          (= (select s__5f__5f_proc_5f_rank rank_a) (select s__5f__5f_proc_5f_rank rank_b))
+          (= rank_a rank_b))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_3_s_z1 Proc) (q_4_s_z2 Proc))
+      (=>
+        (not (= q_3_s_z1 q_4_s_z2))
+        (not (and (= (select s_A q_3_s_z1) s_L7) (= (select s_A q_4_s_z2) s_L7)))))
+    :invar-property
+    0))

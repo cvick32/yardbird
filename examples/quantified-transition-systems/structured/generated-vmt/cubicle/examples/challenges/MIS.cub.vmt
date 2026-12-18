@@ -1,0 +1,639 @@
+; Generated offline from cubicle/examples/challenges/MIS.cub
+; Source SHA-256: 72d4a12097b458829472c1f40b5d22f5e2f4574b1a8ac89752c9a48a15f7160a
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['x', 'y']
+; Supplied forbidden-cube invariant retained in source only; not assumed: ['x']
+; Process witnesses form an uninterpreted sort with injective integer rank; stored proc values are integers and may lie outside its image.
+; First-order encoding admits infinite domains; no finiteness axiom is added.
+; Action and unsafe parameters are distinct. Init parameters need not be distinct.
+; Updates are simultaneous; the last case branch is unconditional.
+(declare-sort Proc 0)
+(declare-sort s_location 0)
+(declare-sort s_state 0)
+(declare-sort s_prob 0)
+(declare-sort s_phase 0)
+(declare-fun s_L1 () s_location)
+(declare-fun s_L1_next () s_location)
+(declare-fun s_L2 () s_location)
+(declare-fun s_L2_next () s_location)
+(declare-fun s_L3 () s_location)
+(declare-fun s_L3_next () s_location)
+(declare-fun s_L4 () s_location)
+(declare-fun s_L4_next () s_location)
+(declare-fun s_L5 () s_location)
+(declare-fun s_L5_next () s_location)
+(declare-fun s_L6 () s_location)
+(declare-fun s_L6_next () s_location)
+(declare-fun s_L7 () s_location)
+(declare-fun s_L7_next () s_location)
+(declare-fun s_Viol_5f_max () s_location)
+(declare-fun s_Viol_5f_max_next () s_location)
+(declare-fun s_Playing () s_state)
+(declare-fun s_Playing_next () s_state)
+(declare-fun s_Won () s_state)
+(declare-fun s_Won_next () s_state)
+(declare-fun s_Lost () s_state)
+(declare-fun s_Lost_next () s_state)
+(declare-fun s_H () s_prob)
+(declare-fun s_H_next () s_prob)
+(declare-fun s_L () s_prob)
+(declare-fun s_L_next () s_prob)
+(declare-fun s_P0 () s_phase)
+(declare-fun s_P0_next () s_phase)
+(declare-fun s_P1 () s_phase)
+(declare-fun s_P1_next () s_phase)
+(declare-fun s_P2 () s_phase)
+(declare-fun s_P2_next () s_phase)
+(declare-fun s_Adjacent () (Array Proc (Array Proc Bool)))
+(declare-fun s_Adjacent_next () (Array Proc (Array Proc Bool)))
+(declare-fun s_PC () (Array Proc s_location))
+(declare-fun s_PC_next () (Array Proc s_location))
+(declare-fun s_State () (Array Proc s_state))
+(declare-fun s_State_next () (Array Proc s_state))
+(declare-fun s_Val () (Array Proc s_prob))
+(declare-fun s_Val_next () (Array Proc s_prob))
+(declare-fun s_Phase () (Array Proc s_phase))
+(declare-fun s_Phase_next () (Array Proc s_phase))
+(declare-fun s_Won_5f_once () (Array Proc Bool))
+(declare-fun s_Won_5f_once_next () (Array Proc Bool))
+(declare-fun s_Lost_5f_once () (Array Proc Bool))
+(declare-fun s_Lost_5f_once_next () (Array Proc Bool))
+(declare-fun yb_arg_0 () Proc)
+(declare-fun yb_arg_1 () Proc)
+(declare-fun yb_arg_2 () Proc)
+(declare-fun yb_arg_3 () Proc)
+(declare-fun yb_arg_4 () Proc)
+(declare-fun yb_arg_5 () Proc)
+(declare-fun yb_arg_6 () Proc)
+(declare-fun yb_arg_7 () Proc)
+(declare-fun yb_arg_8 () Proc)
+(declare-fun yb_arg_9 () Proc)
+(declare-fun yb_arg_10 () Proc)
+(declare-fun yb_arg_11 () Proc)
+(declare-fun yb_arg_12 () Proc)
+(declare-fun yb_arg_13 () Proc)
+(declare-fun yb_arg_14 () Proc)
+(declare-fun yb_arg_15 () Proc)
+(declare-fun yb_arg_16 () Proc)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+(declare-fun yb_pick_5 () Bool)
+(declare-fun yb_pick_6 () Bool)
+(declare-fun yb_pick_7 () Bool)
+(declare-fun yb_pick_8 () Bool)
+(declare-fun yb_pick_9 () Bool)
+(declare-fun yb_pick_10 () Bool)
+(declare-fun yb_pick_11 () Bool)
+(declare-fun yb_pick_12 () Bool)
+(declare-fun yb_pick_13 () Bool)
+(declare-fun yb_pick_14 () Bool)
+; source symbol: L1
+(define-fun link_0 () s_location (! s_L1 :next s_L1_next))
+; source symbol: L2
+(define-fun link_1 () s_location (! s_L2 :next s_L2_next))
+; source symbol: L3
+(define-fun link_2 () s_location (! s_L3 :next s_L3_next))
+; source symbol: L4
+(define-fun link_3 () s_location (! s_L4 :next s_L4_next))
+; source symbol: L5
+(define-fun link_4 () s_location (! s_L5 :next s_L5_next))
+; source symbol: L6
+(define-fun link_5 () s_location (! s_L6 :next s_L6_next))
+; source symbol: L7
+(define-fun link_6 () s_location (! s_L7 :next s_L7_next))
+; source symbol: Viol_max
+(define-fun link_7 () s_location (! s_Viol_5f_max :next s_Viol_5f_max_next))
+; source symbol: Playing
+(define-fun link_8 () s_state (! s_Playing :next s_Playing_next))
+; source symbol: Won
+(define-fun link_9 () s_state (! s_Won :next s_Won_next))
+; source symbol: Lost
+(define-fun link_10 () s_state (! s_Lost :next s_Lost_next))
+; source symbol: H
+(define-fun link_11 () s_prob (! s_H :next s_H_next))
+; source symbol: L
+(define-fun link_12 () s_prob (! s_L :next s_L_next))
+; source symbol: P0
+(define-fun link_13 () s_phase (! s_P0 :next s_P0_next))
+; source symbol: P1
+(define-fun link_14 () s_phase (! s_P1 :next s_P1_next))
+; source symbol: P2
+(define-fun link_15 () s_phase (! s_P2 :next s_P2_next))
+; source symbol: Adjacent
+(define-fun link_16 () (Array Proc (Array Proc Bool)) (! s_Adjacent :next s_Adjacent_next))
+; source symbol: PC
+(define-fun link_17 () (Array Proc s_location) (! s_PC :next s_PC_next))
+; source symbol: State
+(define-fun link_18 () (Array Proc s_state) (! s_State :next s_State_next))
+; source symbol: Val
+(define-fun link_19 () (Array Proc s_prob) (! s_Val :next s_Val_next))
+; source symbol: Phase
+(define-fun link_20 () (Array Proc s_phase) (! s_Phase :next s_Phase_next))
+; source symbol: Won_once
+(define-fun link_21 () (Array Proc Bool) (! s_Won_5f_once :next s_Won_5f_once_next))
+; source symbol: Lost_once
+(define-fun link_22 () (Array Proc Bool) (! s_Lost_5f_once :next s_Lost_5f_once_next))
+; action: enter_while
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and (= (select s_PC yb_arg_0) s_L1) (= (select s_State yb_arg_0) s_Playing))
+    (= s_PC_next (store s_PC yb_arg_0 s_L2))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: exit_while
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and (= (select s_PC yb_arg_1) s_L1) (not (= (select s_State yb_arg_1) s_Playing)))
+    (= s_PC_next (store s_PC yb_arg_1 s_L7))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: await
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (= (select s_PC yb_arg_2) s_L2)
+      (forall ((q_21_s_j Proc))
+        (=>
+          (not (= q_21_s_j yb_arg_2))
+          (or
+            (= (select (select s_Adjacent yb_arg_2) q_21_s_j) false)
+            (or
+              (not (= (select s_State q_21_s_j) s_Playing))
+              (or
+                (and (= (select s_Phase yb_arg_2) s_P0) (= (select s_Phase q_21_s_j) s_P1))
+                (or
+                  (and (= (select s_Phase yb_arg_2) s_P1) (= (select s_Phase q_21_s_j) s_P2))
+                  (and (= (select s_Phase yb_arg_2) s_P2) (= (select s_Phase q_21_s_j) s_P0)))))))))
+    (= s_PC_next (store s_PC yb_arg_2 s_L3))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: first_if_then_H
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and (= (select s_PC yb_arg_3) s_L3) (= (select s_Phase yb_arg_3) s_P0))
+    (= s_PC_next (store s_PC yb_arg_3 s_L6))
+    (= s_Val_next (store s_Val yb_arg_3 s_H))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: first_if_then_L
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and (= (select s_PC yb_arg_4) s_L3) (= (select s_Phase yb_arg_4) s_P0))
+    (= s_PC_next (store s_PC yb_arg_4 s_L6))
+    (= s_Val_next (store s_Val yb_arg_4 s_L))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: first_if_else
+(define-fun .yb_pick_5 () Bool (! yb_pick_5 :action 0))
+(define-fun action_5 () Bool
+  (and
+    (and (= (select s_PC yb_arg_5) s_L3) (not (= (select s_Phase yb_arg_5) s_P0)))
+    (= s_PC_next (store s_PC yb_arg_5 s_L4))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: second_if_then
+(define-fun .yb_pick_6 () Bool (! yb_pick_6 :action 0))
+(define-fun action_6 () Bool
+  (and
+    (and
+      (= (select s_PC yb_arg_6) s_L4)
+      (and
+        (= (select s_Phase yb_arg_6) s_P1)
+        (and
+          (= (select s_Val yb_arg_6) s_H)
+          (forall ((q_32_s_j Proc))
+            (=>
+              (not (= q_32_s_j yb_arg_6))
+              (or
+                (= (select (select s_Adjacent yb_arg_6) q_32_s_j) false)
+                (and
+                  (= (select (select s_Adjacent yb_arg_6) q_32_s_j) true)
+                  (= (select s_Val q_32_s_j) s_L))))))))
+    (= s_PC_next (store s_PC yb_arg_6 s_L6))
+    (= s_State_next (store s_State yb_arg_6 s_Won))
+    (= s_Won_5f_once_next (store s_Won_5f_once yb_arg_6 true))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_Val_next s_Val)
+    (= s_Phase_next s_Phase)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: second_if_else_a
+(define-fun .yb_pick_7 () Bool (! yb_pick_7 :action 0))
+(define-fun action_7 () Bool
+  (and
+    (and (= (select s_PC yb_arg_7) s_L4) (not (= (select s_Phase yb_arg_7) s_P1)))
+    (= s_PC_next (store s_PC yb_arg_7 s_L5))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: second_if_else_b
+(define-fun .yb_pick_8 () Bool (! yb_pick_8 :action 0))
+(define-fun action_8 () Bool
+  (and
+    (and (= (select s_PC yb_arg_8) s_L4) (= (select s_Val yb_arg_8) s_L))
+    (= s_PC_next (store s_PC yb_arg_8 s_L5))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: second_if_else_c
+(define-fun .yb_pick_9 () Bool (! yb_pick_9 :action 0))
+(define-fun action_9 () Bool
+  (and
+    (not (= yb_arg_9 yb_arg_10))
+    (and
+      (= (select s_PC yb_arg_9) s_L4)
+      (and
+        (= (select (select s_Adjacent yb_arg_9) yb_arg_10) true)
+        (= (select s_Val yb_arg_10) s_H)))
+    (= s_PC_next (store s_PC yb_arg_9 s_L5))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: third_if_then
+(define-fun .yb_pick_10 () Bool (! yb_pick_10 :action 0))
+(define-fun action_10 () Bool
+  (and
+    (not (= yb_arg_11 yb_arg_12))
+    (and
+      (= (select s_PC yb_arg_11) s_L5)
+      (and
+        (= (select s_Phase yb_arg_11) s_P2)
+        (and
+          (= (select (select s_Adjacent yb_arg_11) yb_arg_12) true)
+          (= (select s_State yb_arg_12) s_Won))))
+    (= s_PC_next (store s_PC yb_arg_11 s_L6))
+    (= s_State_next (store s_State yb_arg_11 s_Lost))
+    (= s_Lost_5f_once_next (store s_Lost_5f_once yb_arg_11 true))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_Val_next s_Val)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)))
+; action: last_assignment_a
+(define-fun .yb_pick_11 () Bool (! yb_pick_11 :action 0))
+(define-fun action_11 () Bool
+  (and
+    (and (= (select s_PC yb_arg_13) s_L6) (= (select s_Phase yb_arg_13) s_P0))
+    (= s_PC_next (store s_PC yb_arg_13 s_L1))
+    (= s_Phase_next (store s_Phase yb_arg_13 s_P1))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: last_assignment_b
+(define-fun .yb_pick_12 () Bool (! yb_pick_12 :action 0))
+(define-fun action_12 () Bool
+  (and
+    (and (= (select s_PC yb_arg_14) s_L6) (= (select s_Phase yb_arg_14) s_P1))
+    (= s_PC_next (store s_PC yb_arg_14 s_L1))
+    (= s_Phase_next (store s_Phase yb_arg_14 s_P2))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: last_assignment_c
+(define-fun .yb_pick_13 () Bool (! yb_pick_13 :action 0))
+(define-fun action_13 () Bool
+  (and
+    (and (= (select s_PC yb_arg_15) s_L6) (= (select s_Phase yb_arg_15) s_P2))
+    (= s_PC_next (store s_PC yb_arg_15 s_L1))
+    (= s_Phase_next (store s_Phase yb_arg_15 s_P0))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+; action: violate_max
+(define-fun .yb_pick_14 () Bool (! yb_pick_14 :action 0))
+(define-fun action_14 () Bool
+  (and
+    (and
+      (= (select s_State yb_arg_16) s_Lost)
+      (forall ((q_58_s_j Proc))
+        (=>
+          (not (= q_58_s_j yb_arg_16))
+          (or
+            (= (select (select s_Adjacent yb_arg_16) q_58_s_j) false)
+            (not (= (select s_State q_58_s_j) s_Won))))))
+    (= s_PC_next (store s_PC yb_arg_16 s_Viol_5f_max))
+    (= s_Adjacent_next s_Adjacent)
+    (= s_State_next s_State)
+    (= s_Val_next s_Val)
+    (= s_Phase_next s_Phase)
+    (= s_Won_5f_once_next s_Won_5f_once)
+    (= s_Lost_5f_once_next s_Lost_5f_once)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_5_s_x Proc))
+        (and
+          (= (select s_PC q_5_s_x) s_L1)
+          (and
+            (= (select s_State q_5_s_x) s_Playing)
+            (and
+              (= (select s_Phase q_5_s_x) s_P0)
+              (and
+                (= (select s_Won_5f_once q_5_s_x) false)
+                (= (select s_Lost_5f_once q_5_s_x) false))))))
+      (and
+        (not (= s_L1 s_L2))
+        (not (= s_L1 s_L3))
+        (not (= s_L1 s_L4))
+        (not (= s_L1 s_L5))
+        (not (= s_L1 s_L6))
+        (not (= s_L1 s_L7))
+        (not (= s_L1 s_Viol_5f_max))
+        (not (= s_L2 s_L3))
+        (not (= s_L2 s_L4))
+        (not (= s_L2 s_L5))
+        (not (= s_L2 s_L6))
+        (not (= s_L2 s_L7))
+        (not (= s_L2 s_Viol_5f_max))
+        (not (= s_L3 s_L4))
+        (not (= s_L3 s_L5))
+        (not (= s_L3 s_L6))
+        (not (= s_L3 s_L7))
+        (not (= s_L3 s_Viol_5f_max))
+        (not (= s_L4 s_L5))
+        (not (= s_L4 s_L6))
+        (not (= s_L4 s_L7))
+        (not (= s_L4 s_Viol_5f_max))
+        (not (= s_L5 s_L6))
+        (not (= s_L5 s_L7))
+        (not (= s_L5 s_Viol_5f_max))
+        (not (= s_L6 s_L7))
+        (not (= s_L6 s_Viol_5f_max))
+        (not (= s_L7 s_Viol_5f_max)))
+      (forall ((q_1_s_enum s_location))
+        (or
+          (= q_1_s_enum s_L1)
+          (= q_1_s_enum s_L2)
+          (= q_1_s_enum s_L3)
+          (= q_1_s_enum s_L4)
+          (= q_1_s_enum s_L5)
+          (= q_1_s_enum s_L6)
+          (= q_1_s_enum s_L7)
+          (= q_1_s_enum s_Viol_5f_max)))
+      (and (not (= s_Playing s_Won)) (not (= s_Playing s_Lost)) (not (= s_Won s_Lost)))
+      (forall ((q_2_s_enum s_state))
+        (or (= q_2_s_enum s_Playing) (= q_2_s_enum s_Won) (= q_2_s_enum s_Lost)))
+      (not (= s_H s_L))
+      (forall ((q_3_s_enum s_prob)) (or (= q_3_s_enum s_H) (= q_3_s_enum s_L)))
+      (and (not (= s_P0 s_P1)) (not (= s_P0 s_P2)) (not (= s_P1 s_P2)))
+      (forall ((q_4_s_enum s_phase))
+        (or (= q_4_s_enum s_P0) (= q_4_s_enum s_P1) (= q_4_s_enum s_P2))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (=> yb_pick_2 action_2)
+        (=> yb_pick_3 action_3)
+        (=> yb_pick_4 action_4)
+        (=> yb_pick_5 action_5)
+        (=> yb_pick_6 action_6)
+        (=> yb_pick_7 action_7)
+        (=> yb_pick_8 action_8)
+        (=> yb_pick_9 action_9)
+        (=> yb_pick_10 action_10)
+        (=> yb_pick_11 action_11)
+        (=> yb_pick_12 action_12)
+        (=> yb_pick_13 action_13)
+        (=> yb_pick_14 action_14)
+        (or
+          yb_pick_0
+          yb_pick_1
+          yb_pick_2
+          yb_pick_3
+          yb_pick_4
+          yb_pick_5
+          yb_pick_6
+          yb_pick_7
+          yb_pick_8
+          yb_pick_9
+          yb_pick_10
+          yb_pick_11
+          yb_pick_12
+          yb_pick_13
+          yb_pick_14)
+        (not
+          (and
+            (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)
+            (or
+              yb_pick_7
+              yb_pick_8
+              yb_pick_9
+              yb_pick_10
+              yb_pick_11
+              yb_pick_12
+              yb_pick_13
+              yb_pick_14)))
+        (not (and (or yb_pick_0 yb_pick_1 yb_pick_2) (or yb_pick_3 yb_pick_4 yb_pick_5 yb_pick_6)))
+        (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+        (not (and yb_pick_1 yb_pick_2))
+        (not (and (or yb_pick_3 yb_pick_4) (or yb_pick_5 yb_pick_6)))
+        (not (and yb_pick_3 yb_pick_4))
+        (not (and yb_pick_5 yb_pick_6))
+        (not
+          (and
+            (or yb_pick_7 yb_pick_8 yb_pick_9 yb_pick_10)
+            (or yb_pick_11 yb_pick_12 yb_pick_13 yb_pick_14)))
+        (not (and (or yb_pick_7 yb_pick_8) (or yb_pick_9 yb_pick_10)))
+        (not (and yb_pick_7 yb_pick_8))
+        (not (and yb_pick_9 yb_pick_10))
+        (not (and (or yb_pick_11 yb_pick_12) (or yb_pick_13 yb_pick_14)))
+        (not (and yb_pick_11 yb_pick_12))
+        (not (and yb_pick_13 yb_pick_14)))
+      (= s_L1_next s_L1)
+      (= s_L2_next s_L2)
+      (= s_L3_next s_L3)
+      (= s_L4_next s_L4)
+      (= s_L5_next s_L5)
+      (= s_L6_next s_L6)
+      (= s_L7_next s_L7)
+      (= s_Viol_5f_max_next s_Viol_5f_max)
+      (= s_Playing_next s_Playing)
+      (= s_Won_next s_Won)
+      (= s_Lost_next s_Lost)
+      (= s_H_next s_H)
+      (= s_L_next s_L)
+      (= s_P0_next s_P0)
+      (= s_P1_next s_P1)
+      (= s_P2_next s_P2)
+      (and
+        (not (= s_L1 s_L2))
+        (not (= s_L1 s_L3))
+        (not (= s_L1 s_L4))
+        (not (= s_L1 s_L5))
+        (not (= s_L1 s_L6))
+        (not (= s_L1 s_L7))
+        (not (= s_L1 s_Viol_5f_max))
+        (not (= s_L2 s_L3))
+        (not (= s_L2 s_L4))
+        (not (= s_L2 s_L5))
+        (not (= s_L2 s_L6))
+        (not (= s_L2 s_L7))
+        (not (= s_L2 s_Viol_5f_max))
+        (not (= s_L3 s_L4))
+        (not (= s_L3 s_L5))
+        (not (= s_L3 s_L6))
+        (not (= s_L3 s_L7))
+        (not (= s_L3 s_Viol_5f_max))
+        (not (= s_L4 s_L5))
+        (not (= s_L4 s_L6))
+        (not (= s_L4 s_L7))
+        (not (= s_L4 s_Viol_5f_max))
+        (not (= s_L5 s_L6))
+        (not (= s_L5 s_L7))
+        (not (= s_L5 s_Viol_5f_max))
+        (not (= s_L6 s_L7))
+        (not (= s_L6 s_Viol_5f_max))
+        (not (= s_L7 s_Viol_5f_max)))
+      (forall ((q_1_s_enum s_location))
+        (or
+          (= q_1_s_enum s_L1)
+          (= q_1_s_enum s_L2)
+          (= q_1_s_enum s_L3)
+          (= q_1_s_enum s_L4)
+          (= q_1_s_enum s_L5)
+          (= q_1_s_enum s_L6)
+          (= q_1_s_enum s_L7)
+          (= q_1_s_enum s_Viol_5f_max)))
+      (and (not (= s_Playing s_Won)) (not (= s_Playing s_Lost)) (not (= s_Won s_Lost)))
+      (forall ((q_2_s_enum s_state))
+        (or (= q_2_s_enum s_Playing) (= q_2_s_enum s_Won) (= q_2_s_enum s_Lost)))
+      (not (= s_H s_L))
+      (forall ((q_3_s_enum s_prob)) (or (= q_3_s_enum s_H) (= q_3_s_enum s_L)))
+      (and (not (= s_P0 s_P1)) (not (= s_P0 s_P2)) (not (= s_P1 s_P2)))
+      (forall ((q_4_s_enum s_phase))
+        (or (= q_4_s_enum s_P0) (= q_4_s_enum s_P1) (= q_4_s_enum s_P2)))
+      (and
+        (not (= s_L1 s_L2))
+        (not (= s_L1 s_L3))
+        (not (= s_L1 s_L4))
+        (not (= s_L1 s_L5))
+        (not (= s_L1 s_L6))
+        (not (= s_L1 s_L7))
+        (not (= s_L1 s_Viol_5f_max))
+        (not (= s_L2 s_L3))
+        (not (= s_L2 s_L4))
+        (not (= s_L2 s_L5))
+        (not (= s_L2 s_L6))
+        (not (= s_L2 s_L7))
+        (not (= s_L2 s_Viol_5f_max))
+        (not (= s_L3 s_L4))
+        (not (= s_L3 s_L5))
+        (not (= s_L3 s_L6))
+        (not (= s_L3 s_L7))
+        (not (= s_L3 s_Viol_5f_max))
+        (not (= s_L4 s_L5))
+        (not (= s_L4 s_L6))
+        (not (= s_L4 s_L7))
+        (not (= s_L4 s_Viol_5f_max))
+        (not (= s_L5 s_L6))
+        (not (= s_L5 s_L7))
+        (not (= s_L5 s_Viol_5f_max))
+        (not (= s_L6 s_L7))
+        (not (= s_L6 s_Viol_5f_max))
+        (not (= s_L7 s_Viol_5f_max)))
+      (forall ((q_1_s_enum s_location))
+        (or
+          (= q_1_s_enum s_L1)
+          (= q_1_s_enum s_L2)
+          (= q_1_s_enum s_L3)
+          (= q_1_s_enum s_L4)
+          (= q_1_s_enum s_L5)
+          (= q_1_s_enum s_L6)
+          (= q_1_s_enum s_L7)
+          (= q_1_s_enum s_Viol_5f_max)))
+      (and (not (= s_Playing s_Won)) (not (= s_Playing s_Lost)) (not (= s_Won s_Lost)))
+      (forall ((q_2_s_enum s_state))
+        (or (= q_2_s_enum s_Playing) (= q_2_s_enum s_Won) (= q_2_s_enum s_Lost)))
+      (not (= s_H s_L))
+      (forall ((q_3_s_enum s_prob)) (or (= q_3_s_enum s_H) (= q_3_s_enum s_L)))
+      (and (not (= s_P0 s_P1)) (not (= s_P0 s_P2)) (not (= s_P1 s_P2)))
+      (forall ((q_4_s_enum s_phase))
+        (or (= q_4_s_enum s_P0) (= q_4_s_enum s_P1) (= q_4_s_enum s_P2))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_9_s_z1 Proc) (q_10_s_z2 Proc))
+        (=>
+          (not (= q_9_s_z1 q_10_s_z2))
+          (not
+            (and
+              (= (select (select s_Adjacent q_9_s_z1) q_10_s_z2) true)
+              (and (= (select s_State q_9_s_z1) s_Won) (= (select s_State q_10_s_z2) s_Won))))))
+      (forall ((q_11_s_z1 Proc)) (=> true (not (= (select s_PC q_11_s_z1) s_Viol_5f_max))))
+      (forall ((q_12_s_z1 Proc) (q_13_s_z2 Proc))
+        (=>
+          (not (= q_12_s_z1 q_13_s_z2))
+          (not
+            (and
+              (= (select s_State q_12_s_z1) s_Playing)
+              (and
+                (= (select s_State q_13_s_z2) s_Playing)
+                (and
+                  (= (select (select s_Adjacent q_12_s_z1) q_13_s_z2) true)
+                  (and (= (select s_Phase q_12_s_z1) s_P0) (= (select s_Phase q_13_s_z2) s_P2))))))))
+      (forall ((q_14_s_z1 Proc))
+        (=>
+          true
+          (not
+            (and
+              (not (= (select s_State q_14_s_z1) s_Won))
+              (= (select s_Won_5f_once q_14_s_z1) true)))))
+      (forall ((q_15_s_x Proc))
+        (=>
+          true
+          (not
+            (and
+              (not (= (select s_State q_15_s_x) s_Lost))
+              (= (select s_Lost_5f_once q_15_s_x) true))))))
+    :invar-property
+    0))

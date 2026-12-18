@@ -1,0 +1,157 @@
+; Generated offline from mypyvy/examples/misc/lockserv_multi.pyv
+; Source SHA-256: bc55ac77ec7a1dd1071eeafdd701495ee0f1f356c971fb24904ed171bfe72da5
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_node 0)
+(declare-sort s_lock 0)
+(declare-fun s_lock_5f_msg () (Array s_node (Array s_lock Bool)))
+(declare-fun s_lock_5f_msg_next () (Array s_node (Array s_lock Bool)))
+(declare-fun s_grant_5f_msg () (Array s_node (Array s_lock Bool)))
+(declare-fun s_grant_5f_msg_next () (Array s_node (Array s_lock Bool)))
+(declare-fun s_unlock_5f_msg () (Array s_node (Array s_lock Bool)))
+(declare-fun s_unlock_5f_msg_next () (Array s_node (Array s_lock Bool)))
+(declare-fun s_holds_5f_lock () (Array s_node (Array s_lock Bool)))
+(declare-fun s_holds_5f_lock_next () (Array s_node (Array s_lock Bool)))
+(declare-fun s_server_5f_holds_5f_lock () (Array s_lock Bool))
+(declare-fun s_server_5f_holds_5f_lock_next () (Array s_lock Bool))
+(declare-fun yb_arg_0 () s_node)
+(declare-fun yb_arg_1 () s_lock)
+(declare-fun yb_arg_2 () s_node)
+(declare-fun yb_arg_3 () s_lock)
+(declare-fun yb_arg_4 () s_node)
+(declare-fun yb_arg_5 () s_lock)
+(declare-fun yb_arg_6 () s_node)
+(declare-fun yb_arg_7 () s_lock)
+(declare-fun yb_arg_8 () s_node)
+(declare-fun yb_arg_9 () s_lock)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+(declare-fun yb_pick_3 () Bool)
+(declare-fun yb_pick_4 () Bool)
+; source symbol: lock_msg
+(define-fun link_0 () (Array s_node (Array s_lock Bool)) (! s_lock_5f_msg :next s_lock_5f_msg_next))
+; source symbol: grant_msg
+(define-fun link_1 () (Array s_node (Array s_lock Bool)) (! s_grant_5f_msg :next s_grant_5f_msg_next))
+; source symbol: unlock_msg
+(define-fun link_2 () (Array s_node (Array s_lock Bool)) (! s_unlock_5f_msg :next s_unlock_5f_msg_next))
+; source symbol: holds_lock
+(define-fun link_3 () (Array s_node (Array s_lock Bool)) (! s_holds_5f_lock :next s_holds_5f_lock_next))
+; source symbol: server_holds_lock
+(define-fun link_4 () (Array s_lock Bool) (! s_server_5f_holds_5f_lock :next s_server_5f_holds_5f_lock_next))
+; action: send_lock
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (=
+      s_lock_5f_msg_next
+      (store s_lock_5f_msg yb_arg_0 (store (select s_lock_5f_msg yb_arg_0) yb_arg_1 true)))
+    (= s_grant_5f_msg_next s_grant_5f_msg)
+    (= s_unlock_5f_msg_next s_unlock_5f_msg)
+    (= s_holds_5f_lock_next s_holds_5f_lock)
+    (= s_server_5f_holds_5f_lock_next s_server_5f_holds_5f_lock)))
+; action: recv_lock
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (select (select s_lock_5f_msg yb_arg_2) yb_arg_3)
+      (select s_server_5f_holds_5f_lock yb_arg_3)
+      (= s_server_5f_holds_5f_lock_next (store s_server_5f_holds_5f_lock yb_arg_3 false))
+      (forall ((q_23_s_L s_lock) (q_24_s_N s_node))
+        (and
+          (=
+            (select (select s_lock_5f_msg_next q_24_s_N) q_23_s_L)
+            (and
+              (select (select s_lock_5f_msg q_24_s_N) q_23_s_L)
+              (not (and (= q_24_s_N yb_arg_2) (= q_23_s_L yb_arg_3)))))
+          (=
+            (select (select s_grant_5f_msg_next q_24_s_N) q_23_s_L)
+            (or
+              (select (select s_grant_5f_msg q_24_s_N) q_23_s_L)
+              (and (= q_24_s_N yb_arg_2) (= q_23_s_L yb_arg_3)))))))
+    (= s_unlock_5f_msg_next s_unlock_5f_msg)
+    (= s_holds_5f_lock_next s_holds_5f_lock)))
+; action: recv_grant
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (and
+      (select (select s_grant_5f_msg yb_arg_4) yb_arg_5)
+      (=
+        s_grant_5f_msg_next
+        (store s_grant_5f_msg yb_arg_4 (store (select s_grant_5f_msg yb_arg_4) yb_arg_5 false)))
+      (=
+        s_holds_5f_lock_next
+        (store s_holds_5f_lock yb_arg_4 (store (select s_holds_5f_lock yb_arg_4) yb_arg_5 true))))
+    (= s_lock_5f_msg_next s_lock_5f_msg)
+    (= s_unlock_5f_msg_next s_unlock_5f_msg)
+    (= s_server_5f_holds_5f_lock_next s_server_5f_holds_5f_lock)))
+; action: unlock
+(define-fun .yb_pick_3 () Bool (! yb_pick_3 :action 0))
+(define-fun action_3 () Bool
+  (and
+    (and
+      (select (select s_holds_5f_lock yb_arg_6) yb_arg_7)
+      (=
+        s_holds_5f_lock_next
+        (store s_holds_5f_lock yb_arg_6 (store (select s_holds_5f_lock yb_arg_6) yb_arg_7 false)))
+      (=
+        s_unlock_5f_msg_next
+        (store s_unlock_5f_msg yb_arg_6 (store (select s_unlock_5f_msg yb_arg_6) yb_arg_7 true))))
+    (= s_lock_5f_msg_next s_lock_5f_msg)
+    (= s_grant_5f_msg_next s_grant_5f_msg)
+    (= s_server_5f_holds_5f_lock_next s_server_5f_holds_5f_lock)))
+; action: recv_unlock
+(define-fun .yb_pick_4 () Bool (! yb_pick_4 :action 0))
+(define-fun action_4 () Bool
+  (and
+    (and
+      (select (select s_unlock_5f_msg yb_arg_8) yb_arg_9)
+      (=
+        s_unlock_5f_msg_next
+        (store s_unlock_5f_msg yb_arg_8 (store (select s_unlock_5f_msg yb_arg_8) yb_arg_9 false)))
+      (= s_server_5f_holds_5f_lock_next (store s_server_5f_holds_5f_lock yb_arg_9 true)))
+    (= s_lock_5f_msg_next s_lock_5f_msg)
+    (= s_grant_5f_msg_next s_grant_5f_msg)
+    (= s_holds_5f_lock_next s_holds_5f_lock)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_N s_node) (q_2_s_L s_lock))
+        (not (select (select s_lock_5f_msg q_1_s_N) q_2_s_L)))
+      (forall ((q_3_s_N s_node) (q_4_s_L s_lock))
+        (not (select (select s_grant_5f_msg q_3_s_N) q_4_s_L)))
+      (forall ((q_5_s_N s_node) (q_6_s_L s_lock))
+        (not (select (select s_unlock_5f_msg q_5_s_N) q_6_s_L)))
+      (forall ((q_7_s_N s_node) (q_8_s_L s_lock))
+        (not (select (select s_holds_5f_lock q_7_s_N) q_8_s_L)))
+      (forall ((q_9_s_L s_lock)) (select s_server_5f_holds_5f_lock q_9_s_L)))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (=> yb_pick_0 action_0)
+      (=> yb_pick_1 action_1)
+      (=> yb_pick_2 action_2)
+      (=> yb_pick_3 action_3)
+      (=> yb_pick_4 action_4)
+      (or yb_pick_0 yb_pick_1 yb_pick_2 yb_pick_3 yb_pick_4)
+      (not (and (or yb_pick_0 yb_pick_1) (or yb_pick_2 yb_pick_3 yb_pick_4)))
+      (not (and yb_pick_0 yb_pick_1))
+      (not (and yb_pick_2 (or yb_pick_3 yb_pick_4)))
+      (not (and yb_pick_3 yb_pick_4)))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_57_s_N1 s_node) (q_58_s_L s_lock) (q_59_s_N2 s_node))
+      (=>
+        (and
+          (select (select s_holds_5f_lock q_57_s_N1) q_58_s_L)
+          (select (select s_holds_5f_lock q_59_s_N2) q_58_s_L))
+        (= q_57_s_N1 q_59_s_N2)))
+    :invar-property
+    0))

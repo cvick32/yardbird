@@ -1,0 +1,69 @@
+; Generated offline from mypyvy/examples/firewall_ae.pyv
+; Source SHA-256: c64803f8e285bfd73fa1cb096e88bb214efdc16cc80a19df3191824f62beffd0
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Auxiliary strengthening invariants are not assumed. Trace/theorem commands are not transition constraints.
+(declare-sort s_node 0)
+(declare-fun s_internal () (Array s_node Bool))
+(declare-fun s_internal_next () (Array s_node Bool))
+(declare-fun s_sent () (Array s_node (Array s_node Bool)))
+(declare-fun s_sent_next () (Array s_node (Array s_node Bool)))
+(declare-fun s_allowed_5f_in () (Array s_node Bool))
+(declare-fun s_allowed_5f_in_next () (Array s_node Bool))
+(declare-fun yb_arg_0 () s_node)
+(declare-fun yb_arg_1 () s_node)
+(declare-fun yb_arg_2 () s_node)
+(declare-fun yb_arg_3 () s_node)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+; source symbol: internal
+(define-fun link_0 () (Array s_node Bool) (! s_internal :next s_internal_next))
+; source symbol: sent
+(define-fun link_1 () (Array s_node (Array s_node Bool)) (! s_sent :next s_sent_next))
+; source symbol: allowed_in
+(define-fun link_2 () (Array s_node Bool) (! s_allowed_5f_in :next s_allowed_5f_in_next))
+; action: send_from_internal
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (select s_internal yb_arg_0)
+    (not (select s_internal yb_arg_1))
+    (= s_sent_next (store s_sent yb_arg_0 (store (select s_sent yb_arg_0) yb_arg_1 true)))
+    (= s_allowed_5f_in_next (store s_allowed_5f_in yb_arg_1 true))))
+; action: send_to_internal
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (not (select s_internal yb_arg_2))
+      (select s_internal yb_arg_3)
+      (select s_allowed_5f_in yb_arg_2)
+      (= s_sent_next (store s_sent yb_arg_2 (store (select s_sent yb_arg_2) yb_arg_3 true))))
+    (= s_allowed_5f_in_next s_allowed_5f_in)))
+(define-fun init () Bool
+  (!
+    (and
+      (forall ((q_1_s_S s_node) (q_2_s_D s_node)) (not (select (select s_sent q_1_s_S) q_2_s_D)))
+      (forall ((q_3_s_N s_node)) (not (select s_allowed_5f_in q_3_s_N))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (or yb_pick_0 yb_pick_1)
+        (not (and yb_pick_0 yb_pick_1)))
+      (= s_internal_next s_internal))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (forall ((q_14_s_S s_node) (q_15_s_D s_node))
+      (=>
+        (and (select (select s_sent q_14_s_S) q_15_s_D) (select s_internal q_15_s_D))
+        (exists ((q_16_s_I s_node))
+          (and (select s_internal q_16_s_I) (select (select s_sent q_16_s_I) q_14_s_S)))))
+    :invar-property
+    0))

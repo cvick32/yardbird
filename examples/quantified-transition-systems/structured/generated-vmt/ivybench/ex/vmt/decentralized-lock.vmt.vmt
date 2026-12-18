@@ -1,0 +1,148 @@
+; Generated offline from ivybench/ex/vmt/decentralized-lock.vmt
+; Source SHA-256: a95b5050211e0ea22ee2150ab2562a4eeb3dbffe8a53b4f3b0dbe4b010622c16
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Normalized IC3PO :action dialect; omitted state symbols framed per action.
+; Unpaired non-global auxiliaries are unconstrained per-frame inputs.
+; :sort cardinalities are finite-instance hints, not domain axioms.
+(declare-sort s_node 0)
+(declare-sort s_time 0)
+(declare-fun s__5f__5f_epoch () (Array s_node s_time))
+(declare-fun s__5f__5f_epoch_next () (Array s_node s_time))
+(declare-fun s__5f__5f_has_5f_lock () (Array s_node Bool))
+(declare-fun s__5f__5f_has_5f_lock_next () (Array s_node Bool))
+(declare-fun s__5f__5f_msg () (Array s_node (Array s_time Bool)))
+(declare-fun s__5f__5f_msg_next () (Array s_node (Array s_time Bool)))
+(declare-fun s_first () s_node)
+(declare-fun s_first_next () s_node)
+(declare-fun s_le () (Array s_time (Array s_time Bool)))
+(declare-fun s_le_next () (Array s_time (Array s_time Bool)))
+(declare-fun s_max () s_time)
+(declare-fun s_max_next () s_time)
+(declare-fun s_zero () s_time)
+(declare-fun s_zero_next () s_time)
+(declare-fun yb_arg_0 () s_time)
+(declare-fun yb_arg_1 () s_node)
+(declare-fun yb_arg_2 () s_node)
+(declare-fun yb_arg_3 () s_time)
+(declare-fun yb_arg_4 () s_node)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+; source symbol: __epoch
+(define-fun link_0 () (Array s_node s_time) (! s__5f__5f_epoch :next s__5f__5f_epoch_next))
+; source symbol: __has_lock
+(define-fun link_1 () (Array s_node Bool) (! s__5f__5f_has_5f_lock :next s__5f__5f_has_5f_lock_next))
+; source symbol: __msg
+(define-fun link_2 () (Array s_node (Array s_time Bool)) (! s__5f__5f_msg :next s__5f__5f_msg_next))
+; source symbol: first
+(define-fun link_3 () s_node (! s_first :next s_first_next))
+; source symbol: le
+(define-fun link_4 () (Array s_time (Array s_time Bool)) (! s_le :next s_le_next))
+; source symbol: max
+(define-fun link_5 () s_time (! s_max :next s_max_next))
+; source symbol: zero
+(define-fun link_6 () s_time (! s_zero :next s_zero_next))
+; action: ext:release_lock
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (and
+      (= s__5f__5f_has_5f_lock_next (store s__5f__5f_has_5f_lock yb_arg_1 false))
+      (=
+        s__5f__5f_msg_next
+        (store s__5f__5f_msg yb_arg_2 (store (select s__5f__5f_msg yb_arg_2) yb_arg_0 true)))
+      (select s__5f__5f_has_5f_lock yb_arg_1)
+      (not (select (select s_le yb_arg_0) (select s__5f__5f_epoch yb_arg_1))))
+    (= s__5f__5f_epoch_next s__5f__5f_epoch)))
+; action: ext:take_lock
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (and
+      (= s__5f__5f_has_5f_lock_next (store s__5f__5f_has_5f_lock yb_arg_4 true))
+      (= s__5f__5f_epoch_next (store s__5f__5f_epoch yb_arg_4 yb_arg_3))
+      (select (select s__5f__5f_msg yb_arg_4) yb_arg_3)
+      (not (select (select s_le yb_arg_3) (select s__5f__5f_epoch yb_arg_4))))
+    (= s__5f__5f_msg_next s__5f__5f_msg)))
+(define-fun init () Bool
+  (!
+    (and
+      (and
+        (and
+          (forall ((q_13_s_V0 s_node))
+            (= (select s__5f__5f_has_5f_lock q_13_s_V0) (= q_13_s_V0 s_first)))
+          (forall ((q_14_s_V0 s_node) (q_15_s_V1 s_time))
+            (= (select (select s__5f__5f_msg q_14_s_V0) q_15_s_V1) false))
+          (forall ((q_16_s_V0 s_node)) (= (select s__5f__5f_epoch q_16_s_V0) s_zero))))
+      (and
+        (and
+          (forall ((q_3_s_X s_time)) (select (select s_le q_3_s_X) q_3_s_X))
+          (forall ((q_4_s_X s_time) (q_5_s_Y s_time) (q_6_s_Z s_time))
+            (=>
+              (and (select (select s_le q_4_s_X) q_5_s_Y) (select (select s_le q_5_s_Y) q_6_s_Z))
+              (select (select s_le q_4_s_X) q_6_s_Z)))
+          (forall ((q_7_s_X s_time) (q_8_s_Y s_time))
+            (=>
+              (and (select (select s_le q_7_s_X) q_8_s_Y) (select (select s_le q_8_s_Y) q_7_s_X))
+              (= q_7_s_X q_8_s_Y)))
+          (forall ((q_9_s_X s_time) (q_10_s_Y s_time))
+            (or (select (select s_le q_9_s_X) q_10_s_Y) (select (select s_le q_10_s_Y) q_9_s_X)))
+          (forall ((q_11_s_X s_time)) (select (select s_le s_zero) q_11_s_X))
+          (forall ((q_12_s_X s_time)) (select (select s_le q_12_s_X) s_max)))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (and
+        (=> yb_pick_0 action_0)
+        (=> yb_pick_1 action_1)
+        (or yb_pick_0 yb_pick_1)
+        (not (and yb_pick_0 yb_pick_1)))
+      (= s_first_next s_first)
+      (= s_le_next s_le)
+      (= s_max_next s_max)
+      (= s_zero_next s_zero)
+      (and
+        (and
+          (forall ((q_3_s_X s_time)) (select (select s_le q_3_s_X) q_3_s_X))
+          (forall ((q_4_s_X s_time) (q_5_s_Y s_time) (q_6_s_Z s_time))
+            (=>
+              (and (select (select s_le q_4_s_X) q_5_s_Y) (select (select s_le q_5_s_Y) q_6_s_Z))
+              (select (select s_le q_4_s_X) q_6_s_Z)))
+          (forall ((q_7_s_X s_time) (q_8_s_Y s_time))
+            (=>
+              (and (select (select s_le q_7_s_X) q_8_s_Y) (select (select s_le q_8_s_Y) q_7_s_X))
+              (= q_7_s_X q_8_s_Y)))
+          (forall ((q_9_s_X s_time) (q_10_s_Y s_time))
+            (or (select (select s_le q_9_s_X) q_10_s_Y) (select (select s_le q_10_s_Y) q_9_s_X)))
+          (forall ((q_11_s_X s_time)) (select (select s_le s_zero) q_11_s_X))
+          (forall ((q_12_s_X s_time)) (select (select s_le q_12_s_X) s_max))))
+      (and
+        (and
+          (forall ((q_3_s_X s_time)) (select (select s_le q_3_s_X) q_3_s_X))
+          (forall ((q_4_s_X s_time) (q_5_s_Y s_time) (q_6_s_Z s_time))
+            (=>
+              (and (select (select s_le q_4_s_X) q_5_s_Y) (select (select s_le q_5_s_Y) q_6_s_Z))
+              (select (select s_le q_4_s_X) q_6_s_Z)))
+          (forall ((q_7_s_X s_time) (q_8_s_Y s_time))
+            (=>
+              (and (select (select s_le q_7_s_X) q_8_s_Y) (select (select s_le q_8_s_Y) q_7_s_X))
+              (= q_7_s_X q_8_s_Y)))
+          (forall ((q_9_s_X s_time) (q_10_s_Y s_time))
+            (or (select (select s_le q_9_s_X) q_10_s_Y) (select (select s_le q_10_s_Y) q_9_s_X)))
+          (forall ((q_11_s_X s_time)) (select (select s_le s_zero) q_11_s_X))
+          (forall ((q_12_s_X s_time)) (select (select s_le q_12_s_X) s_max)))))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_1_s_X s_node) (q_2_s_Y s_node))
+        (not
+          (and
+            (not (= q_1_s_X q_2_s_Y))
+            (select s__5f__5f_has_5f_lock q_1_s_X)
+            (select s__5f__5f_has_5f_lock q_2_s_Y)))))
+    :invar-property
+    0))

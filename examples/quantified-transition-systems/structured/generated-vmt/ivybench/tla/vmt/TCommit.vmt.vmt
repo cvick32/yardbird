@@ -1,0 +1,88 @@
+; Generated offline from ivybench/tla/vmt/TCommit.vmt
+; Source SHA-256: 3c259d3fcab6c64ca602db155146e04dc7aa27828e22399e75fbcccb0b1a4eb5
+; Regenerate: python -m tools.benchmark_translation --structured
+; Function/relation state is encoded as nested arrays.
+; Normalized IC3PO :action dialect; omitted state symbols framed per action.
+; Unpaired non-global auxiliaries are unconstrained per-frame inputs.
+; :sort cardinalities are finite-instance hints, not domain axioms.
+(declare-sort s_resource_5f_manager 0)
+(declare-fun s__5f__5f_aborted () (Array s_resource_5f_manager Bool))
+(declare-fun s__5f__5f_aborted_next () (Array s_resource_5f_manager Bool))
+(declare-fun s__5f__5f_committed () (Array s_resource_5f_manager Bool))
+(declare-fun s__5f__5f_committed_next () (Array s_resource_5f_manager Bool))
+(declare-fun s__5f__5f_prepared () (Array s_resource_5f_manager Bool))
+(declare-fun s__5f__5f_prepared_next () (Array s_resource_5f_manager Bool))
+(declare-fun s__5f__5f_working () (Array s_resource_5f_manager Bool))
+(declare-fun s__5f__5f_working_next () (Array s_resource_5f_manager Bool))
+(declare-fun yb_arg_0 () s_resource_5f_manager)
+(declare-fun yb_arg_1 () s_resource_5f_manager)
+(declare-fun yb_arg_2 () s_resource_5f_manager)
+(declare-fun yb_pick_0 () Bool)
+(declare-fun yb_pick_1 () Bool)
+(declare-fun yb_pick_2 () Bool)
+; source symbol: __aborted
+(define-fun link_0 () (Array s_resource_5f_manager Bool) (! s__5f__5f_aborted :next s__5f__5f_aborted_next))
+; source symbol: __committed
+(define-fun link_1 () (Array s_resource_5f_manager Bool) (! s__5f__5f_committed :next s__5f__5f_committed_next))
+; source symbol: __prepared
+(define-fun link_2 () (Array s_resource_5f_manager Bool) (! s__5f__5f_prepared :next s__5f__5f_prepared_next))
+; source symbol: __working
+(define-fun link_3 () (Array s_resource_5f_manager Bool) (! s__5f__5f_working :next s__5f__5f_working_next))
+; action: ext:decide_abort
+(define-fun .yb_pick_0 () Bool (! yb_pick_0 :action 0))
+(define-fun action_0 () Bool
+  (and
+    (= s__5f__5f_working_next (store s__5f__5f_working yb_arg_0 false))
+    (= s__5f__5f_prepared_next (store s__5f__5f_prepared yb_arg_0 false))
+    (= s__5f__5f_committed_next (store s__5f__5f_committed yb_arg_0 false))
+    (= s__5f__5f_aborted_next (store s__5f__5f_aborted yb_arg_0 true))
+    (or (select s__5f__5f_working yb_arg_0) (select s__5f__5f_prepared yb_arg_0))
+    (forall ((q_12_s_R s_resource_5f_manager)) (not (select s__5f__5f_committed q_12_s_R)))))
+; action: ext:decide_commit
+(define-fun .yb_pick_1 () Bool (! yb_pick_1 :action 0))
+(define-fun action_1 () Bool
+  (and
+    (= s__5f__5f_working_next (store s__5f__5f_working yb_arg_1 false))
+    (= s__5f__5f_prepared_next (store s__5f__5f_prepared yb_arg_1 false))
+    (= s__5f__5f_committed_next (store s__5f__5f_committed yb_arg_1 true))
+    (= s__5f__5f_aborted_next (store s__5f__5f_aborted yb_arg_1 false))
+    (select s__5f__5f_prepared yb_arg_1)
+    (forall ((q_18_s_R s_resource_5f_manager))
+      (or (select s__5f__5f_prepared q_18_s_R) (select s__5f__5f_committed q_18_s_R)))))
+; action: ext:prepare
+(define-fun .yb_pick_2 () Bool (! yb_pick_2 :action 0))
+(define-fun action_2 () Bool
+  (and
+    (= s__5f__5f_working_next (store s__5f__5f_working yb_arg_2 false))
+    (= s__5f__5f_prepared_next (store s__5f__5f_prepared yb_arg_2 true))
+    (= s__5f__5f_committed_next (store s__5f__5f_committed yb_arg_2 false))
+    (= s__5f__5f_aborted_next (store s__5f__5f_aborted yb_arg_2 false))
+    (select s__5f__5f_working yb_arg_2)))
+(define-fun init () Bool
+  (!
+    (and
+      (and
+        (forall ((q_3_s_V0 s_resource_5f_manager)) (= (select s__5f__5f_working q_3_s_V0) true))
+        (forall ((q_4_s_V0 s_resource_5f_manager)) (= (select s__5f__5f_prepared q_4_s_V0) false))
+        (forall ((q_5_s_V0 s_resource_5f_manager)) (= (select s__5f__5f_committed q_5_s_V0) false))
+        (forall ((q_6_s_V0 s_resource_5f_manager)) (= (select s__5f__5f_aborted q_6_s_V0) false))))
+    :init
+    true))
+(define-fun trans () Bool
+  (!
+    (and
+      (=> yb_pick_0 action_0)
+      (=> yb_pick_1 action_1)
+      (=> yb_pick_2 action_2)
+      (or yb_pick_0 yb_pick_1 yb_pick_2)
+      (not (and yb_pick_0 (or yb_pick_1 yb_pick_2)))
+      (not (and yb_pick_1 yb_pick_2)))
+    :trans
+    true))
+(define-fun property () Bool
+  (!
+    (and
+      (forall ((q_1_s_R1 s_resource_5f_manager) (q_2_s_R2 s_resource_5f_manager))
+        (not (and (select s__5f__5f_aborted q_1_s_R1) (select s__5f__5f_committed q_2_s_R2)))))
+    :invar-property
+    0))

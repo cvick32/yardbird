@@ -656,7 +656,7 @@ class BenchmarkParser:
 
     def _extract_clean_example_name(self, full_name: str) -> str:
         """Extract clean example name from full config-prefixed name"""
-        if "_examples/" in full_name:
+        if not full_name.startswith("examples/") and "_examples/" in full_name:
             return "examples/" + full_name.split("_examples/", 1)[1]
         return full_name
 
