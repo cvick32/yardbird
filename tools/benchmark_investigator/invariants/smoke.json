@@ -1,0 +1,98 @@
+{
+  "delayed_reports": {
+    "attempts": [
+      {
+        "clauses": [
+          "one_b(N,R) & !le(R,H) -> left_round(N,H)",
+          "blank(N,R) -> one_b(N,R)",
+          "blank(N,R) & !le(R,H) -> !vote(N,H,V)",
+          "report(N,R,H,V) -> one_b(N,R) & !le(R,H) & vote(N,H,V)",
+          "report(N,R,H,V) & !le(R,S) & vote(N,S,W) -> le(S,H)",
+          "vote(N,R,V) -> proposal(R,V)",
+          "proposal(R,V) & proposal(R,W) -> V = W",
+          "proposal(R,V) & !le(R,H) & V != W -> (exists N. member(N,Q) & left_round(N,H) & !vote(N,H,W))",
+          "decision(R,V) -> (exists Q. forall N. member(N,Q) -> vote(N,R,V))"
+        ]
+      }
+    ],
+    "public_sha256": "d969db19e5878783e8fb1a9b1bf705d7eb1b8bb81b3f1e9181d8c39de11aa05d"
+  },
+  "fast_paxos_epr": {
+    "attempts": [
+      {
+        "clauses": [
+          "one_b(N,R) & !le(R,S) -> left_round(N,S)",
+          "any_msg(R) -> fast(R)",
+          "proposal(R,V) -> !any_msg(R)",
+          "proposal(R,V) & proposal(R,W) -> V = W",
+          "vote(N,R,V) -> proposal(R,V) | any_msg(R)",
+          "vote(N,R,V) & vote(N,R,W) -> V = W",
+          "decision(R,V) & !fast(R) -> (exists Q:quorum_c. forall N:node. member_c(N,Q) -> vote(N,R,V))",
+          "decision(R,V) & fast(R) -> (exists F:quorum_f. forall N:node. member_f(N,F) -> vote(N,R,V))",
+          "(proposal(R,V) | any_msg(R)) & !le(R,S) & V != W & !fast(S) -> (exists N:node. member_c(N,Q) & left_round(N,S) & !vote(N,S,W))",
+          "(proposal(R,V) | any_msg(R)) & !le(R,S) & V != W & fast(S) -> (exists N:node. member_f(N,F) & left_round(N,S) & !vote(N,S,W))"
+        ]
+      }
+    ],
+    "public_sha256": "f7a9e61a9b95858c8bce764fe2b9d5eb1017735ea09bff6ee57d1ca1cfaf351e"
+  },
+  "multi_paxos_epr": {
+    "attempts": [
+      {
+        "clauses": [
+          "joined_round(N,R) & !le(R,S) -> left_round(N,S)",
+          "proposal(I,R,V) -> active(R)",
+          "proposal(I,R,V) & proposal(I,R,W) -> V = W",
+          "vote(N,I,R,V) -> proposal(I,R,V) & R != none",
+          "decision(N,I,R,V) -> (exists Q:quorum. forall P:node. member(P,Q) -> vote(P,I,R,V))",
+          "active(R) & !le(R,S) & !proposal(I,R,V) -> (exists N:node. member(N,Q) & left_round(N,S) & !vote(N,I,S,V))"
+        ]
+      }
+    ],
+    "public_sha256": "b16e054ce252ed4a659f3ee11d6730b14aa84a8ea59c13c3cbd8ce559ab62f99"
+  },
+  "paxos_epr": {
+    "attempts": [
+      {
+        "clauses": [
+          "one_b(N, R) & !le(R, S) -> left_round(N, S)",
+          "proposal(R, V) & proposal(R, W) -> V = W",
+          "vote(N, R, V) -> proposal(R, V)",
+          "decision(R, V) -> (exists Q. forall N. member(N, Q) -> vote(N, R, V))",
+          "proposal(R, V) & !le(R, S) & V != W -> (exists N. member(N, Q) & left_round(N, S) & !vote(N, S, W))"
+        ]
+      }
+    ],
+    "public_sha256": "91ae0759f5199fd22f57da43fa041d5a0ee9404e8b21171c048ee8d5b77d9b5b"
+  },
+  "sharded_kv_retransmit": {
+    "attempts": [
+      {
+        "clauses": [
+          "owner(N1, K) & owner(N2, K) -> N1 = N2",
+          "table(N, K, V) -> owner(N, K)",
+          "ack_msg(A, B, S) -> seqnum_recvd(B, A, S)",
+          "transfer_msg(A, B, K, V, S) & !seqnum_recvd(B, A, S) -> unacked(A, B, K, V, S)",
+          "unacked(A, B, K, V, S) & !seqnum_recvd(B, A, S) -> !owner(N, K)",
+          "unacked(A, B, K, V, S) & !seqnum_recvd(B, A, S) & unacked(C, D, K, W, T) & !seqnum_recvd(D, C, T) -> A = C & B = D & S = T"
+        ]
+      }
+    ],
+    "public_sha256": "7b45975da4df2a27ca98e2907947ee692fca5353e998a93030dfff77562b455a"
+  },
+  "toy_leader_consensus_epr": {
+    "attempts": [
+      {
+        "clauses": [
+          "vote_msg(S, D) -> voted(S)",
+          "vote_msg(S, D1) & vote_msg(S, D2) -> D1 = D2",
+          "votes(N, S) -> vote_msg(S, N)",
+          "leader(N) -> (exists Q. forall S. member(S, Q) -> votes(N, S))",
+          "leader(N1) & leader(N2) -> N1 = N2",
+          "decided(N, V) -> leader(N)"
+        ]
+      }
+    ],
+    "public_sha256": "03eede3c9c78baf717a59fa6498cd6a721f9046ebfd5fe57d5d4d4a71b34c7a4"
+  }
+}
